@@ -1,0 +1,137 @@
+/* Spektr — dizayn tokenlari.
+   Yagona manba: sayt ham, strategiya hujjati ham shu fayldan foydalanadi.
+   Yorug' rejim — bare :root; tungi rejim — tizim sozlamasi yoki data-theme="dark". */
+:root {
+  /* Fon va sirtlar */
+  --bg: #F4F7FB;
+  --surface: #FFFFFF;
+  --surface-2: #F0F4F9;
+  --surface-3: #E6ECF4;
+  --line: #DCE4EE;
+  --line-strong: #C3CFDD;
+  --hair: #E9EEF4;          /* ichki ingichka ajratgich (dars ekrani) */
+  --rbtn-bg: #FFFFFF;       /* natija tugmasi yuzasi */
+
+  /* Matn (ko'kka moyil kulrang) */
+  --ink: #0E1A2E;
+  --ink-2: #3A4A63;
+  --ink-3: #5D6D86;
+  --ink-4: #8796AC;
+
+  /* Brend: ko'k + feruza */
+  --primary: #2459E0;
+  --primary-hover: #1C47B8;
+  --primary-text: #2459E0;
+  --primary-soft: #E8EFFF;
+  --primary-ink: #1A43AD;
+  --accent: #0EB5D6;
+  --accent-text: #07738E;
+  --accent-soft: #E0F7FC;
+  --brand-grad: linear-gradient(135deg, #2459E0 0%, #0EB5D6 100%);
+
+  /* Chap panel */
+  --nav-bg: #0A1E3F;
+  --nav-ink: #C9D6EA;
+  --nav-ink-strong: #FFFFFF;
+  --nav-muted: #7F93B3;
+  --nav-hover: rgba(255, 255, 255, .06);
+  --nav-active: rgba(14, 181, 214, .16);
+  --nav-line: rgba(255, 255, 255, .08);
+
+  /* Spektr — faqat bilim holati uchun */
+  --sp-qizil: #D92D20;      --sp-qizil-on: #FFFFFF;    --sp-qizil-soft: #FDE8E6;    --sp-qizil-text: #B42318;
+  --sp-yaqin: #FB923C;      --sp-yaqin-on: #4A1A04;
+  --sp-toqsariq: #FDBA74;   --sp-toqsariq-on: #6B2A0A; --sp-toqsariq-soft: #FFEDD5; --sp-toqsariq-text: #C2410C;
+  --sp-oq: #E4EAF2;         --sp-oq-on: #3A4A63;       --sp-oq-dot: #B9C5D6;
+  --sp-sariq: #FDE68A;      --sp-sariq-on: #5C3D05;    --sp-sariq-soft: #FEF6D8;    --sp-sariq-text: #A16207;
+  --sp-yashil: #15803D;     --sp-yashil-on: #FFFFFF;   --sp-yashil-soft: #E3F6E9;   --sp-yashil-text: #146C34;
+  --sp-hatch: #E6ECF4;
+  --sp-grad: linear-gradient(90deg, #D92D20 0%, #F97316 25%, #C9D3E0 50%, #EAB308 75%, #16A34A 100%);
+
+  /* Natija tugmalari */
+  --btn-berdi: #16A34A;     --btn-berdi-hover: #15803D;     --btn-berdi-on: #FFFFFF;
+  --btn-chala: #F59E0B;     --btn-chala-hover: #D97706;     --btn-chala-on: #2B1700;
+  --btn-berolmadi: #DC2626; --btn-berolmadi-hover: #B91C1C; --btn-berolmadi-on: #FFFFFF;
+
+  /* Xizmat ranglari */
+  --warn: #B45309;
+  --warn-soft: #FEF3C7;
+  --focus: #0EB5D6;
+  --scrim: rgba(7, 17, 31, .48);
+
+  --shadow-1: 0 1px 2px rgba(14, 26, 46, .06), 0 1px 1px rgba(14, 26, 46, .04);
+  --shadow-2: 0 6px 16px rgba(14, 26, 46, .08), 0 2px 4px rgba(14, 26, 46, .04);
+  --shadow-3: 0 18px 44px rgba(14, 26, 46, .16), 0 4px 10px rgba(14, 26, 46, .06);
+
+  /* Tipografiya */
+  --font-display: "Unbounded Variable", "Unbounded", "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-ui: "Manrope Variable", "Manrope", "Segoe UI", system-ui, -apple-system, "Segoe UI Symbol", sans-serif;
+
+  /* O'qish oson bo'lsin: eng kichik matn ham 13px, asosiy matn 17px (2026-11 soddalashtirish). */
+  --fs-12: .8125rem; --fs-13: .875rem; --fs-14: .9375rem; --fs-15: 1rem; --fs-16: 1.0625rem;
+  --fs-18: 1.1875rem; --fs-20: 1.3125rem; --fs-22: 1.4375rem; --fs-26: 1.6875rem; --fs-30: 1.9375rem;
+  --fs-40: 2.5rem;   --fs-48: 3rem;
+
+  /* Shakl */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-14: 56px;
+  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-full: 999px;
+
+  /* Harakat */
+  --t-fast: 120ms; --t-base: 200ms; --t-slow: 360ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  color-scheme: light;
+}
+/* Sozlamalar → «Katta shrift»: hamma o'lchamlar rem'da — bitta joyda kattalashadi. */
+html[data-shrift="katta"] { font-size: 112.5%; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #07111F; --surface: #0D1A2D; --surface-2: #12223A; --surface-3: #1A2D48;
+    --line: #1F3350; --line-strong: #2C4567; --hair: #172740; --rbtn-bg: #12223A;
+    --ink: #E8EEF7; --ink-2: #BAC7DA; --ink-3: #8C9CB4; --ink-4: #62738D;
+    --primary: #2F62E6; --primary-hover: #4A78F0; --primary-text: #7FA3FF; --primary-soft: #14264A; --primary-ink: #A9C1FF;
+    --accent: #22CCEB; --accent-text: #5FDDF3; --accent-soft: #0B2F3D; --toast-amal: #07738E;
+    --brand-grad: linear-gradient(135deg, #2F62E6 0%, #22CCEB 100%);
+    --nav-bg: #050D1A; --nav-ink: #BAC7DA; --nav-ink-strong: #FFFFFF; --nav-muted: #6A7E9C;
+    --nav-hover: rgba(255, 255, 255, .05); --nav-active: rgba(34, 204, 235, .14); --nav-line: rgba(255, 255, 255, .07);
+    --sp-qizil-soft: #3A1414; --sp-qizil-text: #FF8A80;
+    --sp-yaqin: #8A3E0F; --sp-yaqin-on: #FFE4CF;
+    --sp-toqsariq: #5E2D0E; --sp-toqsariq-on: #FFD8BA; --sp-toqsariq-soft: #3A2410; --sp-toqsariq-text: #FDBA74;
+    --sp-oq: #1C2C44; --sp-oq-on: #BAC7DA; --sp-oq-dot: #4A5D7A;
+    --sp-sariq: #4F3E08; --sp-sariq-on: #FFEFB0; --sp-sariq-soft: #33290A; --sp-sariq-text: #FACC15;
+    --sp-yashil-soft: #0F2E1C; --sp-yashil-text: #4ADE80;
+    --sp-hatch: #1A2D48;
+    --sp-grad: linear-gradient(90deg, #E5484D 0%, #F97316 25%, #4A5D7A 50%, #EAB308 75%, #22C55E 100%);
+    --warn: #FBBF24; --warn-soft: #3A2A06;
+    --scrim: rgba(0, 0, 0, .6);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-2: 0 6px 16px rgba(0, 0, 0, .35);
+    --shadow-3: 0 18px 44px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #07111F; --surface: #0D1A2D; --surface-2: #12223A; --surface-3: #1A2D48;
+  --line: #1F3350; --line-strong: #2C4567; --hair: #172740; --rbtn-bg: #12223A;
+  --ink: #E8EEF7; --ink-2: #BAC7DA; --ink-3: #8C9CB4; --ink-4: #62738D;
+  --primary: #2F62E6; --primary-hover: #4A78F0; --primary-text: #7FA3FF; --primary-soft: #14264A; --primary-ink: #A9C1FF;
+  --accent: #22CCEB; --accent-text: #5FDDF3; --accent-soft: #0B2F3D; --toast-amal: #07738E;
+  --brand-grad: linear-gradient(135deg, #2F62E6 0%, #22CCEB 100%);
+  --nav-bg: #050D1A; --nav-ink: #BAC7DA; --nav-ink-strong: #FFFFFF; --nav-muted: #6A7E9C;
+  --nav-hover: rgba(255, 255, 255, .05); --nav-active: rgba(34, 204, 235, .14); --nav-line: rgba(255, 255, 255, .07);
+  --sp-qizil-soft: #3A1414; --sp-qizil-text: #FF8A80;
+  --sp-yaqin: #8A3E0F; --sp-yaqin-on: #FFE4CF;
+  --sp-toqsariq: #5E2D0E; --sp-toqsariq-on: #FFD8BA; --sp-toqsariq-soft: #3A2410; --sp-toqsariq-text: #FDBA74;
+  --sp-oq: #1C2C44; --sp-oq-on: #BAC7DA; --sp-oq-dot: #4A5D7A;
+  --sp-sariq: #4F3E08; --sp-sariq-on: #FFEFB0; --sp-sariq-soft: #33290A; --sp-sariq-text: #FACC15;
+  --sp-yashil-soft: #0F2E1C; --sp-yashil-text: #4ADE80;
+  --sp-hatch: #1A2D48;
+  --sp-grad: linear-gradient(90deg, #E5484D 0%, #F97316 25%, #4A5D7A 50%, #EAB308 75%, #22C55E 100%);
+  --warn: #FBBF24; --warn-soft: #3A2A06;
+  --scrim: rgba(0, 0, 0, .6);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-2: 0 6px 16px rgba(0, 0, 0, .35);
+  --shadow-3: 0 18px 44px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
