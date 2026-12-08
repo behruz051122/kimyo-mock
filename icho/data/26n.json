@@ -2197,7 +2197,16 @@
       "stexiometriya"
      ],
      "shart_md": "Tabiiy uran faqat ^235^U (235.04 a.u.) va ^238^U (238.05 a.u.) izotoplaridan iborat deb hisoblab, tabiiy urandagi ^235^U ning atom ulushini (tarqalganligini) **hisoblang**.",
-     "javob_md": "$x(^{235}\\mathrm{U}) \\approx 0.66\\ \\%$ (0.00664)."
+     "javob_md": "$x(^{235}\\mathrm{U}) \\approx 0.66\\ \\%$ (0.00664).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Shartda berilmagan, lekin kerak bo'ladigan ma'lumotni toping: uranning <b>o'rtacha atom massasi</b> davriy jadvaldan = 238,03 a.u.</p>",
+       "<p>O'rtacha atom massasi — izotoplarning ulushlari bo'yicha og'irlangan o'rtachasi. x ni <sup>235</sup>U ulushi deb oling: <b>238,03 = x·235,04 + (1 − x)·238,05</b></p>",
+       "<p>Yeching: 238,03 − 238,05 = x(235,04 − 238,05) → −0,02 = −3,01·x</p>",
+       "<b>x = 0,02/3,01 = 0,00664 = 0,66%</b>"
+      ],
+      "tekshiruv": "<p>Diqqat: ayirma juda kichik sonlardan iborat (−0,02), shuning uchun natija yaxlitlashga o'ta sezgir. Oraliq hisoblarda yaxlitlamang. Javobni ma'lum qiymat (~0,7%) bilan solishtiring — tartib mos ✓</p>"
+     }
     },
     {
      "kod": "26n4.2",
@@ -2270,7 +2279,16 @@
       "yadro kimyosi"
      ],
      "shart_md": "(**a**), (**b**) va (**c**) uchun yadro reaksiyalari tenglamalarini **yozing**.",
-     "javob_md": "(a) ${}^{11}_{5}B + {}^{4}_{2}\\alpha \\to {}^{14}_{7}N + {}^{1}_{0}n$; (b) $\\gamma + {}^{2}_{1}D \\to {}^{1}_{1}H + {}^{1}_{0}n$; (c) ${}^{9}_{4}Be + {}^{4}_{2}\\alpha \\to {}^{12}_{6}C + {}^{1}_{0}n$."
+     "javob_md": "(a) ${}^{11}_{5}B + {}^{4}_{2}\\alpha \\to {}^{14}_{7}N + {}^{1}_{0}n$; (b) $\\gamma + {}^{2}_{1}D \\to {}^{1}_{1}H + {}^{1}_{0}n$; (c) ${}^{9}_{4}Be + {}^{4}_{2}\\alpha \\to {}^{12}_{6}C + {}^{1}_{0}n$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Uchala reaksiyada bitta qoida ishlaydi: <b>massa soni A</b> va <b>zaryad Z</b> ikkala tomonda teng. Har birida bitta neytron (A = 1, Z = 0) chiqadi, demak noma'lum yadroni topish uchun yig'indidan neytronni ayirish kifoya.</p>",
+       "<b>(a)</b> <sup>11</sup><sub>5</sub>B + <sup>4</sup><sub>2</sub>α: A = 15, Z = 7. Neytronni ayiring → A = 14, Z = 7 = <b><sup>14</sup><sub>7</sub>N</b>",
+       "<b>(b)</b> γ + <sup>2</sup><sub>1</sub>D: γ-kvant uchun A = 0 va Z = 0, shuning uchun u balansga ta'sir qilmaydi. A = 2, Z = 1. Neytronni ayiring → A = 1, Z = 1 = <b><sup>1</sup><sub>1</sub>H</b>",
+       "<b>(c)</b> <sup>9</sup><sub>4</sub>Be + <sup>4</sup><sub>2</sub>α: A = 13, Z = 6. Neytronni ayiring → A = 12, Z = 6 = <b><sup>12</sup><sub>6</sub>C</b>"
+      ],
+      "tekshiruv": "<p>Har bir tenglamada A va Z ni alohida qo'shib chiqing. (b) dagi eng ko'p uchraydigan xato — γ ga massa yoki zaryad berib yuborish.</p>"
+     }
     },
     {
      "kod": "26n4.3",
@@ -2344,7 +2362,17 @@
       "elementlar kimyosi"
      ],
      "shart_md": "^235^U ning neytron yutgandan keyin parchalanishining asosiy yadro bo'linish tenglamasini **yozing**. Bu reaksiyada hosil bo'ladigan elementlar jufti Davriy jadvalning bir guruhida joylashgan.",
-     "javob_md": "Mahsulotlar: Rb va Cs; ${}^{235}_{92}U + {}^{1}_{0}n \\to {}^{93}_{37}Rb + {}^{140}_{55}Cs + 3\\,{}^{1}_{0}n$."
+     "javob_md": "Mahsulotlar: Rb va Cs; ${}^{235}_{92}U + {}^{1}_{0}n \\to {}^{93}_{37}Rb + {}^{140}_{55}Cs + 3\\,{}^{1}_{0}n$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Grafikka qarashdan oldin mahsulotlarning umumiy massa sonini hisoblang: 235 + 1 − 3 = <b>233</b>. Endi grafikda nimani qidirishni bilasiz.</p>",
+       "<p>Grafikdagi ikkita maksimumni o'qing: A ≈ <b>93</b> va A ≈ <b>140</b>. Darhol tekshiring: 93 + 140 = 233 ✓ Demak neytronlardan boshqa faqat ikkita mahsulot bor.</p>",
+       "<p>Zaryad balansini yozing: Z<sub>1</sub> + Z<sub>2</sub> = 92.</p>",
+       "<p>\"Bir guruhda\" shartini songa aylantiring: bir guruhdagi elementlarning tartib raqamlari farqi 2, 8, 18, 32 yoki 50 bo'ladi. x + (x + a) = 92 ni har bir a uchun yeching. <b>a = 18 → x = 37</b> (Rb) va 55 (Cs), ikkalasi ham 1-guruh ✓</p>",
+       "<p>Massa sonlarini joylashtiring: <b><sup>235</sup><sub>92</sub>U + <sup>1</sup><sub>0</sub>n → <sup>93</sup><sub>37</sub>Rb + <sup>140</sup><sub>55</sub>Cs + 3 <sup>1</sup><sub>0</sub>n</b></p>"
+      ],
+      "tekshiruv": "<p>Ikkala balansni ham tekshiring. A: 236 = 93 + 140 + 3 ✓. Z: 92 = 37 + 55 ✓. Boshqa a qiymatlari ham Z ni to'g'ri beradi, lekin ularning massa sonlari grafikdagi maksimumlarga mos kelmaydi — tanlovni aynan grafik hal qiladi.</p>"
+     }
     },
     {
      "kod": "26n4.4",
@@ -2410,7 +2438,16 @@
       "termodinamika"
      ],
      "shart_md": "Agar bog'lanish energiyasi $BE(^{235}\\mathrm{U})$ = 7.59 MeV/nuklon, bo'linish mahsulotlarining o'rtacha bog'lanish energiyasi esa $BE(\\mathrm{fis.})$ = 8.45 MeV/nuklon bo'lsa, bu reaksiyada ajralib chiqadigan energiyani (Δ*E*, MeV) **hisoblang**. Erkin neytronlarning bog'lanish energiyasini **hisobga olmang**.",
-     "javob_md": "$\\Delta E = 8.45\\cdot233 - 7.59\\cdot235 = 185.2$ MeV."
+     "javob_md": "$\\Delta E = 8.45\\cdot233 - 7.59\\cdot235 = 185.2$ MeV.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Bog'lanish energiyasining birligiga diqqat qiling: <b>MeV/nuklon</b>. To'liq energiya uchun uni nuklonlar soniga ko'paytirish kerak.</p>",
+       "<p>Nuklonlar sonini to'g'ri oling: boshlang'ich <sup>235</sup>U da <b>235</b> ta. Mahsulotlarda <b>233</b> ta, chunki shart erkin neytronlarni hisobga olmaslikni aytgan.</p>",
+       "<p>Ajralgan energiya = mahsulotlarning to'liq BE − boshlang'ichning to'liq BE:<br><b>ΔE = 8,45·233 − 7,59·235</b></p>",
+       "<p>ΔE = 1968,85 − 1783,65 = <b>185,2 MeV</b></p>"
+      ],
+      "tekshiruv": "<p>Ishora musbat chiqishi kerak, chunki mahsulotlarning nuklon boshiga bog'lanish energiyasi kattaroq, ya'ni ular barqarorroq. 185 MeV — <sup>235</sup>U bo'linishining ma'lum qiymatiga (~200 MeV) mos ✓</p>"
+     }
     },
     {
      "kod": "26n4.5",
@@ -2475,7 +2512,16 @@
       "yadro kimyosi"
      ],
      "shart_md": "Moderator sifatida suv ishlatilganda neytronni 2 MeV dan 0.012 eV gacha sekinlatish uchun zarur bo'lgan to'qnashuvlarning o'rtacha soni $n_c$ ni **aniqlang**. $\\xi(\\text{suv}) = 0.948$\n\n1963-yilda *O'rtabuloq* gaz konida tabiiy gaz qudug'ida nazoratsiz otilib chiqish (favvora) yuz berib, juda katta hajmdagi yonayotgan metan atmosferaga chiqib ketgan.",
-     "javob_md": "$n_c = \\ln(E_{initial}/E_{final})/\\xi \\approx 20$."
+     "javob_md": "$n_c = \\ln(E_{initial}/E_{final})/\\xi \\approx 20$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>ξ ning ta'rifini so'zma-so'z o'qing: bitta to'qnashuvda ln(E) o'rtacha ξ ga kamayadi.</p>",
+       "<p>n ta to'qnashuv uchun kamayishlar qo'shiladi: <b>ln(E<sub>boshl</sub>/E<sub>oxirgi</sub>) = n·ξ</b></p>",
+       "<b>Birliklarni birxillashtiring</b> — bu punktdagi asosiy xato manbai. 2 MeV = 2·10<sup>6</sup> eV, oxirgi energiya 0,012 eV.",
+       "<p>n = ln(2·10<sup>6</sup>/0,012) / 0,948 = ln(1,67·10<sup>8</sup>) / 0,948 = 18,93 / 0,948 = 19,97 ≈ <b>20 ta to'qnashuv</b></p>"
+      ],
+      "tekshiruv": "<p>Agar birliklarni aralashtirsangiz (masalan 2 ni 0,012 ga bo'lsangiz), ln(167) = 5,1 va n ≈ 5 chiqadi — real emas. Neytronni ~10<sup>8</sup> marta sekinlatish uchun o'nlab to'qnashuv kerak.</p>"
+     }
     },
     {
      "kod": "26n4.6",
@@ -2540,7 +2586,16 @@
       "termodinamika"
      ],
      "shart_md": "298 K da bir mol metanning yonish reaksiyasi uchun $\\Delta_r H^\\circ_{298}$ (kJ mol^−1^) ni **hisoblang**. Barcha moddalar gaz holatida deb **hisoblang**. Quyidagi termodinamik ma'lumotlardan foydalaning:\n\n| Kattalik | Qiymat |\n|---|---|\n| $\\Delta_f H^\\circ_{298}(\\mathrm{CH_4})$ | -74.8 kJ mol^−1^ |\n| $\\Delta_f H^\\circ_{298}(\\mathrm{H_2O},\\ \\text{gaz})$ | -241.8 kJ mol^−1^ |\n| $\\Delta_f H^\\circ_{298}(\\mathrm{CO_2})$ | -393.5 kJ mol^−1^ |\n| $C_P(\\mathrm{CH_4})$ | 35 J mol^−1^ K^−1^ |\n| $C_P(\\mathrm{H_2O},\\ \\text{gaz})$ | 34 J mol^−1^ K^−1^ |\n| $C_P(\\mathrm{O_2})$ | 29 J mol^−1^ K^−1^ |\n| $C_P(\\mathrm{CO_2})$ | 37 J mol^−1^ K^−1^ |\n\n*Agar 4.6 ga javob topa olmagan bo'lsangiz, keyingi hisoblashlar uchun $\\Delta_r H^\\circ_{298} = -750\\ \\mathrm{kJ\\ mol^{-1}}$ deb oling.*",
-     "javob_md": "$\\Delta_r H^\\circ_{298} = -802.3$ kJ mol^−1^ (CH~4~ + 2O~2~ → CO~2~ + 2H~2~O)."
+     "javob_md": "$\\Delta_r H^\\circ_{298} = -802.3$ kJ mol^−1^ (CH~4~ + 2O~2~ → CO~2~ + 2H~2~O).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Reaksiyani tenglashtiring: <b>CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(g)</b>. Shart barcha moddalar gaz holida ekanini aytgan — suyuq suv qiymatini olmang.</p>",
+       "<p>Gess qonunini qo'llang: Δ<sub>r</sub>H = Σ Δ<sub>f</sub>H(mahsulotlar) − Σ Δ<sub>f</sub>H(reagentlar), har birini stexiometrik koeffitsientga ko'paytirib.</p>",
+       "<p>O<sub>2</sub> — oddiy modda, uning Δ<sub>f</sub>H = 0. Jadvalda u berilmagani ham shuning uchun.</p>",
+       "<p>Δ<sub>r</sub>H = [−393,5 + 2·(−241,8)] − [−74,8 + 0] = −877,1 + 74,8 = <b>−802,3 kJ/mol</b></p>"
+      ],
+      "tekshiruv": "<p>Ishorani tekshiring: yonish ekzotermik, demak manfiy chiqishi shart. Suyuq suv uchun qiymat (−890 kJ/mol) bundan ~90 kJ farq qiladi — bu 2 mol suvning bug'lanish issiqligi.</p>"
+     }
     },
     {
      "kod": "26n4.7",
@@ -2619,7 +2674,16 @@
       "termodinamika"
      ],
      "shart_md": "2000 K da bir mol metanning yonish reaksiyasi uchun $\\Delta_r H_{2000}$ (kJ mol^−1^) ni **hisoblang**. Barcha moddalar gaz holatida deb **hisoblang**.\n\n*Agar 4.7 ga javob topa olmagan bo'lsangiz, keyingi hisoblashlar uchun $\\Delta_r H_{2000} = -700\\ \\mathrm{kJ\\ mol^{-1}}$ deb oling.*\n\nMetan yonib ketishidan oldin quduqdan 101.325 kPa va 298 K da Q = 2.2 × 10^5^ m^3^ sutka^−1^ hajmiy sarf bilan oqib chiqqan deb hisoblang.",
-     "javob_md": "$\\Delta C_p = 12$ J mol^−1^ K^−1^; $\\Delta_r H_{2000} = -781.9$ kJ mol^−1^."
+     "javob_md": "$\\Delta C_p = 12$ J mol^−1^ K^−1^; $\\Delta_r H_{2000} = -781.9$ kJ mol^−1^.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Harorat o'zgarsa, Kirxgof qonuni ishlatiladi: <b>ΔH(T) = ΔH(298) + ΔC<sub>p</sub>·(T − 298)</b>, C<sub>p</sub> o'zgarmas deb olinadi.</p>",
+       "<p>ΔC<sub>p</sub> ni xuddi entalpiya kabi hisoblang — mahsulotlar minus reagentlar, koeffitsientlar bilan:<br>ΔC<sub>p</sub> = [37 + 2·34] − [35 + 2·29] = 105 − 93 = <b>12 J mol<sup>−1</sup> K<sup>−1</sup></b></p>",
+       "<p>Birliklarga diqqat: ΔC<sub>p</sub> <b>J</b> da, ΔH esa <b>kJ</b> da. 1000 ga bo'lishni unutmang.</p>",
+       "<p>Δ<sub>r</sub>H(2000) = −802,3 + 12·(2000 − 298)/1000 = −802,3 + 20,4 = <b>−781,9 kJ/mol</b></p>"
+      ],
+      "tekshiruv": "<p>Kattalikni baholang: 1700 K ga qizdirilganda entalpiya atigi 20 kJ, ya'ni 2,5% o'zgardi. Yonish entalpiyasi haroratga kuchsiz bog'liq. Agar yuzlab kJ o'zgarish chiqsa, ΔC<sub>p</sub> da yoki birlikda xato bor.</p>"
+     }
     },
     {
      "kod": "26n4.8",
@@ -2693,7 +2757,16 @@
       "termodinamika"
      ],
      "shart_md": "T = 2000 K da metanning to'liq izotermik yonishida bir sutkada ajralib chiqadigan umumiy energiya $E$ ni (J sutka^−1^ da) **hisoblang**.\n\n*O'rtabuloq* gaz sizishi trotil ekvivalentida 30 kilotonnalik yer osti yadroviy portlatish yo'li bilan to'xtatilgan: portlash kollektorni (gaz qatlamini) o'pirib, sizishni berkitgan. 1 tonna trotil ekvivalenti 4.184 GJ energiyaga teng.",
-     "javob_md": "$n = 9.00\\times10^{6}$ mol/sutka; $E = 7.04\\times10^{12}$ J/sutka."
+     "javob_md": "$n = 9.00\\times10^{6}$ mol/sutka; $E = 7.04\\times10^{12}$ J/sutka.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Ishni ikki bosqichga ajrating: avval sutkadagi metan <b>mol miqdori</b>, keyin <b>energiya</b>.</p>",
+       "<p>Ideal gaz tenglamasini qo'llang: n = PV/RT. <b>Haroratga diqqat:</b> sarf 298 K va 101,325 kPa da o'lchangan, shuning uchun bu yerda 2000 K emas, <b>298 K</b> ishlatiladi.</p>",
+       "<p>SI birliklarga o'ting: P = 101325 Pa, V = 2,2·10<sup>5</sup> m<sup>3</sup>, T = 298 K.<br>n = 101325 · 2,2·10<sup>5</sup> / (8,314 · 298) = <b>9,00·10<sup>6</sup> mol/sutka</b></p>",
+       "<p>Energiyani hisoblang: yonish 2000 K da boradi, demak 4.7 dagi qiymat olinadi.<br>E = 9,00·10<sup>6</sup> · 781,9 kJ = 7,04·10<sup>9</sup> kJ = <b>7,04·10<sup>12</sup> J/sutka</b></p>"
+      ],
+      "tekshiruv": "<p>Ikkita harorat ikki xil ish bajaradi: 298 K gaz hajmini molga aylantiradi, 2000 K esa qaysi entalpiyani olishni belgilaydi. Ularni almashtirib yubormang — bu punktdagi asosiy tuzoq.</p>"
+     }
     },
     {
      "kod": "26n4.9",
@@ -2781,7 +2854,17 @@
       "stexiometriya"
      ],
      "shart_md": "4.4 dagi qiymatdan foydalanib, yadroviy portlash davomida sodir bo'lgan bo'linishlarning umumiy soni *TN* ni **hisoblang**. Portlashda ishlatilgan boyitilgan uranning massasi *m* ni (kg da) **hisoblang**; bunda uran massa bo'yicha 90% ^235^U izotopini saqlagan va ^235^U ning 33% i bo'lingan deb hisoblang.\n\n*Agar 4.4 ga javob topa olmagan bo'lsangiz, $\\Delta E = 200$ MeV deb oling.*\n\n<!-- sahifa 24 -->",
-     "javob_md": "$TN = 4.23\\times10^{24}$ bo'linish; $m = 5.56$ kg."
+     "javob_md": "$TN = 4.23\\times10^{24}$ bo'linish; $m = 5.56$ kg.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Portlash energiyasini J ga o'tkazing: E = 30,0·10<sup>3</sup> tonna · 4,184 GJ/tonna = <b>1,2552·10<sup>14</sup> J</b></p>",
+       "<p>Bitta bo'linish energiyasini ham J ga o'tkazing: 185,2 MeV · 1,602·10<sup>−13</sup> J/MeV = <b>2,967·10<sup>−11</sup> J</b></p>",
+       "<p>Bo'linishlar sonini toping: TN = 1,2552·10<sup>14</sup> / 2,967·10<sup>−11</sup> = <b>4,23·10<sup>24</sup></b></p>",
+       "<p>Bo'lingan <sup>235</sup>U massasini hisoblang: n = 4,23·10<sup>24</sup> / 6,022·10<sup>23</sup> = 7,02 mol → m = 7,02 · 235 = 1,65 kg</p>",
+       "<b>Ikkita ulushni ketma-ket qo'llang</b> — eng ko'p xato shu yerda. <sup>235</sup>U ning faqat 33% i bo'lingan, uranning o'zi esa 90% boyitilgan:<br>m = 1,65 / 0,33 = 5,00 kg (jami <sup>235</sup>U) → m = 5,00 / 0,90 = <b>5,56 kg</b> boyitilgan uran"
+      ],
+      "tekshiruv": "<p>Ikkala ulushga ham <b>bo'linadi</b>, ko'paytirilmaydi: bo'lingan qism butun miqdordan kichik, boyitilgan uran esa undagi <sup>235</sup>U dan og'ir. Natija ~5,6 kg — <sup>235</sup>U ning kritik massasi tartibiga mos ✓</p>"
+     }
     }
    ]
   },
@@ -2849,7 +2932,16 @@
       "stereokimyo"
      ],
      "shart_md": "*n* (*a* turidagi fragmentlar soni) qiymatiga oid bitta to'g'ri fikrni **belgilang**.\n\n(a) *n* — juft son,\n(b) *n* — toq son,\n(c) *n* toq ham, juft ham bo'lishi mumkin.\n\nBa'zi kardiolipinlar, **PL1** dagi kabi to'rtta bir xil yog' kislota qoldig'ini saqlasa ham, xiral molekulalardir. **PL1** ning bitta enantiomeri prokariotlar va eukariotlarda, ikkinchisi esa faqat arxeylarda uchraydi. **PL1** ning boshqa barcha diastereomerlari axiral molekulalardir, chunki ular simmetriya tekisligiga ega. Fosfor atomlarining xiralligini stereomarkaz sifatida hisobga olmang.\n\n**PL1** — bir xil kislotali guruhlarga ega ikki negizli (diprotonli) kislota. Uning ikkinchi deprotonlanishi monoanion **Y** ning o'ziga xos barqaror tuzilishi tufayli kamroq qulay ($pK_{a2} \\gg pK_{a1}$).\n\n<!-- sahifa 25 -->",
-     "javob_md": "*n* — toq son."
+     "javob_md": "*n* — toq son.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Masalani kimyo emas, <b>sanash</b> masalasi deb qarang. Har bir bog' aynan ikkita ochiq valentlikni (fragmentdagi to'lqinsimon chiziqni) bog'laydi, demak barcha fragmentlardagi ochiq valentliklarning umumiy soni <b>juft</b> bo'lishi shart.</p>",
+       "<p>Har bir fragmentning ochiq valentliklarini sanang: <b>a</b> (–H) = 1, <b>b</b> (fosforil) = 2, <b>c</b> (glitserin qoldig'i) = 3, <b>d</b> (atsil) = 1.</p>",
+       "<p>Soni ma'lum fragmentlarni qo'shing: 2·b = 4, 3·c = 9, 4·d = 4 → jami <b>17</b>, ya'ni toq.</p>",
+       "<p>17 + n juft bo'lishi uchun <b>n toq</b> bo'lishi shart.</p>"
+      ],
+      "tekshiruv": "<p>Bu usul molekulaning tuzilishini bilmasdan ishlaydi — faqat valentliklar sanaladi. Shuning uchun bu punktni 5.2 dan oldin, tuzilmani chizmasdan turib yechish mumkin.</p>"
+     }
     },
     {
      "kod": "26n5.2",
@@ -2911,7 +3003,17 @@
       "biokimyo"
      ],
      "shart_md": "**PL1** ning bitta enantiomeri tuzilishini **chizing**. **Y** ning tuzilishini $pK_{a1}$ va $pK_{a2}$ orasidagi farqni tushuntiruvchi barqarorlashuvni ko'rsatadigan tarzda **chizing**. Yog' kislota qoldiqlari uchun R qisqartmasidan foydalaning.\n\nSutemizuvchilar yuragida asosan uchraydigan **PL1** tarkibidagi yog' kislotani (RCOOH) aniqlash uchun bir qator tajribalar o'tkazildi. Qaytaruvchi ozonoliz jarayonida RCOOH ekvimolyar miqdorlarda uchta turli organik mahsulot hosil qiladi.",
-     "javob_md": "**PL1**: skelet d~2~c–b–c(a)–b–cd~2~ (glitserinning 1,3-holatlari orqali bog'langan; markaziy OH erkin). **Y**: markaziy OH ikki fosfat bilan H-bog' hosil qilgan monoanion."
+     "javob_md": "**PL1**: skelet d~2~c–b–c(a)–b–cd~2~ (glitserinning 1,3-holatlari orqali bog'langan; markaziy OH erkin). **Y**: markaziy OH ikki fosfat bilan H-bog' hosil qilgan monoanion.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>n ning <b>aniq qiymatini</b> toping (5.1 da faqat juft-toqligi kerak edi). Glitserinlarning 9 ta ochiq valentligidan 4 tasi fosforillarga, 4 tasi atsillarga ketadi, bittasi ochiq qoladi: n = 3·3 − 2·2 − 4 = <b>1</b>.</p>",
+       "<p>\"Peroksid bog' yo'q\" shartini ishlating: glitserinlar bir-biriga to'g'ridan-to'g'ri O–O orqali ulana olmaydi, demak ular <b>faqat fosfat orqali</b> bog'lanadi.</p>",
+       "<p>Skeletni yig'ing: 3 ta glitserin va 2 ta fosfat faqat bitta zanjir beradi — <b>c–b–c–b–c</b>. Markaziy glitserin ikki fosfat orasida, chetkilarida 2 tadan atsil. Yagona a (–H) markaziy glitserinning bo'sh valentligiga tushadi, ya'ni u erkin OH bo'lib qoladi.</p>",
+       "<p>Stereokimyoni shartdan tanlang: chetki glitserinlar <b>1,3-holatlari</b> orqali bog'langan variant kerakli diastereomerni beradi. Xiral enantiomerni chizing (bitta enantiomer so'ralgan).</p>",
+       "<p>Y uchun <b>nega</b> degan savolga javob chizing: birinchi proton ketgach, markaziy glitserinning erkin OH guruhi hosil bo'lgan anion bilan <b>ichki vodorod bog'</b> hosil qiladi va ikki fosfatni bog'lab halqa yopadi. Shu barqarorlashuv ikkinchi protonning ketishini qiyinlashtiradi → pK<sub>a2</sub> ≫ pK<sub>a1</sub>.</p>"
+      ],
+      "tekshiruv": "<p>Chizmani tekshiring: 4 ta atsil, 2 ta fosfat, 3 ta glitserin va aynan 1 ta erkin OH bo'lishi kerak. Y da vodorod bog'ini uzuq chiziq bilan aniq ko'rsating — uni chizmasangiz, savolning \"tushuntiruvchi tarzda\" degan talabi bajarilmaydi.</p>"
+     }
     },
     {
      "kod": "26n5.3",
@@ -2992,7 +3094,17 @@
       "stexiometriya"
      ],
      "shart_md": "Agar **PL1** ning ionlanmagan shakli atomlar orasida jami 255 ta $\\sigma$ va $\\pi$ bog' saqlasa, yog' kislotaning (RCOOH) molekulyar formulasini **aniqlang**. Javobingizni hisob-kitoblar bilan **asoslang**.\n\n*Agar **PL1** ning tuzilish formulasini topa olmagan bo'lsangiz, 5.1 dagi a–d fragmentlardan foydalanishingiz mumkin.*\n\n100 g RCOOH 181.0 g yod bilan reaksiyaga kirishadi. RCOOH **X** bilan ham xuddi shunday reaksiyaga kirishib, yodning massa ulushi 36.57% bo'lgan birikish mahsuloti (addukt) hosil qiladi.",
-     "javob_md": "RCOOH — C~17~H~31~COOH (C~18~H~32~O~2~), ikkita C=C bog'li."
+     "javob_md": "RCOOH — C~17~H~31~COOH (C~18~H~32~O~2~), ikkita C=C bog'li.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Ozonoliz natijasidan C=C sonini chiqaring: n ta qo'sh bog' zanjirni (n+1) ta bo'lakka ajratadi. Uchta mahsulot berilgan → <b>N(C=C) = 2</b>.</p>",
+       "<p>R = C<sub>x</sub>H<sub>y</sub> uchun vodorodni x orqali ifodalang. To'yingan atsil qoldig'i C<sub>x</sub>H<sub>2x+1</sub> bo'lardi; har bir C=C ikkita H ni olib ketadi: <b>y = 2x + 1 − 4 = 2x − 3</b></p>",
+       "<p>PL1 dagi barcha σ va π bog'larni fragmentlar bo'yicha sanab, x va y orqali yozing:<br>0,5·1 + 5·2 + 11,5·3 + 4·(3 + 2x + 0,5y) = 255 → <b>4x + y = 99</b></p>",
+       "<p>Ikki tenglamani birlashtiring: 4x + (2x − 3) = 99 → 6x = 102 → <b>x = 17, y = 31</b></p>",
+       "<b>RCOOH = C<sub>17</sub>H<sub>31</sub>COOH = C<sub>18</sub>H<sub>32</sub>O<sub>2</sub></b> — linol kislota."
+      ],
+      "tekshiruv": "<p>To'yinmaganlik darajasi bilan tekshiring: C<sub>18</sub>H<sub>32</sub>O<sub>2</sub> uchun (2·18 + 2 − 32)/2 = 3 = 2 ta C=C + 1 ta C=O ✓ Natija biologik jihatdan ham mantiqiy: linol kislota sutemizuvchilar kardiolipinining asosiy komponenti.</p>"
+     }
     },
     {
      "kod": "26n5.4",
@@ -3054,7 +3166,17 @@
       "stexiometriya"
      ],
      "shart_md": "**X** ning molekulyar formulasini **aniqlang**. Javobingizni hisob-kitoblar bilan **asoslang**.\n\n**PL1** ning fazaviy xulq-atvori pH ga bog'liq. Fiziologik sharoitlarda **PL1** dianion holida bo'ladi va lamellyar faza hosil qiladi.",
-     "javob_md": "**X** — IBr (yod monobromid)."
+     "javob_md": "**X** — IBr (yod monobromid).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>\"Yod soni\" ta'rifini aniq oling: <b>100 g yog' kislota biriktiradigan I<sub>2</sub> massasi (g)</b>. Har bir C=C bitta I<sub>2</sub> ni biriktiradi.</p>",
+       "<p>Birinchi tenglamani yozing: 181,0 = N(C=C)·253,8 / M(RCOOH) · 100 → <b>M/N = 140,2</b></p>",
+       "<p>Ikkinchi tenglamani adduktdan yozing. X = I–Hal bo'lsa, har bir C=C ga bitta I va bitta Hal qo'shiladi:<br>0,3657 = N·126,9 / (M + N·(126,9 + A<sub>Hal</sub>))</p>",
+       "<p>M/N = 140,2 ni qo'ying: 140,2 + 126,9 + A<sub>Hal</sub> = 126,9/0,3657 = 347,0 → <b>A<sub>Hal</sub> = 79,9</b> = Br</p>",
+       "<p>Demak <b>X = IBr</b> (yod monobromid).</p>"
+      ],
+      "tekshiruv": "<p>Faraz qilib tekshiring: agar X = I<sub>2</sub> bo'lganida, ω(I) = 253,8/(140,2 + 253,8) = 64,4% chiqardi, berilgan 36,57% emas. Demak X ikkinchi, yengilroq galogenni tutishi shart.</p>"
+     }
     },
     {
      "kod": "26n5.5",
@@ -3112,7 +3234,16 @@
       "biokimyo"
      ],
      "shart_md": "**PL1** dagi ikkala kislota qoldig'i ham protonlangan bo'lsa, u qanday lipid fazasini hosil qiladi? Bu savolni yechish uchun **PL1** tuzilishini bilish shart emasligini e'tiborga oling.\n\nTo'g'ri javobni **belgilang**.\n\n![Asl manba, 25-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r021_b25.png)\n\n| (a) mitsellyar | (b) lamellyar | (c) geksagonal | (d) teskari geksagonal |\n|---|---|---|---|\n\n<!-- sahifa 26 -->\n\nQuyidagi tenglashtirilgan reaksiya tenglamalari **PL1–PL3** fosfolipidlarining gidrolizini ko'rsatadi:\n\n![Asl manba, 26-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r022_b26.png)\n\n*Rasmda: **PL1** + 8 H~2~O → 4 RCOOH + 2 H~3~PO~4~ + 3 (glitserin, HOCH~2~CH(OH)CH~2~OH); **PL2** + 8 H~2~O → 4 RCOOH + 2 H~3~PO~4~ + **Z** + 2 (glitserin); **PL3** + *m* H~2~O → 2 RCOOH + H~3~PO~4~ + etanol (CH~3~CH~2~OH) + glitserin.*\n\n- **PL2** ning ionlanmagan shakli atomlar orasida jami 254 ta $\\sigma$ va $\\pi$ bog' saqlaydi. U xiral va **PL1** ga qaraganda simmetriyaliroq molekula;\n- **Z** faqat C, H va O dan iborat va katalizator ishtirokida H~2~ bilan reaksiyaga kirishmaydi;\n- **PL3** fosfolipidi fiziologik pH qiymatlarida zaryadlangan molekula bo'lib, enantiomerlar jufti holida mavjud.",
-     "javob_md": "To'g'ri javob — (d) teskari geksagonal faza."
+     "javob_md": "To'g'ri javob — (d) teskari geksagonal faza.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Lipid fazasini nima belgilashini eslang: <b>bosh guruh va gidrofob dumlar hajmlari nisbati</b>. Bosh katta → mitsella; teng → lamellyar; dum katta → teskari geksagonal.</p>",
+       "<p>PL1 ning geometriyasini baholang: <b>4 ta</b> atsil zanjiri, lekin atigi <b>2 ta</b> fosfat bosh guruhi. Dum tomoni allaqachon og'ir — shuning uchun dianion holida ham u mitsella emas, lamellyar faza beradi.</p>",
+       "<p>Protonlanish bosh guruhga nima qilishini o'ylang: zaryad yo'qoladi, zaryad bilan birga <b>gidrat qobig'i</b> ham ketadi. Bosh guruhning effektiv hajmi <b>kichrayadi</b>.</p>",
+       "<p>Demak dum/bosh nisbati yanada ortadi va faza lamellyardan dumlar tomoniga siljiydi → <b>(d) teskari geksagonal</b>.</p>"
+      ],
+      "tekshiruv": "<p>Yo'nalishni tekshiring: siljish faqat bir tomonga bo'lishi mumkin. Agar bosh guruh kattalashganida (masalan qo'shimcha zaryad olganida), faza teskari yo'nalishda — lamellyardan geksagonal yoki mitsellaga tomon siljirdi.</p>"
+     }
     },
     {
      "kod": "26n5.6",
@@ -3174,7 +3305,17 @@
       "biokimyo"
      ],
      "shart_md": "Yog' kislota qoldiqlarini R bilan belgilab, **PL2** va **PL3** tuzilishlarini **chizing**. Kerakli joylarda stereokimyoni **ko'rsating**.\n\n<!-- sahifa 27 -->",
-     "javob_md": "**PL2**: markaziy glitserin o'rniga propan-1,3-diol; **PL3**: 1,2-diatsilglitserin-3-(etil fosfat)."
+     "javob_md": "**PL2**: markaziy glitserin o'rniga propan-1,3-diol; **PL3**: 1,2-diatsilglitserin-3-(etil fosfat).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Gidroliz tenglamalarini ma'lumot manbai sifatida o'qing. PL1 + <b>8</b> H<sub>2</sub>O → 4 RCOOH + 2 H<sub>3</sub>PO<sub>4</sub> + 3 glitserin: 8 ta suv = 8 ta efir bog'i uzilgan.</p>",
+       "<p>PL2 ni solishtiring: u ham 8 ta suv ishlatadi va bir xil 4 RCOOH + 2 H<sub>3</sub>PO<sub>4</sub> beradi, lekin glitserin 3 emas <b>2 ta</b>, ustiga Z chiqadi. Demak PL2 ning skeleti PL1 niki bilan bir xil, faqat <b>markaziy glitserin o'rnida Z</b> turadi.</p>",
+       "<p>Z ni to'rtta shartdan toping: faqat C, H, O; H<sub>2</sub> bilan reaksiyaga kirishmaydi (qo'sh bog' yo'q); PL2 da bog'lar PL1 dagidan 1 taga kam; PL2 simmetriyaliroq. Glitserindan <b>bitta kislorodni olib tashlang</b> → <b>propan-1,3-diol</b>: bog'lar 1 taga kamayadi ✓, markaziy stereomarkaz yo'qoladi va simmetriya ortadi ✓</p>",
+       "<p>PL2 ni chizing: ikki chetida 1,2-diatsilglitserin, markazda propan-1,3-diol, ikkalasi fosfatlar orqali ulangan. Chetki glitserinlarning C2 lari stereomarkaz bo'lib qoladi → molekula xiral ✓</p>",
+       "<p>PL3 ni o'z gidrolizidan chiqaring: 2 RCOOH + 1 H<sub>3</sub>PO<sub>4</sub> + etanol + 1 glitserin. Demak bitta glitserinda 2 ta atsil, fosfat esa etanol bilan efir bog'langan: <b>1,2-diatsilglitserin-3-(etilfosfat)</b>.</p>"
+      ],
+      "tekshiruv": "<p>PL3 ni ikki belgi bilan tasdiqlang: fosfatning qolgan OH guruhi fiziologik pH da deprotonlanadi, demak molekula zaryadli ✓; glitserinning C2 si stereomarkaz, demak enantiomerlar jufti mavjud ✓ Ikkala chizmada ham stereokimyoni ko'rsatishni unutmang.</p>"
+     }
     }
    ]
   },
@@ -3315,7 +3456,17 @@
       "kvant kimyosi"
      ],
      "shart_md": "Hückel qoidasiga asoslanib, C~18~, C~16~, ^3^C~13~ va ^1^C~13~ ning har birida mavjud bo'lgan alohida aromatik (**A**) va antiaromatik (**AA**) $\\pi$-sistemalar soni bilan jadvalni **to'ldiring**. **Barcha bo'sh kataklarni to'ldiring.**\n\nKeyinchalik siklo[n]uglerodlar C~10~, C~12~, C~14~, C~20~ va C~26~ sirtda degalogenlash va retro-Bergman (1) reaksiyalarining birgalikdagi qo'llanilishi orqali hosil qilindi. C~14~ sintezi davomida olingan AKM tasvirlari quyida keltirilgan:\n\n![Asl manba, 27-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r023_b27.png)\n\n*Rasmda: retro-Bergman reaksiyasi (1) — 1,4-diradikal benzol halqasining (H, H, R, R o'rinbosarli) ochilib, ikkita alkin (–C≡C–R) guruhli en-diin hosil qilishi.*\n\n![Asl manba, 27-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r024_b27.png)\n\n*Rasmda: perxlorlangan antratsen (C~14~Cl~10~) → (−2Cl^•^) **A** → (−5Cl^•^) **B** → (−2Cl^•^) **C** → (−Cl^•^) C~14~; shuningdek **A** → (−3Cl^•^) **D**. A, B, C, D va C~14~ — AKM tasvirlari.*",
-     "javob_md": "A / AA: C~18~ — 2 / 0; C~16~ — 0 / 2; ^3^C~13~ — 0 / 0; ^1^C~13~ — 1 / 1."
+     "javob_md": "A / AA: C~18~ — 2 / 0; C~16~ — 0 / 2; ^3^C~13~ — 0 / 0; ^1^C~13~ — 1 / 1.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Siklouglerodning kalit xususiyatini eslang: har bir uglerod <b>sp-gibrid</b>, shuning uchun molekulada <b>ikkita o'zaro perpendikulyar π-sistema</b> bor — biri halqa tekisligida, ikkinchisi unga tik. Har bir sistemani <b>alohida</b> baholash kerak.</p>",
+       "<p>Elektronlarni taqsimlang: har bir uglerod har bir sistemaga bittadan p-elektron beradi. Demak C<sub>n</sub> da har bir sistemada <b>n ta</b> π-elektron bo'ladi.</p>",
+       "<b>C<sub>18</sub>:</b> har bir sistemada 18 ta elektron. 18 = 4·4 + 2 → ikkalasi ham <b>aromatik</b>. A = 2, AA = 0",
+       "<b>C<sub>16</sub>:</b> har bir sistemada 16 ta elektron. 16 = 4·4 → ikkalasi ham <b>antiaromatik</b>. A = 0, AA = 2",
+       "<b>C<sub>13</sub>:</b> jami 26 ta elektron, toq son muammo tug'diradi. <b>Triplet</b> (S = 1) da ular 13 + 13 bo'lib taqsimlanadi: 13 na 4n, na 4n+2 → ikkala sistema ham <b>na aromatik, na antiaromatik</b> (0/0). <b>Singlet</b> (S = 0) da ikki elektron juftlashadi: 14 + 12 → bittasi aromatik (14 = 4·3+2), ikkinchisi antiaromatik (12 = 4·3) → 1/1."
+      ],
+      "tekshiruv": "<p>Har bir ustunda A + AA ≤ 2 bo'lishi kerak, chunki sistemalar atigi ikkita. Triplet holatda 0/0 chiqishi g'alati tuyulsa ham to'g'ri: toq sonli elektron Hückel qoidasining ikkala shartiga ham mos kelmaydi.</p>"
+     }
     },
     {
      "kod": "26n6.2",
@@ -3389,7 +3540,18 @@
       "mexanizm"
      ],
      "shart_md": "**B–D** tuzilishlarini **chizing**. Ular bir yoki bir nechta juftlashmagan elektronlarga ega bo'lishi mumkinligini e'tiborga oling. **A** ning tuzilishi namuna sifatida berilgan.\n\n<!-- sahifa 28 -->",
-     "javob_md": "**B** — C~14~Cl~3~ (ochilgan, ikkita alkinli radikal); **C** — C~14~Cl radikali; **D** — C~14~Cl~5~ (xloralkinil o'rinbosarli naftalin biradikali)."
+     "javob_md": "**B** — C~14~Cl~3~ (ochilgan, ikkita alkinli radikal); **C** — C~14~Cl radikali; **D** — C~14~Cl~5~ (xloralkinil o'rinbosarli naftalin biradikali).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Chizishdan <b>oldin</b> har bir bosqichda qolgan xlor atomlarini sanang — bu eng arzon qadam va u chizmani yarim belgilab beradi. C<sub>14</sub>Cl<sub>10</sub> → A (−2Cl) = C<sub>14</sub>Cl<sub>8</sub> → B (−5Cl) = <b>C<sub>14</sub>Cl<sub>3</sub></b> → C (−2Cl) = <b>C<sub>14</sub>Cl</b> → C<sub>14</sub>. Boshqa tarmoq: A (−3Cl) → D = <b>C<sub>14</sub>Cl<sub>5</sub></b></p>",
+       "<p>Retro-Bergman reaksiyasini (1) aniq o'qing: <b>1,4-biradikal benzol halqasi ochilib, ikkita alkin tutgan en-diin beradi</b>. Ya'ni bitta halqa yo'qoladi va ikkita C≡C paydo bo'ladi.</p>",
+       "<p>A da radikal markazlari 9,10-holatlarda — bu antratsenning markaziy halqasi. Demak birinchi retro-Bergman aynan <b>markaziy halqani</b> ochadi.</p>",
+       "<b>B</b> (C<sub>14</sub>Cl<sub>3</sub>): markaziy halqa ochilgan, 1,5-holatlarda ikkita alkin, 3 ta Cl qolgan, radikal markazlari bor.",
+       "<b>C</b> (C<sub>14</sub>Cl): yana bir halqa ochilib, deyarli to'liq siklik C<sub>14</sub> skeleti hosil bo'lgan — navbatlashuvchi uch va oddiy bog'lar, bitta Cl va radikal markaz.",
+       "<b>D</b> (C<sub>14</sub>Cl<sub>5</sub>): A dan boshqa yo'l bilan, faqat bitta halqa ochilgan — ikkita xloralkinil o'rinbosarli <b>naftalin biradikali</b>."
+      ],
+      "tekshiruv": "<p>Har bir chizmada <b>radikal markazlarini aniq belgilang</b> — ular ko'rsatilmasa yoki noto'g'ri bo'lsa ball ayiriladi. Uglerodlar sonini ham tekshiring: barcha bosqichlarda C atomlari 14 ta bo'lib qoladi, faqat Cl kamayadi.</p>"
+     }
     },
     {
      "kod": "26n6.3",
@@ -3452,7 +3614,17 @@
       "organik sintez"
      ],
      "shart_md": "C~n~ ni AKM yordamida sintez qilishda qo'llaniladigan kuchlanishlar har xil bo'lishi mumkin. Berilgan C–X bog' energiyalaridan foydalanib, elektronlarga 2.5 V kuchlanish ta'sir etganda retro-Bergman reaksiyasi orqali C~18~ sintezi uchun galogenlangan reagentdagi mumkin bo'lgan galogen(lar)ni **tanlang**.\n\n| Bog' (C–X) | Bog'ning uzilish energiyasi / kJ mol^−1^ |\n|---|---|\n| C–F | 467 |\n| C–Cl | 346 |\n| C–Br | 290 |\n| C–I | 228 |\n\n2025-yilda birinchi nisbatan barqaror siklo[48]uglerod sintez qilindi. Molekula **E** makrotsikli bilan katenatsiya (bir-biriga ilashgan halqalar hosil qilish) orqali barqarorlashtirilgan va dastlab musbat rejimdagi elektrospreyli mass-spektrometriya yordamida tavsiflangan.\n\n![Asl manba, 28-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r025_b28.png)\n\n*Rasmda: C~48~ halqasi (navbatlashuvchi uch va oddiy bog'lar) va **E** makrotsikli, C~40~H~34~N~2~O~3~ (1,10-fenantrolin fragmentli makrotsikl).*",
-     "javob_md": "Faqat I (C–I: 228 kJ mol^−1^ ≤ 241.2 kJ mol^−1^)."
+     "javob_md": "Faqat I (C–I: 228 kJ mol^−1^ ≤ 241.2 kJ mol^−1^).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Bu punkt butunlay <b>birliklarni o'tkazish</b> haqida. 2,5 V kuchlanish bitta elektronga 2,5 eV energiya beradi.</p>",
+       "<p>eV ni kJ/mol ga o'tkazing. 1 eV = N<sub>A</sub>·e = 6,022·10<sup>23</sup> · 1,602·10<sup>−19</sup> / 1000 = <b>96,485 kJ/mol</b> (Faradey doimiysi).</p>",
+       "<p>Berilgan energiyani hisoblang: E = 2,5 · 96,485 = <b>241,2 kJ/mol</b></p>",
+       "<p>Shartni yozing: bog' uzilishi uchun <b>BDE ≤ 241,2 kJ/mol</b> bo'lishi kerak.</p>",
+       "<p>Jadvaldan tanlang: C–I = 228 ✓; C–Br = 290 ✗, C–Cl = 346 ✗, C–F = 467 ✗. Javob — <b>faqat I</b>.</p>"
+      ],
+      "tekshiruv": "<p>Agar eV ni to'g'ridan-to'g'ri kJ bilan solishtirsangiz (2,5 va 228), javob mutlaqo boshqacha chiqadi. Bu yerda N<sub>A</sub> ga ko'paytirish — butun yechimning o'zagi. Natija kimyoviy jihatdan ham mantiqiy: C–I eng kuchsiz C–galogen bog'i.</p>"
+     }
     },
     {
      "kod": "26n6.4",
@@ -3526,7 +3698,17 @@
       "analitik kimyo"
      ],
      "shart_md": "Olingan mass-spektrda to'rtta intensiv cho'qqi kuzatildi, *m/z*: 591, 783, 879 va 1174. Ushbu ionlarning tarkibini **taklif qiling**. Butun sonli atom massalaridan **foydalaning** va hech qanday fragmentlanish sodir bo'lmagan deb **hisoblang**. *m/z* = 591 ga mos ion namuna sifatida berilgan.\n\n<!-- sahifa 29 -->\n\nSikloparafenilen (CPP) — odatda uglerod nanogardishi (nanohoop) deb ataladigan yana bir siklik, yuqori darajada kuchlangan (tarang) molekula. Bu sinfning ma'lum bo'lgan eng kichik vakili — [5]CPP sintezi quyida keltirilgan; bunda PhI(OAc)~2~ ikki elektronli oksidlovchi vazifasini bajaradi.\n\n![Asl manba, 29-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r026_b29.png)\n\n*Rasmdagi yozuvlar: boshlang'ich modda — 4-(4-bromfenil)-4-gidroksisiklogeksa-2,5-dien-1-on; 1. NaH, 2. 4'-(TBSO)-bifenil-4-il-litiy → **F**; TESCl (2 ekviv.), imidazol → **G**; LiOH → **H** (C~36~H~47~BrO~3~Si~2~); PhI(OAc)~2~, H~2~O → **I**; 1. NaH, 2. 4-bromfenillitiy → **J**; TESCl (2 ekviv.), imidazol → **K**; Ni(COD)~2~ (2 ekviv.), 2,2'-bipiridin (2 ekviv.) → **L** (C~54~H~80~O~4~Si~4~); 1. n-Bu~4~NF (4 ekviv.), 2. SnCl~2~ (ortiqcha) → [5]CPP. COD = siklookta-1,5-dien; TBSCl = tert-butildimetilsilil xlorid; TESCl = trietilsilil xlorid; Imidazole — imidazol; 2,2'-Bipyridine — 2,2'-bipiridin.*\n\n(equiv. = ekvivalent, excess = ortiqcha)",
-     "javob_md": "591 — [E + H]^+^; 783 — [C~48~E~3~ + 3H]^3+^; 879 — [C~48~E~2~ + 2H]^2+^; 1174 — [C~48~E~3~ + 2H]^2+^."
+     "javob_md": "591 — [E + H]^+^; 783 — [C~48~E~3~ + 3H]^3+^; 879 — [C~48~E~2~ + 2H]^2+^; 1174 — [C~48~E~3~ + 2H]^2+^.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Ikkala halqaning massasini hisoblang: C<sub>48</sub> = 48·12 = <b>576</b>; E = C<sub>40</sub>H<sub>34</sub>N<sub>2</sub>O<sub>3</sub> = 480 + 34 + 28 + 48 = <b>590</b>.</p>",
+       "<p>Berilgan namunadan ionlanish turini aniqlang: 591 = 590 + 1 = [E + H]<sup>+</sup>. Demak ionlar <b>protonlanish</b> orqali hosil bo'ladi va umumiy formula m/z = (M + z)/z.</p>",
+       "<p>Ikkita noma'lumni belgilang: nechta E halqasi ilashgan (x) va nechta proton qo'shilgan (z). M = 576 + 590x.</p>",
+       "<p>Kichik jadval tuzing (x = 1, 2, 3 va z = 1, 2, 3):<br>C<sub>48</sub>E → 1167 / 584 / 389,7<br>C<sub>48</sub>E<sub>2</sub> → 1757 / <b>879</b> / 586,3<br>C<sub>48</sub>E<sub>3</sub> → 2347 / <b>1174</b> / <b>783</b></p>",
+       "<p>Mos keltiring: <b>783 = [C<sub>48</sub>E<sub>3</sub> + 3H]<sup>3+</sup></b>; <b>879 = [C<sub>48</sub>E<sub>2</sub> + 2H]<sup>2+</sup></b>; <b>1174 = [C<sub>48</sub>E<sub>3</sub> + 2H]<sup>2+</sup></b></p>"
+      ],
+      "tekshiruv": "<p>1174 va 783 <b>bir xil molekulaning</b> ikki va uch zaryadli ionlari: 1174·2 = 2348 va 783·3 = 2349 — farq atigi bitta proton ✓ Agar faqat bir zaryadli ionlarni ko'rib chiqsangiz, hech qaysi cho'qqi mos kelmaydi; ko'p zaryadlilikni esga olish bu punktning kaliti.</p>"
+     }
     },
     {
      "kod": "26n6.5",
@@ -3648,7 +3830,18 @@
       "mexanizm"
      ],
      "shart_md": "**F–L** tuzilishlarini **chizing**.\n\n<!-- sahifa 30 -->\n\nYangi avlod nanobelbog'lari porfirin halqalari va uch bog'lardan shablon (template) sintez usuli yordamida qurilgan. *Ko'rsatma:* **M** — termodinamik mahsulot bo'lib, to'rt xil protonga ega.\n\n![Asl manba, 30-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r027_b30.png)\n\n*Rasmdagi yozuvlar: toluol, t-BuCl (2 ekviv.), AlCl~3~ → **M**; 1) NBS, (BzO)~2~; 2) HMTA; 3) HCl, H~2~O → **N**; 1) dipirrometan, CF~3~COOH; 2) DDQ; 3) Zn(OAc)~2~ → **O**; NBS → **Q**; 1) Pd^0^, PPh~3~, CuI, (C~6~H~13~)~3~Si–C≡CH; 2) n-Bu~4~NF → **R**; R + p-benzoxinon, PdCl~2~, PPh~3~, CuI, geksakis[4-(piridin-4-il)fenil]benzol shabloni → shablon–nanohalqa kompleksi; DABCO bilan shablonni ajratish → **P6** (Zn-porfirin–butadiin halqasi, 6 birlik). HMTA = geksametilentetramin (urotropin); DDQ = 2,3-dixlor-5,6-disiano-1,4-benzoxinon; NBS = N-bromsuksinimid; (BzO)~2~ = benzoil peroksid.*\n\n(equiv. = ekvivalent)",
-     "javob_md": "**F**–**L**: [5]CPP sintezidagi oraliq birikmalar: F — diol; G — bis-TES; H — fenol; I — p-xinol; J — diol; K — tetra-TES; L — makrotsikl."
+     "javob_md": "**F**–**L**: [5]CPP sintezidagi oraliq birikmalar: F — diol; G — bis-TES; H — fenol; I — p-xinol; J — diol; K — tetra-TES; L — makrotsikl.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>24 ballik bu punktni <b>ettita mustaqil bosqich</b> deb qarang. Hammasini birdan emas, har bir reagentni alohida \"tarjima\" qiling.</p>",
+       "<p>Reagentlar lug'atini tuzib oling: <b>NaH + ArLi</b> — OH ni deprotonlab, keyin karbonilga nukleofil birikish; <b>TESCl/imidazol</b> — OH ni himoyalash; <b>LiOH</b> — TBS silil efirini ochib, erkin fenol berish; <b>PhI(OAc)<sub>2</sub>/H<sub>2</sub>O</b> — fenolning ikki elektronli oksidlovchi dearomatizatsiyasi (p-xinol); <b>Ni(COD)<sub>2</sub>/bipy</b> — aril bromidlarning Yamamoto kuplanishi.</p>",
+       "<p>Boshlang'ich moddani aniq o'qing: 4-(4-bromfenil)-4-gidroksisiklogeksa-2,5-dien-1-on — unda <b>keton</b> va <b>uchlamchi spirt</b> bor. <b>F</b>: ArLi ketonga qo'shiladi → ikkinchi uchlamchi spirt, ya'ni diol. <b>G</b>: ikkala OH TES bilan himoyalanadi.</p>",
+       "<b>H</b> (C<sub>36</sub>H<sub>47</sub>BrO<sub>3</sub>Si<sub>2</sub>): formulada <b>atigi 2 ta Si</b> bor — demak LiOH TBS ni olib tashlagan, TES lar qolgan. H — erkin fenol.",
+       "<b>I</b>: PhI(OAc)<sub>2</sub>/H<sub>2</sub>O fenolni dearomatizatsiya qiladi → yangi keton va OH tutgan p-xinol. <b>J</b>: unga yana aril-litiy qo'shiladi → diol. <b>K</b>: barcha OH lar TES bilan himoyalanadi.",
+       "<b>L</b>: Ni(COD)<sub>2</sub> ikkita aril bromidni o'zaro kuplab <b>makrotsikl</b> hosil qiladi. Bu [5]CPP ning himoyalangan ko'rinishi."
+      ],
+      "tekshiruv": "<p>Berilgan molekulyar formulalar (H va L) — tekshiruv vositasi, ularni e'tiborsiz qoldirmang. Si atomlari sonini sanang: har bir TES bitta Si beradi, demak Si soni qancha himoya guruhi qolganini aniq aytadi.</p>"
+     }
     },
     {
      "kod": "26n6.6",
@@ -3746,7 +3939,17 @@
       "koordinatsion kimyo"
      ],
      "shart_md": "**M–R** tuzilishlarini **chizing**.\n\n<!-- sahifa 31 -->\n\nAromatik halqalar birikib makrotsikl hosil qilganda, oksidlanish yoki qaytarilish global aromatiklikni yuzaga keltirishi mumkin: bunda π-elektronlar butun makrotsikl bo'ylab delokallanadi. Bu delokallanishda faqat halqa bo'ylab uzluksiz qo'shmalangan yo'lni hosil qiluvchi π-sistema ishtirok etadi. Masalan, [n]CPP lar elektron qo'shilishi yoki chiqarib olinishi natijasida global aromatik bo'lib qolishi mumkin. π-elektronlar soni faqat quyida qalin chiziq bilan ko'rsatilgan yo'l bo'ylab hisoblanadi.\n\n![Asl manba, 31-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r028_b31.png)\n\n**P6** oksidlanganda u global aromatiklik ham, global antiaromatiklik ham namoyon qilishi mumkin.",
-     "javob_md": "**M** — 1,3-di-*tert*-butil-5-metilbenzol; **N** — 3,5-di-*tert*-butilbenzaldegid; **O** — Zn-5,15-diarilporfirin; **Q** — 10,20-dibrom hosila; **R** — 10,20-dietinil hosila."
+     "javob_md": "**M** — 1,3-di-*tert*-butil-5-metilbenzol; **N** — 3,5-di-*tert*-butilbenzaldegid; **O** — Zn-5,15-diarilporfirin; **Q** — 10,20-dibrom hosila; **R** — 10,20-dietinil hosila.",
+     "zanjir": {
+      "qadamlar": [
+       "<b>M</b> ni shartdagi \"<b>to'rt xil proton</b>\" ko'rsatmasidan chiqaring. Toluol + 2 t-BuCl/AlCl<sub>3</sub> — Fridel–Krafts alkillanishi; t-Bu juda hajmli, shuning uchun orto holatga bormaydi. Agar t-Bu lar 3 va 5 holatlarda bo'lsa: H-2 (1 ta), H-4 va H-6 (ekvivalent), CH<sub>3</sub>, t-Bu — aynan <b>4 xil</b> ✓ → <b>1,3-di-tert-butil-5-metilbenzol</b>",
+       "<b>N</b> uchun uch bosqichni ketma-ket o'qing: NBS/(BzO)<sub>2</sub> — benzil holatida radikal bromlash (CH<sub>3</sub> → CH<sub>2</sub>Br); HMTA (urotropin) va HCl/H<sub>2</sub>O — <b>Delépine–Sommelet</b> reaksiyasi, benzil bromidni aldegidga aylantiradi → <b>3,5-di-tert-butilbenzaldegid</b>",
+       "<b>O</b>: dipirrometan + aldegid (CF<sub>3</sub>COOH kataliz) → porfirinogen; DDQ uni oksidlab aromatik porfirin qiladi; Zn(OAc)<sub>2</sub> metall kiritadi → <b>5,15-bis(3,5-di-tert-butilfenil)porfirinato-Zn</b>",
+       "<b>Q</b>: NBS porfirinning bo'sh <b>mezo-holatlarini</b> (10 va 20) bromlaydi → 10,20-dibrom hosila.",
+       "<b>R</b>: Sonogashira kuplanishi (Pd<sup>0</sup>, CuI, trigeksilsililatsetilen) etinil guruhlarini kiritadi, so'ng n-Bu<sub>4</sub>NF silil himoyasini olib tashlaydi → <b>10,20-dietinil hosila</b>, keyingi butadiin halqasi uchun tayyor."
+      ],
+      "tekshiruv": "<p>M ni tekshirish usuli: taklif qilgan tuzilishingizdagi har xil protonlarni sanang. 1,2- yoki 1,4-joylashuvda proton turlari soni 4 ta chiqmaydi. Porfirin chizmalarida qo'sh bog'lar joylashuvini ham diqqat bilan tekshiring — bu yerda ham ball ayiriladi.</p>"
+     }
     },
     {
      "kod": "26n6.7",
@@ -3820,7 +4023,17 @@
       "kvant kimyosi"
      ],
      "shart_md": "Hückel qoidasiga asoslanib, global aromatiklikka erishish uchun **P6** dan chiqarib olinishi kerak bo'lgan elektronlarning eng kam soni *n*(*e*) ni **toping**. Global aromatik sistemadagi π-elektronlarning umumiy soni *n*(*t*) ni **yozing**.\n\n<!-- sahifa 32 -->",
-     "javob_md": "$n(e) = 2$; $n(t) = 82$."
+     "javob_md": "$n(e) = 2$; $n(t) = 82$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Birinchi va eng muhim qaror: <b>qaysi elektronlar sanaladi?</b> Faqat halqa bo'ylab uzluksiz qo'shmalangan yo'lda turganlari. Porfirin birligidagi boshqa π-elektronlar bu hisobga kirmaydi.</p>",
+       "<p>Bitta porfirin birligida shu yo'l bo'ylab <b>14 ta</b> π-elektron bor (porfirinning klassik 14-elektronli delokallanish yo'li).</p>",
+       "<p>P6 da 6 ta birlik bor: jami n = 14 · 6 = <b>84</b> ta π-elektron.</p>",
+       "<p>Hückel qoidasini qo'llang: aromatiklik uchun 4n + 2 kerak. 84 = 4·21 → bu <b>antiaromatik</b>. Eng yaqin 4n + 2 soni pastda: <b>82 = 4·20 + 2</b>.</p>",
+       "<p>Demak <b>n(e) = 2</b> ta elektron chiqarib olinadi va global aromatik sistemada <b>n(t) = 82</b> ta π-elektron qoladi.</p>"
+      ],
+      "tekshiruv": "<p>Yo'nalishni tekshiring: savol <b>oksidlanish</b> (elektron chiqarish) haqida, shuning uchun 84 dan pastga tushamiz. 86 ham 4n + 2 ga mos keladi (4·21 + 2), lekin unga yetish uchun elektron <b>qo'shish</b> kerak bo'lardi — bu savolning sharti emas.</p>"
+     }
     }
    ]
   },
