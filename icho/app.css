@@ -121,6 +121,11 @@ textarea { width: 100%; min-height: 64px; resize: vertical; }
 .rubrika .ball { font-weight: 700; color: var(--primary-text); white-space: nowrap; }
 .taklif { font-size: var(--fs-12); color: var(--warn); }
 details.batafsil > summary { cursor: pointer; color: var(--primary-text); font-weight: 600; margin: 6px 0; }
+details.zanjir > summary { color: var(--accent-text); }
+.zanjir-q { margin: 6px 0 10px; padding-left: 22px; display: grid; gap: 8px; }
+.zanjir-q > li { padding-left: 4px; }
+.zanjir-q > li::marker { font-weight: 700; color: var(--accent-text); }
+.zanjir-q > li > p:last-child { margin-bottom: 0; }
 
 .banner { position: sticky; top: 56px; z-index: 10; }
 

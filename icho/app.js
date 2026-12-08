@@ -251,9 +251,17 @@ function ozbahoHtml(p) {
   return `<div class="yechim"><h3>Rasmiy javob</h3>
     <div class="matn">${p.javob}</div>
     ${p.maydonlar.filter((f) => f.tur === 'matn' && f.kutilgan).map((f) => `<div class="matn"><b>${f.nomi_html || ''}:</b> ${f.kutilgan}</div>`).join('')}
+    ${zanjirHtml(p)}
     ${rubrikaHtml(p)}
     <p><b>Javobingiz rasmiy javobga qanchalik mos?</b></p>
     <div class="qator"><button class="btn" data-amal="oz" data-v="t" data-kod="${p.kod}">To'liq mos</button><button class="btn btn--ikk" data-amal="oz" data-v="q" data-kod="${p.kod}">Qisman</button><button class="btn btn--ikk" data-amal="oz" data-v="x" data-kod="${p.kod}">Mos emas</button></div></div>`;
+}
+function zanjirHtml(p) {
+  const z = p.zanjir;
+  if (!z || !z.qadamlar || !z.qadamlar.length) return '';
+  return `<details class="batafsil zanjir" open><summary>Fikrlash zanjiri \u2014 bunga qanday yetib kelinadi</summary>
+    <ol class="zanjir-q">${z.qadamlar.map((q) => `<li class="matn">${q}</li>`).join('')}</ol>
+    ${z.tekshiruv ? `<div class="xabar xabar--i matn"><b class="sar">Tekshiruv</b>${z.tekshiruv}</div>` : ''}</details>`;
 }
 function rubrikaHtml(p) {
   if (!p.rubrika?.length) return '';
@@ -263,6 +271,7 @@ function yechimHtml(p, s, matnli) {
   return `<div class="yechim">
     <h3>Rasmiy javob</h3><div class="matn">${p.javob}</div>
     ${matnli ? p.maydonlar.filter((f) => f.tur === 'matn' && f.kutilgan).map((f) => `<div class="matn"><b>${f.nomi_html || ''}:</b> ${f.kutilgan}</div>`).join('') : ''}
+    ${zanjirHtml(p)}
     <details class="batafsil" ${s.s === 'y' ? 'open' : ''}><summary>Shu punktning to'liq yechimi</summary><div class="matn">${p.yechim || '<p>Yechim matni yo\'q.</p>'}</div>${p.asl_bet?.yechim ? `<p class="izoh-mayda">Asl yechim: ${p.asl_bet.yechim}-bet</p>` : ''}</details>
     ${rubrikaHtml(p)}
     <div class="kirit" style="margin-top:8px"><input type="text" style="flex:1;min-width:200px" data-xulosa="${p.kod}" value="${esc(s.x || '')}" placeholder="Bir qator xulosa (ixtiyoriy): asosiy g'oya nima edi?"></div>
