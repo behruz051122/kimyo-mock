@@ -694,7 +694,17 @@
       "kinetika"
      ],
      "shart_md": "Belousov–Jabotinskiy reaksiyasining (BJ reaksiyasi, BZ reaction) umumiy tenglashtirilgan reaksiya tenglamasini **yozing**. Eslatma: bu reaksiyada MA CO~2~ gacha oksidlanadi, BrO~3~^−^ Br^−^ gacha qaytariladi, Ce(IV) esa katalizator.",
-     "javob_md": "$3\\,\\mathrm{CH_2(COOH)_2} + 4\\,\\mathrm{BrO_3^-} \\rightarrow 9\\,\\mathrm{CO_2} + 4\\,\\mathrm{Br^-} + 6\\,\\mathrm{H_2O}$"
+     "javob_md": "$3\\,\\mathrm{CH_2(COOH)_2} + 4\\,\\mathrm{BrO_3^-} \\rightarrow 9\\,\\mathrm{CO_2} + 4\\,\\mathrm{Br^-} + 6\\,\\mathrm{H_2O}$",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Eslatmadagi uchta ma'lumotni ajratib oling: MA → CO<sub>2</sub>, BrO<sub>3</sub><sup>−</sup> → Br<sup>−</sup>, Ce — <b>katalizator</b>. Katalizator umumiy tenglamaga kirmaydi — bu birinchi soddalashtirish.</p>",
+       "<p>Elektron balansini tuzing. Malon kislotada CH<sub>2</sub>(COOH)<sub>2</sub> = C<sub>3</sub>H<sub>4</sub>O<sub>4</sub>: uglerodning o'rtacha oksidlanish darajasi 3x + 4 − 8 = 0 → x = +4/3. CO<sub>2</sub> da C = +4. Har bir C <sup>8</sup>/<sub>3</sub> e<sup>−</sup> beradi, 3 ta C → <b>8 e<sup>−</sup></b> bir molekuladan.</p>",
+       "<p>Brom tomoni: Br(+5) → Br(−1), ya'ni har bir BrO<sub>3</sub><sup>−</sup> <b>6 e<sup>−</sup></b> oladi.</p>",
+       "<p>Eng kichik umumiy karrali: EKUK(8, 6) = 24. Demak <b>3</b> MA (24 e<sup>−</sup> beradi) va <b>4</b> BrO<sub>3</sub><sup>−</sup> (24 e<sup>−</sup> oladi).</p>",
+       "<p>Qolganini tenglashtiring: 3 CH<sub>2</sub>(COOH)<sub>2</sub> + 4 BrO<sub>3</sub><sup>−</sup> → <b>9</b> CO<sub>2</sub> + 4 Br<sup>−</sup> + <b>6</b> H<sub>2</sub>O.</p>"
+      ],
+      "tekshiruv": "<p>Uchta balansni ham tekshiring. H: chapda 3·4 = 12, o'ngda 6·2 = 12 ✓. O: chapda 3·4 + 4·3 = 24, o'ngda 9·2 + 6 = 24 ✓. Zaryad: chapda −4, o'ngda −4 ✓</p>"
+     }
     },
     {
      "kod": "26n2.2",
@@ -833,7 +843,18 @@
       "mexanizm"
      ],
      "shart_md": "Statsionar holat yaqinlashuvidan foydalanib, **A** va **B jarayonlarda** HBrO~2~ ning statsionar molyar konsentratsiyalarini, [HBrO~2~]~A~ va [HBrO~2~]~B~ ni **hisoblang**.",
-     "javob_md": "$[\\mathrm{HBrO_2}]_A = 6.0\\times10^{-6}$ M; $[\\mathrm{HBrO_2}]_B = 5.04\\times10^{-11}$ M."
+     "javob_md": "$[\\mathrm{HBrO_2}]_A = 6.0\\times10^{-6}$ M; $[\\mathrm{HBrO_2}]_B = 5.04\\times10^{-11}$ M.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>\"Statsionar holat\" ni tarjima qiling: oraliq zarracha konsentratsiyasi o'zgarmaydi, ya'ni <b>hosil bo'lish tezligi = sarflanish tezligi</b>, d[X]/dt = 0. Har bir oraliq zarracha uchun bitta tenglama yoziladi.</p>",
+       "<p>Qaysi bosqichlar ishlashini belgilang: A jarayonda faqat (1)–(3), B jarayonda faqat (4)–(5). Boshqa bosqichlarni aralashtirmang.</p>",
+       "<p>A jarayonda <b>ikkita</b> oraliq zarracha bor, demak ikkita tenglama kerak:<br>d[BrO<sub>2</sub>•]/dt = 2k<sub>1</sub>[HBrO<sub>2</sub>][BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] − k<sub>2</sub>[BrO<sub>2</sub>•][Ce<sup>3+</sup>][H<sup>+</sup>] = 0<br>d[HBrO<sub>2</sub>]/dt = −k<sub>1</sub>[HBrO<sub>2</sub>][BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] + k<sub>2</sub>[BrO<sub>2</sub>•][Ce<sup>3+</sup>][H<sup>+</sup>] − 2k<sub>3</sub>[HBrO<sub>2</sub>]<sup>2</sup> = 0</p>",
+       "<b>Kalit hiyla:</b> ikkala tenglamani qo'shing. k<sub>2</sub> li hadlar o'zaro yo'qoladi va o'lchab bo'lmaydigan [BrO<sub>2</sub>•] tushib qoladi:<br>k<sub>1</sub>[HBrO<sub>2</sub>][BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] = 2k<sub>3</sub>[HBrO<sub>2</sub>]<sup>2</sup> → <b>[HBrO<sub>2</sub>]<sub>A</sub> = k<sub>1</sub>[BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] / 2k<sub>3</sub></b>",
+       "<p>B jarayon soddaroq: HBrO<sub>2</sub> (5) da hosil bo'lib, (4) da sarflanadi. Tezliklarni tenglang:<br>k<sub>5</sub>[BrO<sub>3</sub><sup>−</sup>][Br<sup>−</sup>][H<sup>+</sup>]<sup>2</sup> = k<sub>4</sub>[HBrO<sub>2</sub>][Br<sup>−</sup>][H<sup>+</sup>] → <b>[HBrO<sub>2</sub>]<sub>B</sub> = k<sub>5</sub>[BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] / k<sub>4</sub></b>. [Br<sup>−</sup>] qisqarib ketadi.</p>",
+       "<p>Sonlarni qo'ying: [HBrO<sub>2</sub>]<sub>A</sub> = 6,0·10<sup>−6</sup> M, [HBrO<sub>2</sub>]<sub>B</sub> = 5,04·10<sup>−11</sup> M.</p>"
+      ],
+      "tekshiruv": "<p>Ikkala natijaning tartibini solishtiring: A jarayonda HBrO<sub>2</sub> B jarayondagidan ~10<sup>5</sup> marta ko'p. Shuning uchun faza portretida sikl aniq ikkita gorizontal sathdan iborat bo'ladi — bu 2.4 punktda kerak bo'ladi.</p>"
+     }
     },
     {
      "kod": "26n2.3",
@@ -919,7 +940,16 @@
       "mexanizm"
      ],
      "shart_md": "[Br^−^]~critical~ ni **hisoblang**.",
-     "javob_md": "$[\\mathrm{Br^-}]_{critical} = 3.0\\times10^{-7}$ M"
+     "javob_md": "$[\\mathrm{Br^-}]_{critical} = 3.0\\times10^{-7}$ M",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Almashinish sharti shartning o'zida berilgan: A → B o'tishi uchun (4) bosqich tezligi (1) dan oshishi kerak. Demak aynan <b>almashinish nuqtasida r<sub>1</sub> = r<sub>4</sub></b>. Bu yerda hech narsa o'ylab topish kerak emas, faqat tenglikni yozish kerak.</p>",
+       "<p>Ikkala tezlikni yozing: k<sub>1</sub>[HBrO<sub>2</sub>][BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] = k<sub>4</sub>[HBrO<sub>2</sub>][Br<sup>−</sup>][H<sup>+</sup>]</p>",
+       "<p>Diqqat qiling: [HBrO<sub>2</sub>] va [H<sup>+</sup>] ikkala tomonda ham bor, demak <b>qisqaradi</b>. Javob ularga umuman bog'liq emas — 2.2 dagi qiymatlar bu yerda kerak emas.</p>",
+       "<p>Qoladi: <b>[Br<sup>−</sup>]<sub>critical</sub> = (k<sub>1</sub>/k<sub>4</sub>)·[BrO<sub>3</sub><sup>−</sup>]</b> = (1,0·10<sup>4</sup> / 2,0·10<sup>9</sup>) · 0,06 = <b>3,0·10<sup>−7</sup> M</b></p>"
+      ],
+      "tekshiruv": "<p>Natijani [Br<sup>−</sup>]<sub>max</sub> = 7,0·10<sup>−4</sup> M bilan solishtiring: kritik qiymat undan ~2300 marta kichik. Demak bromid kritik darajaga tushishi uchun sezilarli vaqt ketadi — bu 2.5 dagi davr bilan mos keladi.</p>"
+     }
     },
     {
      "kod": "26n2.4",
@@ -977,7 +1007,16 @@
       "kinetika"
      ],
      "shart_md": "[HBrO~2~] — [Br^−^] faza portretida [HBrO~2~] va [Br^−^] konsentratsiyalari vaqt o'tishi bilan **qaysi yo'nalishda** o'zgaradi? To'g'ri katakchani **belgilang**.",
-     "javob_md": "To'g'ri javob — soat mili yo'nalishidagi faza portreti (yuqori o'ngdagi)."
+     "javob_md": "To'g'ri javob — soat mili yo'nalishidagi faza portreti (yuqori o'ngdagi).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Avval mumkin bo'lmagan variantlarni chiqarib tashlang. Tebranish <b>davriy</b>, demak traektoriya yopiq sikl bo'lishi shart. Muvozanat nuqtasiga spiral bo'lib yaqinlashadigan variantlar darhol chiqib ketadi.</p>",
+       "<p>Har bir jarayon siklning qaysi sathida turishini aniqlang: A jarayonda [HBrO<sub>2</sub>] yuqori (~10<sup>−6</sup> M), B jarayonda juda past (~10<sup>−11</sup> M). Demak sikl bitta yuqori va bitta quyi gorizontal qismdan iborat.</p>",
+       "<p>Har bir jarayonda [Br<sup>−</sup>] qayoqqa siljiydi: A jarayonda Ce<sup>4+</sup> to'planadi va C jarayon orqali Br<sup>−</sup> hosil bo'ladi → <b>ortadi</b>. B jarayonda Br<sup>−</sup> (4) va (5) bosqichlarda sarflanadi → <b>kamayadi</b>.</p>",
+       "<p>Ikkalasini birlashtiring: yuqori chiziqda (A) [Br<sup>−</sup>] o'ngga, quyi chiziqda (B) chapga harakatlanadi. Bu <b>soat mili yo'nalishi</b>.</p>"
+      ],
+      "tekshiruv": "<p>Mantiqni almashinish shartlari bilan tekshiring: [Br<sup>−</sup>] kritik qiymatdan oshganda A → B (yuqoridan pastga), kritikdan pastga tushganda B → A (pastdan yuqoriga). Sikl yopiladi ✓</p>"
+     }
     },
     {
      "kod": "26n2.5",
@@ -1104,7 +1143,18 @@
       "kinetika"
      ],
      "shart_md": "Berilgan ma'lumotlar asosida BJ reaksiyasining tebranish davri $\\tau$ ni sekundlarda **hisoblang**.",
-     "javob_md": "$k^* = 0.161\\ \\mathrm{s^{-1}}$; $\\tau \\approx 48$ s."
+     "javob_md": "$k^* = 0.161\\ \\mathrm{s^{-1}}$; $\\tau \\approx 48$ s.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Shartdagi kalit jumlani toping: [Br<sup>−</sup>] max dan critical gacha <b>sekin</b> kamayadi, keyin <b>deyarli bir zumda</b> qaytadi. Demak davr ≈ faqat sekin bosqichning davomiyligi. Tez bosqichni hisobga olmaslik mumkin.</p>",
+       "<p>Sekin bosqich — B jarayon. U yerda Ce<sup>4+</sup> ≈ 0, shuning uchun k<sub>7</sub>[Ce<sup>4+</sup>][BMA] hadi tushib qoladi va hisob soddalashadi.</p>",
+       "<p>Br<sup>−</sup> ikkita bosqichda sarflanadi, ikkalasini ham yozing:<br>−d[Br<sup>−</sup>]/dt = k<sub>4</sub>[HBrO<sub>2</sub>]<sub>B</sub>[Br<sup>−</sup>][H<sup>+</sup>] + k<sub>5</sub>[BrO<sub>3</sub><sup>−</sup>][Br<sup>−</sup>][H<sup>+</sup>]<sup>2</sup></p>",
+       "<p>[Br<sup>−</sup>] ni qavsdan chiqaring. Qolgan hamma narsa B jarayon davomida o'zgarmas, demak ularni bitta <b>effektiv konstantaga</b> yig'ish mumkin:<br>−d[Br<sup>−</sup>]/dt = k*[Br<sup>−</sup>], &nbsp; k* = k<sub>4</sub>[HBrO<sub>2</sub>]<sub>B</sub>[H<sup>+</sup>] + k<sub>5</sub>[BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>]<sup>2</sup> = <b>0,161 s<sup>−1</sup></b></p>",
+       "<p>Bu <b>birinchi tartibli</b> tenglama. Uni integrallang: <b>τ = (1/k*)·ln([Br<sup>−</sup>]<sub>max</sub> / [Br<sup>−</sup>]<sub>critical</sub>)</b></p>",
+       "<p>Sonlarni qo'ying: τ = (1/0,161)·ln(7,0·10<sup>−4</sup> / 3,0·10<sup>−7</sup>) = (1/0,161)·ln(2333) = (1/0,161)·7,76 ≈ <b>48 s</b></p>"
+      ],
+      "tekshiruv": "<p>Natija tartibini baholang: ln(2333) ≈ 7,8 va 7,8/0,161 ≈ 48. BJ reaksiyasining haqiqiy tebranish davri ham o'nlab sekund — javob real tajribaga mos.</p>"
+     }
     },
     {
      "kod": "26n2.6",
@@ -1229,7 +1279,17 @@
       "kinetika"
      ],
      "shart_md": "BJ reaksiyasi borayotgan ochiq sistemada quyidagi amallar (**1–4**) bajarilsa, qanday ta'sir bo'ladi? Har bir holat uchun faqat bitta katakchani (**a–e**) **belgilang**.\n\n| Amallar | Ta'sirlar |\n|---|---|\n| 1. **A jarayon** davomida oz miqdorda Ce^4+^ qo'shish. | [ a ] **A jarayonni** uzaytiradi |\n| 2. **B jarayon** davomida oz miqdorda Ag^+^ qo'shish. | [ b ] **B jarayonni** uzaytiradi |\n| 3. **B jarayon** davomida oz miqdorda Br^−^ qo'shish. | [ c ] **A jarayon** **B jarayonga** almashadi |\n| 4. Br^−^ ni uzluksiz qo'shib borish. | [ d ] **B jarayon** **A jarayonga** almashadi |\n| | [ e ] tebranishlar to'xtaydi |",
-     "javob_md": "1 — c; 2 — d; 3 — b; 4 — e."
+     "javob_md": "1 — c; 2 — d; 3 — b; 4 — e.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>To'rtta holatni alohida o'ylamang. Hammasi uchun <b>bitta mezon</b> bor: ta'sir [Br<sup>−</sup>] ni [Br<sup>−</sup>]<sub>critical</sub> ga nisbatan qayoqqa suradi? Shundan r<sub>1</sub> va r<sub>4</sub> nisbati, undan esa javob kelib chiqadi.</p>",
+       "<b>1. A jarayonda Ce<sup>4+</sup>.</b> Ce<sup>4+</sup> C jarayonda BMA bilan reaksiyaga kirib Br<sup>−</sup> hosil qiladi. [Br<sup>−</sup>] ortadi → r<sub>4</sub> > r<sub>1</sub> → A jarayon B ga almashadi. → <b>c</b>",
+       "<b>2. B jarayonda Ag<sup>+</sup>.</b> AgBr cho'kmaga tushadi va bromidni eritmadan olib ketadi. [Br<sup>−</sup>] kamayadi → r<sub>1</sub> > r<sub>4</sub> → B jarayon A ga almashadi. → <b>d</b>",
+       "<b>3. B jarayonda Br<sup>−</sup>.</b> Jarayon almashmaydi (bromid hali kritikdan yuqori), lekin [Br<sup>−</sup>]<sub>max</sub> ortadi. 2.5 dagi formulaga qarang: τ = (1/k*)·ln([Br<sup>−</sup>]<sub>max</sub>/[Br<sup>−</sup>]<sub>crit</sub>) — max ortsa, vaqt uzayadi. → <b>b</b>",
+       "<b>4. Br<sup>−</sup> ni uzluksiz qo'shish.</b> Bromid hech qachon kritik darajadan pastga tushmaydi, demak B jarayon A ga o'ta olmaydi. Sikl uzilib qoladi. → <b>e</b>"
+      ],
+      "tekshiruv": "<p>Farqni ajrating: 1 va 2 chegarani <b>kesib o'tadi</b> (jarayon almashadi), 3 esa chegaragacha bo'lgan <b>masofani uzaytiradi</b> (jarayon uzayadi). Bir martalik va uzluksiz qo'shish ham har xil natija beradi.</p>"
+     }
     },
     {
      "kod": "26n2.7",
@@ -1290,7 +1350,17 @@
       "kinetika"
      ],
      "shart_md": "Tebranuvchi reaksiya sodir bo'layotgan **yopiq** sistemaning Gibbs energiyasi o'zgarish tezligini ($\\dfrac{dG}{dt}$) qaysi grafik sifat jihatdan to'g'ri ifodalaydi? To'g'ri katakchani **belgilang**.",
-     "javob_md": "To'g'ri javob — pastki o'ngdagi grafik: manfiy sohada so'nuvchi tebranishlar, nolga yaqinlashadi."
+     "javob_md": "To'g'ri javob — pastki o'ngdagi grafik: manfiy sohada so'nuvchi tebranishlar, nolga yaqinlashadi.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Ikkita mustaqil shartni alohida qo'llang: <b>(a)</b> termodinamika ishorani belgilaydi, <b>(b)</b> yopiq sistema oxir-oqibat muvozanatga keladi.</p>",
+       "<p>O'z-o'zidan boradigan jarayonda yopiq sistemada Gibbs energiyasi faqat kamayadi: <b>dG/dt ≤ 0</b>. Demak grafik hech qachon musbat sohaga chiqmaydi — bu bir qancha variantni darhol chiqarib tashlaydi.</p>",
+       "<p>Tebranish G ning <b>monoton</b> kamayishini buzadi, lekin uni ortishga majbur qilmaydi. Kamayish <b>tezligi</b> tebranadi, ishorasi esa o'zgarmaydi. Shuning uchun egri chiziq manfiy sohada to'lqinlanadi.</p>",
+       "<p>Yopiq sistemada reagentlar tugaydi, tebranish so'nadi va sistema muvozanatga keladi: amplituda kamayib, <b>dG/dt → 0</b>.</p>",
+       "<p>Demak to'g'ri grafik: manfiy sohada, amplitudasi kamayib boruvchi tebranishlar bilan nolga yaqinlashuvchi egri chiziq.</p>"
+      ],
+      "tekshiruv": "<p>Ikki xato variantni nima bilan rad etishini ayting: musbat sohaga chiqqani ikkinchi qonunni buzadi; amplitudasi so'nmagani esa yopiq sistemada abadiy harakatni anglatadi. Tebranish faqat <b>ochiq</b> sistemada cheksiz davom etadi.</p>"
+     }
     }
    ]
   },
@@ -1369,7 +1439,17 @@
       "organik sintez"
      ],
      "shart_md": "**COF-1** ning eng oddiy (empirik) formulasini **aniqlang** va **COF-1** dagi uglerodning massa ulushini (%, verguldan keyin ikki xona aniqlikda) **hisoblang**.",
-     "javob_md": "Empirik formula C~9~H~4~BO~2~; $w(\\mathrm{C}) = 69.77\\ \\%$."
+     "javob_md": "Empirik formula C~9~H~4~BO~2~; $w(\\mathrm{C}) = 69.77\\ \\%$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Reaksiyani aniq yozing: B3 (geksagidroksitrifenilen, C<sub>18</sub>H<sub>12</sub>O<sub>6</sub>) + A2 (benzol-1,4-diboron kislota, C<sub>6</sub>H<sub>8</sub>B<sub>2</sub>O<sub>4</sub>). Boronat efir hosil bo'lishida har bir B–OH va C–OH juftidan bitta H<sub>2</sub>O ajraladi.</p>",
+       "<p>Stexiometriyani bog'lanish markazlaridan chiqaring: B3 da 3 ta katexol jufti (6 ta OH), A2 da 2 ta B(OH)<sub>2</sub>. Har bir bor atomi bitta katexol juftini band qiladi → <b>2 B3 : 3 A2</b>.</p>",
+       "<p>Atomlarni qo'shing: 2·C<sub>18</sub>H<sub>12</sub>O<sub>6</sub> + 3·C<sub>6</sub>H<sub>8</sub>B<sub>2</sub>O<sub>4</sub> = C<sub>54</sub>H<sub>48</sub>B<sub>6</sub>O<sub>24</sub>. 6 ta bor × 2 ta B–O–C bog'i = <b>12 H<sub>2</sub>O</b> ajraladi → C<sub>54</sub>H<sub>24</sub>B<sub>6</sub>O<sub>12</sub>.</p>",
+       "<p>Eng kichik butun nisbatga keltiring: 6 ga bo'ling → <b>C<sub>9</sub>H<sub>4</sub>BO<sub>2</sub></b>.</p>",
+       "<p>Massa ulushini hisoblang: M = 9·12,01 + 4·1,008 + 10,81 + 2·16,00 = 154,93 g/mol. <b>w(C) = 108,09/154,93 = 69,77%</b></p>"
+      ],
+      "tekshiruv": "<p>Vodorodni tekshiring: C<sub>9</sub>H<sub>4</sub>BO<sub>2</sub> da OH guruhi qolmagan — hamma gidroksil suv holida chiqib ketgan ✓. Agar formulangizda H ko'proq chiqsa, suv sonini noto'g'ri sanagansiz.</p>"
+     }
     },
     {
      "kod": "26n3.2",
@@ -1456,7 +1536,16 @@
       "qattiq jism"
      ],
      "shart_md": "Quyidagi farazlar asosida **COF-2** ning asalari uyasi shaklidagi g'ovagi ichki diametri *d* ni Å da **hisoblang**:\n\n- C–C/C=C (arenlar) = 1.39 Å\n- C–B = 1.56 Å\n- B–O = 1.38 Å\n- Eslatma: muntazam oltiburchak ichiga chizilgan aylananing diametri $d = \\sqrt{3}a$ formula bilan topiladi, bunda $a$ — oltiburchak tomonining uzunligi.\n- Bog'lovchilarning (linkerlarning) kengligini hisobga olmang.",
-     "javob_md": "$a = 8.66$ Å; $d = \\sqrt{3}a = 15.0$ Å."
+     "javob_md": "$a = 8.66$ Å; $d = \\sqrt{3}a = 15.0$ Å.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Oltiburchakning <b>tomoni</b> qayerdan qayergacha borishini aniqlang: bitta tugun (boroksin halqasi) markazidan qo'shni tugun markazigacha.</p>",
+       "<p>Shu yo'ldagi bog'larni ketma-ket sanang: har bir chetda boroksin halqasining yarmi (<b>2 ta B–O</b>), har bir chetda halqadan fenilenga o'tish (<b>2 ta C–B</b>), va benzol halqasining para-diametri (<b>2 ta C–C</b>).</p>",
+       "<p>Qo'shing: a = 2·1,38 + 2·1,56 + 2·1,39 = 2,76 + 3,12 + 2,78 = <b>8,66 Å</b></p>",
+       "<p>Eslatmadagi formulani qo'llang: <b>d = √3·a</b> = 1,732 · 8,66 = <b>15,0 Å</b></p>"
+      ],
+      "tekshiruv": "<p>Tartibni baholang: ~15 Å — bu COF g'ovaklari uchun odatiy qiymat (kichik molekulalar o'tadi, oqsillar o'tmaydi). Agar 5 Å yoki 50 Å chiqsa, tomondagi bog'larni noto'g'ri sanagansiz.</p>"
+     }
     },
     {
      "kod": "26n3.3",
@@ -1662,7 +1751,17 @@
       "kristallografiya"
      ],
      "shart_md": "Jadvalning **barcha kataklarini** yuqorida ko'rsatilgan topologiyalarni beruvchi monomer kombinatsiyalarining yangi misollari bilan yoki, agar boshqa hech qanday kombinatsiya bu topologiyaga mos kelmasligiga ishonchingiz komil bo'lsa, \"**XXX**\" bilan **to'ldiring**. Kombinatsiyalar ham, \"**XXX**\" yozuvlari ham baholanadi. Noto'g'ri javoblar (kombinatsiyalar ham, \"**XXX**\" yozuvlari ham) uchun jarima balli olinadi. Bo'sh qoldirilgan kataklar baholanmaydi.\n\n| Tetragonal 1 | Tetragonal 2 | Geksagonal 1 | Geksagonal 2 | Trigonal | Kagome | Tetraedrik |\n|---|---|---|---|---|---|---|\n| ■ | ■ | A2 + B3 | E1 + D2 | ■ | C2 + D4 | ■ |\n|",
-     "javob_md": "Namunaviy javoblar: 1-qator — C3+D4, XXX, A1+B2, A1+B3, C1+D1, A3+B2, C1+D3; 2-qator — A2+B1, XXX, C1+D2, XXX, XXX, XXX, A4+B2."
+     "javob_md": "Namunaviy javoblar: 1-qator — C3+D4, XXX, A1+B2, A1+B3, C1+D1, A3+B2, C1+D3; 2-qator — A2+B1, XXX, C1+D2, XXX, XXX, XXX, A4+B2.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Topologiya faqat <b>ikki narsadan</b> kelib chiqadi: har bir monomerning bog'lanish markazlari soni (funksionalligi) va ularning geometriyasi. Monomerning o'lchami yoki metall tutishi topologiyaga ta'sir qilmaydi.</p>",
+       "<p>Barcha monomerlarni funksionallik bo'yicha tasniflab chiqing: 2-funksional (chiziqli), 3-funksional (uchburchak), 4-funksional (yassi kvadrat yoki tetraedrik), 6-funksional. Bu ro'yxatni bir marta tuzib olsangiz, jadvalni to'ldirish mexanik ishga aylanadi.</p>",
+       "<p>Funksional guruhlar mos kelishini tekshiring — faqat uchta juft ishlaydi: <b>boron kislota + katexol</b> (boronat efir), <b>amin + aldegid</b> (imin), <b>nitril + aldegid</b> (C=C).</p>",
+       "<p>Har bir topologiya uchun kerakli juftlikni yozing: geksagonal = 3-funksional + 2-funksional; tetragonal = yassi 4-funksional + 2-funksional; trigonal = 3 + 3; kagome = 4-funksional tugunlarning boshqacha joylashuvi; <b>tetraedrik = albatta tetraedrik 4-funksional monomer</b> (masalan Si markazli A4).</p>",
+       "<b>Strategiya:</b> bu punktda noto'g'ri javob uchun −1 ball jarima bor, bo'sh katak esa 0 ball. Ishonchingiz komil bo'lmasa, katakni bo'sh qoldiring — taxmin qilish zarar keltiradi."
+      ],
+      "tekshiruv": "<p>Har bir yozgan kombinatsiyangizni ikki marta tekshiring: (1) funksional guruhlar o'zaro reaksiyaga kirishadimi, (2) funksionalliklar soni o'sha to'rning tugunlariga mos keladimi. Ikkalasi ham to'g'ri bo'lsagina yozing.</p>"
+     }
     },
     {
      "kod": "26n3.4",
@@ -1748,7 +1847,17 @@
       "organik sintez"
      ],
      "shart_md": "**COF 3–6** larning takrorlanuvchi birliklarini **chizing**. Har bir takrorlanuvchi birlikning chegaralarini quyida **COF-1** uchun ko'rsatilganidek uzuq chiziq bilan **belgilang**.\n\n![Asl manba, 17-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r012_b17.png)",
-     "javob_md": "**COF-3** — imin; **COF-4** — benzbisoksazol; **COF-5** — enol-imin; **COF-6** — keto-enamin. Takrorlanuvchi birliklar chizma sifatida beriladi."
+     "javob_md": "**COF-3** — imin; **COF-4** — benzbisoksazol; **COF-5** — enol-imin; **COF-6** — keto-enamin. Takrorlanuvchi birliklar chizma sifatida beriladi.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Bu punktni <b>to'rtta mustaqil kichik masala</b> deb qarang. Har bir COF uchun o'z belgisi berilgan, ularni aralashtirmang.</p>",
+       "<b>COF-3:</b> aldegid + amin kondensatsiyasi → imin (C=N). IQ spektrida imin bor ✓. Gidroksi guruhlar o'z joyida qoladi.",
+       "<b>COF-4:</b> ikki belgi berilgan — iminga xos tebranish yo'q, lekin boshqa C=N bor; har bir birlikda <b>6 ta H kam</b>. H yo'qolishi oksidlanishni bildiradi. Imin uglerodiga qo'shni OH hujum qilib halqa yopadi, so'ng oksidlanadi → <b>benzbisoksazol</b>.",
+       "<b>COF-5:</b> yana imin bog'i, lekin OH guruhi imin azotiga yaqin joyda → <b>enol-imin</b> shakli.",
+       "<b>COF-6:</b> \"qaytmas izomerlanish\" va imin yo'qligi tautomeriyani ko'rsatadi: OH protoni azotga ko'chadi, C=N → C–N va C–O → C=O. Natija — <b>keto-enamin</b>, u enol-imindan barqarorroq, shuning uchun o'tish qaytmas."
+      ],
+      "tekshiruv": "<p>Har bir chizmada takrorlanuvchi birlik chegarasini uzuq chiziq bilan belgilashni unutmang — to'g'ri tuzilish uchun ham chegara belgilanmasa ball yarmiga tushadi. Izomerlanishda (COF-5 → COF-6) atomlar soni o'zgarmasligini ham tekshiring.</p>"
+     }
     },
     {
      "kod": "26n3.5",
@@ -1798,7 +1907,17 @@
       "polimerlar"
      ],
      "shart_md": "**X** makrotsiklning eng kichik takrorlanuvchi birligini **chizing**.",
-     "javob_md": "**X** ning takrorlanuvchi birligi: imin bog'lari amid bog'lariga oksidlangan (tetraftortereftalamid bo'lagi), C=C bog' ozonoliz bilan uzilib aldegid hosil qilgan."
+     "javob_md": "**X** ning takrorlanuvchi birligi: imin bog'lari amid bog'lariga oksidlangan (tetraftortereftalamid bo'lagi), C=C bog' ozonoliz bilan uzilib aldegid hosil qilgan.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Boshlang'ich nuqtani aniq yozing: COF-7 = C2 + D4, ya'ni amin + aldegid → <b>imin</b> bog'li karkas. C2 da ftor atomlari bor — ularni oxirigacha saqlang.</p>",
+       "<p>Reagentlarni birin-ketin \"tarjima\" qiling, hammasini birdan emas. <b>NaClO<sub>2</sub> + NaH<sub>2</sub>PO<sub>4</sub></b> — Pinnik oksidlanishi; bu sharoitda imin bog'i <b>amid</b> ga oksidlanadi.</p>",
+       "<b>O<sub>3</sub>, so'ng Me<sub>2</sub>S</b> — ozonoliz va qaytaruvchi ishlov. C=C bog'i uziladi va ikkita <b>aldegid</b> hosil bo'ladi. Me<sub>2</sub>S reaksiyani aynan aldegid bosqichida to'xtatadi (kislotagacha ketmaydi).",
+       "<p>Ikkala o'zgarishni birlashtiring: imin → amid, C=C uzilib CHO uchlari qoladi. Shunday qilib makrotsikl X ochiladi va uning takrorlanuvchi birligi aniqlanadi.</p>",
+       "<p>Chizmada uchta narsani tekshiring, chunki har biri uchun ball ayiriladi: <b>amid</b> (imin emas), <b>aldegid</b> uchlari, va <b>ftor</b> atomlari joyida.</p>"
+      ],
+      "tekshiruv": "<p>Reagentlarni teskari tartibda qo'llab ko'ring — natija boshqacha chiqadimi? Agar avval ozonoliz bo'lsa, hosil bo'lgan aldegid keyin kislotagacha oksidlanardi. Berilgan tartib aynan amid va aldegid kombinatsiyasini beradi.</p>"
+     }
     },
     {
      "kod": "26n3.6",
@@ -1896,7 +2015,16 @@
       "qattiq jism"
      ],
      "shart_md": "**AA**, **AB** va **AB'** joylashuvlari uchun **COF-8** ning bitta takrorlanuvchi birligining ikki qatlami orasidagi π-π ustma-ust joylashish energiyasini **hisoblang**. π-π ustma-ust joylashish faqat aromatik birliklar orasida sodir bo'ladi deb **qabul qiling**.",
-     "javob_md": "AA: −38.3; AB: −49.8; AB': −55.6 kJ mol^−1^."
+     "javob_md": "AA: −38.3; AB: −49.8; AB': −55.6 kJ mol^−1^.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Avval takrorlanuvchi birlikdagi aromatik halqalarni sanang. COF-8 = E1 + D2 (geksagonal 2): har bir birlikda <b>4 ta benzol</b> va <b>1 ta triazin</b> halqasi bor.</p>",
+       "<p>Har bir taxlanishda qaysi halqalar bir-birining ustiga tushishini aniqlang. <b>AA</b> da qatlamlar aynan bir xil joylashgan: benzol benzol ustida, triazin triazin ustida → 4 ta b–b + 1 ta t–t. <b>AB</b> da qatlam siljigan: triazin benzol ustiga tushadi → 1 ta b–t.</p>",
+       "<p>Jadvalning <b>to'g'ri ustunini</b> tanlang: AA va AB — \"halqalar aynan ustma-ust\" ustuni; AA' va AB' — \"siljigan\" ustuni. Bu eng ko'p xato qilinadigan joy.</p>",
+       "<p>Hisoblang: AA = 4·(−7,9) + 1·(−6,7) = <b>−38,3</b>; AB = 1·(−49,8) = <b>−49,8</b>; AB' = 1·(−55,6) = <b>−55,6</b> kJ/mol.</p>"
+      ],
+      "tekshiruv": "<p>Natijalarni kimyo bilan solishtiring: b–t ta'sirlashuvi eng kuchli, chunki triazindagi azotlar halqani elektronga kambag'al qiladi va elektronga boy benzol bilan kuchli tortishish beradi. Shuning uchun bitta b–t to'rtta b–b dan ham kuchliroq — AB joylashuvi AA dan barqarorroq. Bu COF-8 ning yuqori barqarorligini tushuntiradi.</p>"
+     }
     },
     {
      "kod": "26n3.7",
@@ -1975,7 +2103,17 @@
       "stexiometriya"
      ],
      "shart_md": "Berilgan haroratda **COF-9** ning muvozanat yutish sig'imini ($q_e$) mg g^−1^ da **hisoblang**. Bitta g'ovakka to'g'ri keladigan yutilgan UO~2~^2+^ ionlari sonini **ko'rsating**. Barcha uran UO~2~^2+^ ionlari holida mavjud deb **qabul qiling**.",
-     "javob_md": "$q_e = 427.0$ mg g^−1^; bitta g'ovakka 1 ta UO~2~^2+^ ioni (g'ovak : UO~2~^2+^ = 1 : 1)."
+     "javob_md": "$q_e = 427.0$ mg g^−1^; bitta g'ovakka 1 ta UO~2~^2+^ ioni (g'ovak : UO~2~^2+^ = 1 : 1).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Yutilgan uran massasini toping: ΔC = 19,90 − 9,225 = 10,675 mg/dm<sup>3</sup>; hajmga ko'paytiring: 10,675 · 0,2000 = <b>2,135 mg</b>.</p>",
+       "<p>Sig'imni hisoblang: q<sub>e</sub> = yutilgan massa / adsorbent massasi = 2,135 mg / 5,000·10<sup>−3</sup> g = <b>427,0 mg/g</b>.</p>",
+       "<p>Ikkinchi qism uchun \"g'ovak\" nimani anglatishini aniqlang: <b>bitta takrorlanuvchi birlik = bitta g'ovak</b>. COF-9 birligi C<sub>36</sub>H<sub>27</sub>N<sub>9</sub>O<sub>3</sub>, M = 633,67 g/mol.</p>",
+       "<p>Ikkala mol sonini 1 g adsorbent uchun hisoblang: g'ovaklar = 1,000/633,67 = 1,578 mmol; yutilgan UO<sub>2</sub><sup>2+</sup> = 0,4270/270,03 = 1,581 mmol.</p>",
+       "<p>Nisbatni oling: 1,578 : 1,581 ≈ <b>1 : 1</b>, ya'ni har bir g'ovakka bitta UO<sub>2</sub><sup>2+</sup> ioni to'g'ri keladi.</p>"
+      ],
+      "tekshiruv": "<p>Deyarli aniq 1:1 chiqishi tasodif emas: NH<sub>2</sub>OH bilan ishlov berilganda nitril guruhlari amidoksimga aylanadi va har bir g'ovakdagi amidoksimlar bitta uranil ionini xelat holida ushlaydi. Agar 2:1 yoki 0,5:1 chiqsa, M(UO<sub>2</sub><sup>2+</sup>) = 270 yoki birlik massasini tekshiring.</p>"
+     }
     }
    ]
   },
