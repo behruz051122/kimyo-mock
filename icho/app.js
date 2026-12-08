@@ -193,7 +193,7 @@ async function organish(kod, n, fokus) {
     ${d.malumot ? `<details class="karta batafsil"><summary>Doimiylar, tenglamalar va davriy jadval</summary><div class="matn">${d.malumot}</div></details>` : ''}
     <div id="banner"></div>
     <section class="karta matn">${m.kirish}</section>
-    ${m.punktlar.map((p) => `${p.kontekst ? `<div class="kontekst matn">${p.kontekst}</div>` : ''}<article class="karta punkt" id="p-${p.kod}" data-punkt="${p.kod}"></article>`).join('')}
+    ${m.punktlar.map((p) => `<article class="karta punkt" id="p-${p.kod}" data-punkt="${p.kod}"></article>`).join('')}
     <div class="qator" style="justify-content:space-between">
       ${m.n > 1 ? `<a class="btn btn--ikk" href="#o/${kod}/${m.n - 1}">← ${m.n - 1}-masala</a>` : '<span></span>'}
       ${m.n < d.masalalar.length ? `<a class="btn" href="#o/${kod}/${m.n + 1}">${m.n + 1}-masala →</a>` : '<a class="btn" href="#/">Bosh sahifa</a>'}
@@ -207,6 +207,11 @@ async function organish(kod, n, fokus) {
 function banner() {
   const b = $('#banner'); if (!b) return;
   b.innerHTML = X.sessiya.yechimKetma >= 3 && !X.sessiya.bannerYopildi ? `<div class="karta xabar--o banner"><b>To'xtab olaylik.</b> Ketma-ket uchta punktda yechimni ko'rdingiz. 10 daqiqa tanaffus qiling, oldingi masalaga qayting yoki shu mavzuni qisqa takrorlang. <button class="btn btn--kichik btn--ikk" data-amal="banner-yop">Davom etaman</button></div>` : '';
+}
+
+// Punktdan oldingi shart matni (yangi ma'lumotlar) kartochka ichida, savol tepasida ko'rsatiladi.
+function kontekstHtml(p) {
+  return p.kontekst ? `<div class="kontekst matn"><span class="kontekst__sar">Shart</span>${p.kontekst}</div>` : '';
 }
 
 function punktChiz(p) {
@@ -223,7 +228,7 @@ function punktChiz(p) {
   const ozbahoKerak = s.oz === 'kutish';
   el.innerHTML = `
     <div class="punkt__bosh"><span class="kod">${p.kod}</span><span class="belgi">${sonUz(p.ball)} ball · ~${Math.max(1, Math.round(kutilganDaq(d, m, p)))} daq${p.asl_bet?.masala ? ` · asl manba ${p.asl_bet.masala}-bet` : ''}</span>${holatBelgi(s)}</div>
-    <div class="matn">${p.shart}</div>
+    ${kontekstHtml(p)}<div class="matn">${p.shart}</div>
     <div class="maydonlar">${p.maydonlar.map((f) => maydonHtml(p, f, s.j[f.id], tugadi ? 'qulf' : '', s.n[f.id])).join('')}</div>
     <div data-format class="format-xato"></div>
     ${xabarlar.map((x) => `<div class="xabar xabar--q matn">${x}</div>`).join('')}
@@ -441,9 +446,9 @@ function mockImtihon(d, mk, n) {
     <nav class="masalalar">${nav}</nav>
     ${d.malumot ? `<details class="karta batafsil"><summary>Doimiylar, tenglamalar va davriy jadval</summary><div class="matn">${d.malumot}</div></details>` : ''}
     <section class="karta matn">${m.kirish}</section>
-    ${m.punktlar.map((p) => `${p.kontekst ? `<div class="kontekst matn">${p.kontekst}</div>` : ''}<article class="karta punkt" data-mp="${p.kod}">
+    ${m.punktlar.map((p) => `<article class="karta punkt" data-mp="${p.kod}">
       <div class="punkt__bosh"><span class="kod">${p.kod}</span><span class="belgi">${sonUz(p.ball)} ball</span><button class="btn btn--kichik btn--ikk bayroq ${mk.bayroq[p.kod] ? 'faol' : ''}" style="margin-left:auto" data-amal="mock-bayroq" data-kod="${p.kod}">⚑ Keyin qaytaman</button></div>
-      <div class="matn">${p.shart}</div>
+      ${kontekstHtml(p)}<div class="matn">${p.shart}</div>
       <div class="maydonlar">${p.maydonlar.map((f) => maydonHtml(p, f, mk.j[p.kod]?.[f.id], oqish ? 'qulf' : 'mock')).join('')}</div></article>`).join('')}
     <div class="qator" style="justify-content:space-between">
       ${m.n > 1 ? `<a class="btn btn--ikk" href="#m/${d.kod}/${m.n - 1}">← ${m.n - 1}-masala</a>` : '<span></span>'}
