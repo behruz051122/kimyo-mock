@@ -106,7 +106,7 @@
      "zanjir": {
       "qadamlar": [
        "<p>Shartdagi ikki so'zni ajrating: <b>\"izomerlanadi\"</b> va <b>\"simmetriya tekisligi\"</b>. Boshqa hech qanday ma'lumot berilmagan, demak javob faqat shu ikkisidan chiqishi kerak.</p>",
-       "<b>Izomer = bir xil molekulyar formula.</b> Jadvaldagi formulalarni guruhlang. Faqat C<sub>10</sub>H<sub>18</sub>O takrorlanadi: <b>2, 3, 6, 10</b>. Bu qadam kimyo bilimisiz 10 ta nomzodni 4 taga tushiradi — shuning uchun uni birinchi qo'llang.",
+       "<p><b>Izomer = bir xil molekulyar formula.</b> Jadvaldagi formulalarni guruhlang. Faqat C<sub>10</sub>H<sub>18</sub>O takrorlanadi: <b>2, 3, 6, 10</b>. Bu qadam kimyo bilimisiz 10 ta nomzodni 4 taga tushiradi — shuning uchun uni birinchi qo'llang.</p>",
        "<p>Simmetriya belgisi <b>Y</b> ni ajratadi. 2 (borneol), 6 (linalool) va 10 (tuyon) da 4 ta har xil guruh tutgan uglerod bor, ya'ni ular xiral va tekisligi yo'q. Tekislik faqat <b>3</b> (sineol) da: u C1, O, C8 va C4 orqali o'tib, ikkita CH<sub>2</sub>CH<sub>2</sub> ko'prigini almashtiradi. → <b>Y = 3</b></p>",
        "<p>Qolgan 3 tasidan X ni tanlash uchun teskari savol bering: <b>sineol hosil bo'lishi uchun boshlang'ich moddada nima bo'lishi kerak?</b> Efir halqasini yopish uchun OH guruhi va karbokation beradigan C=C kerak. Borneolda C=C yo'q, tuyon esa keton. Faqat <b>6</b> (linalool) da ikkalasi ham bor. → <b>X = 6</b></p>",
        "<p>Mexanizmni tiklab tasdiqlang: linalool → (H<sup>+</sup>, −H<sub>2</sub>O) allil karbokation → halqalanish → α-terpineol → halqadagi C=C protonlanadi → OH kislorodi hujum qiladi → 1,8-sineol.</p>"
@@ -625,7 +625,7 @@
       "qadamlar": [
        "<p>TGA bosqichlarini \"tarjima\" qiling: ~100–200 °C da <b>kristallizatsiya suvi</b> chiqadi; 400 °C da <b>ochiq havoda</b> organik qism yonadi; o'zgarmay qolgan qoldiq — <b>metall oksidi</b>.</p>",
        "<p>Oldingi punktlardan tayyor javoblarni oling: Q = Al (1.4), anion = mellitat C<sub>6</sub>(COO)<sub>6</sub><sup>6−</sup> (1.5). Zaryadni tenglashtiring: 6− ga 2 ta Al<sup>3+</sup> kerak → tosh = Al<sub>2</sub>[C<sub>6</sub>(COO)<sub>6</sub>]·xH<sub>2</sub>O.</p>",
-       "<b>Oxirgi qoldiqni langar qilib oling</b> — TGA masalalarining asosiy usuli, chunki butun metall o'sha yerda qoladi. H = Al<sub>2</sub>O<sub>3</sub>; n = 1,50 / 101,96 = 0,0147 mol. Har bir formula birligi 1 ta Al<sub>2</sub>O<sub>3</sub> beradi, demak n(tosh) ham 0,0147 mol.",
+       "<p><b>Oxirgi qoldiqni langar qilib oling</b> — TGA masalalarining asosiy usuli, chunki butun metall o'sha yerda qoladi. H = Al<sub>2</sub>O<sub>3</sub>; n = 1,50 / 101,96 = 0,0147 mol. Har bir formula birligi 1 ta Al<sub>2</sub>O<sub>3</sub> beradi, demak n(tosh) ham 0,0147 mol.</p>",
        "<p>M(tosh) = 10,00 / 0,0147 = <b>680 g/mol</b>. Suvsiz qism Al<sub>2</sub>C<sub>12</sub>O<sub>12</sub> = 390 g/mol. Farq 290 → 290/18 = 16. <b>x = 16</b>.</p>",
        "<p>Yoki to'g'ridan-to'g'ri nisbat bilan: 4,25 g suv / 5,75 g suvsiz tuz = 18n / 390 → n = 16. Javob: <b>Al<sub>2</sub>[C<sub>6</sub>(COO)<sub>6</sub>]·16H<sub>2</sub>O</b> (mellit, \"asal tosh\") va <b>H = Al<sub>2</sub>O<sub>3</sub></b>.</p>"
       ],
@@ -849,7 +849,7 @@
        "<p>\"Statsionar holat\" ni tarjima qiling: oraliq zarracha konsentratsiyasi o'zgarmaydi, ya'ni <b>hosil bo'lish tezligi = sarflanish tezligi</b>, d[X]/dt = 0. Har bir oraliq zarracha uchun bitta tenglama yoziladi.</p>",
        "<p>Qaysi bosqichlar ishlashini belgilang: A jarayonda faqat (1)–(3), B jarayonda faqat (4)–(5). Boshqa bosqichlarni aralashtirmang.</p>",
        "<p>A jarayonda <b>ikkita</b> oraliq zarracha bor, demak ikkita tenglama kerak:<br>d[BrO<sub>2</sub>•]/dt = 2k<sub>1</sub>[HBrO<sub>2</sub>][BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] − k<sub>2</sub>[BrO<sub>2</sub>•][Ce<sup>3+</sup>][H<sup>+</sup>] = 0<br>d[HBrO<sub>2</sub>]/dt = −k<sub>1</sub>[HBrO<sub>2</sub>][BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] + k<sub>2</sub>[BrO<sub>2</sub>•][Ce<sup>3+</sup>][H<sup>+</sup>] − 2k<sub>3</sub>[HBrO<sub>2</sub>]<sup>2</sup> = 0</p>",
-       "<b>Kalit hiyla:</b> ikkala tenglamani qo'shing. k<sub>2</sub> li hadlar o'zaro yo'qoladi va o'lchab bo'lmaydigan [BrO<sub>2</sub>•] tushib qoladi:<br>k<sub>1</sub>[HBrO<sub>2</sub>][BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] = 2k<sub>3</sub>[HBrO<sub>2</sub>]<sup>2</sup> → <b>[HBrO<sub>2</sub>]<sub>A</sub> = k<sub>1</sub>[BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] / 2k<sub>3</sub></b>",
+       "<p><b>Kalit hiyla:</b> ikkala tenglamani qo'shing. k<sub>2</sub> li hadlar o'zaro yo'qoladi va o'lchab bo'lmaydigan [BrO<sub>2</sub>•] tushib qoladi:<br>k<sub>1</sub>[HBrO<sub>2</sub>][BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] = 2k<sub>3</sub>[HBrO<sub>2</sub>]<sup>2</sup> → <b>[HBrO<sub>2</sub>]<sub>A</sub> = k<sub>1</sub>[BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] / 2k<sub>3</sub></b></p>",
        "<p>B jarayon soddaroq: HBrO<sub>2</sub> (5) da hosil bo'lib, (4) da sarflanadi. Tezliklarni tenglang:<br>k<sub>5</sub>[BrO<sub>3</sub><sup>−</sup>][Br<sup>−</sup>][H<sup>+</sup>]<sup>2</sup> = k<sub>4</sub>[HBrO<sub>2</sub>][Br<sup>−</sup>][H<sup>+</sup>] → <b>[HBrO<sub>2</sub>]<sub>B</sub> = k<sub>5</sub>[BrO<sub>3</sub><sup>−</sup>][H<sup>+</sup>] / k<sub>4</sub></b>. [Br<sup>−</sup>] qisqarib ketadi.</p>",
        "<p>Sonlarni qo'ying: [HBrO<sub>2</sub>]<sub>A</sub> = 6,0·10<sup>−6</sup> M, [HBrO<sub>2</sub>]<sub>B</sub> = 5,04·10<sup>−11</sup> M.</p>"
       ],
@@ -1283,10 +1283,10 @@
      "zanjir": {
       "qadamlar": [
        "<p>To'rtta holatni alohida o'ylamang. Hammasi uchun <b>bitta mezon</b> bor: ta'sir [Br<sup>−</sup>] ni [Br<sup>−</sup>]<sub>critical</sub> ga nisbatan qayoqqa suradi? Shundan r<sub>1</sub> va r<sub>4</sub> nisbati, undan esa javob kelib chiqadi.</p>",
-       "<b>1. A jarayonda Ce<sup>4+</sup>.</b> Ce<sup>4+</sup> C jarayonda BMA bilan reaksiyaga kirib Br<sup>−</sup> hosil qiladi. [Br<sup>−</sup>] ortadi → r<sub>4</sub> > r<sub>1</sub> → A jarayon B ga almashadi. → <b>c</b>",
-       "<b>2. B jarayonda Ag<sup>+</sup>.</b> AgBr cho'kmaga tushadi va bromidni eritmadan olib ketadi. [Br<sup>−</sup>] kamayadi → r<sub>1</sub> > r<sub>4</sub> → B jarayon A ga almashadi. → <b>d</b>",
-       "<b>3. B jarayonda Br<sup>−</sup>.</b> Jarayon almashmaydi (bromid hali kritikdan yuqori), lekin [Br<sup>−</sup>]<sub>max</sub> ortadi. 2.5 dagi formulaga qarang: τ = (1/k*)·ln([Br<sup>−</sup>]<sub>max</sub>/[Br<sup>−</sup>]<sub>crit</sub>) — max ortsa, vaqt uzayadi. → <b>b</b>",
-       "<b>4. Br<sup>−</sup> ni uzluksiz qo'shish.</b> Bromid hech qachon kritik darajadan pastga tushmaydi, demak B jarayon A ga o'ta olmaydi. Sikl uzilib qoladi. → <b>e</b>"
+       "<p><b>1. A jarayonda Ce<sup>4+</sup>.</b> Ce<sup>4+</sup> C jarayonda BMA bilan reaksiyaga kirib Br<sup>−</sup> hosil qiladi. [Br<sup>−</sup>] ortadi → r<sub>4</sub> > r<sub>1</sub> → A jarayon B ga almashadi. → <b>c</b></p>",
+       "<p><b>2. B jarayonda Ag<sup>+</sup>.</b> AgBr cho'kmaga tushadi va bromidni eritmadan olib ketadi. [Br<sup>−</sup>] kamayadi → r<sub>1</sub> > r<sub>4</sub> → B jarayon A ga almashadi. → <b>d</b></p>",
+       "<p><b>3. B jarayonda Br<sup>−</sup>.</b> Jarayon almashmaydi (bromid hali kritikdan yuqori), lekin [Br<sup>−</sup>]<sub>max</sub> ortadi. 2.5 dagi formulaga qarang: τ = (1/k*)·ln([Br<sup>−</sup>]<sub>max</sub>/[Br<sup>−</sup>]<sub>crit</sub>) — max ortsa, vaqt uzayadi. → <b>b</b></p>",
+       "<p><b>4. Br<sup>−</sup> ni uzluksiz qo'shish.</b> Bromid hech qachon kritik darajadan pastga tushmaydi, demak B jarayon A ga o'ta olmaydi. Sikl uzilib qoladi. → <b>e</b></p>"
       ],
       "tekshiruv": "<p>Farqni ajrating: 1 va 2 chegarani <b>kesib o'tadi</b> (jarayon almashadi), 3 esa chegaragacha bo'lgan <b>masofani uzaytiradi</b> (jarayon uzayadi). Bir martalik va uzluksiz qo'shish ham har xil natija beradi.</p>"
      }
@@ -1758,7 +1758,7 @@
        "<p>Barcha monomerlarni funksionallik bo'yicha tasniflab chiqing: 2-funksional (chiziqli), 3-funksional (uchburchak), 4-funksional (yassi kvadrat yoki tetraedrik), 6-funksional. Bu ro'yxatni bir marta tuzib olsangiz, jadvalni to'ldirish mexanik ishga aylanadi.</p>",
        "<p>Funksional guruhlar mos kelishini tekshiring — faqat uchta juft ishlaydi: <b>boron kislota + katexol</b> (boronat efir), <b>amin + aldegid</b> (imin), <b>nitril + aldegid</b> (C=C).</p>",
        "<p>Har bir topologiya uchun kerakli juftlikni yozing: geksagonal = 3-funksional + 2-funksional; tetragonal = yassi 4-funksional + 2-funksional; trigonal = 3 + 3; kagome = 4-funksional tugunlarning boshqacha joylashuvi; <b>tetraedrik = albatta tetraedrik 4-funksional monomer</b> (masalan Si markazli A4).</p>",
-       "<b>Strategiya:</b> bu punktda noto'g'ri javob uchun −1 ball jarima bor, bo'sh katak esa 0 ball. Ishonchingiz komil bo'lmasa, katakni bo'sh qoldiring — taxmin qilish zarar keltiradi."
+       "<p><b>Strategiya:</b> bu punktda noto'g'ri javob uchun −1 ball jarima bor, bo'sh katak esa 0 ball. Ishonchingiz komil bo'lmasa, katakni bo'sh qoldiring — taxmin qilish zarar keltiradi.</p>"
       ],
       "tekshiruv": "<p>Har bir yozgan kombinatsiyangizni ikki marta tekshiring: (1) funksional guruhlar o'zaro reaksiyaga kirishadimi, (2) funksionalliklar soni o'sha to'rning tugunlariga mos keladimi. Ikkalasi ham to'g'ri bo'lsagina yozing.</p>"
      }
@@ -1851,10 +1851,10 @@
      "zanjir": {
       "qadamlar": [
        "<p>Bu punktni <b>to'rtta mustaqil kichik masala</b> deb qarang. Har bir COF uchun o'z belgisi berilgan, ularni aralashtirmang.</p>",
-       "<b>COF-3:</b> aldegid + amin kondensatsiyasi → imin (C=N). IQ spektrida imin bor ✓. Gidroksi guruhlar o'z joyida qoladi.",
-       "<b>COF-4:</b> ikki belgi berilgan — iminga xos tebranish yo'q, lekin boshqa C=N bor; har bir birlikda <b>6 ta H kam</b>. H yo'qolishi oksidlanishni bildiradi. Imin uglerodiga qo'shni OH hujum qilib halqa yopadi, so'ng oksidlanadi → <b>benzbisoksazol</b>.",
-       "<b>COF-5:</b> yana imin bog'i, lekin OH guruhi imin azotiga yaqin joyda → <b>enol-imin</b> shakli.",
-       "<b>COF-6:</b> \"qaytmas izomerlanish\" va imin yo'qligi tautomeriyani ko'rsatadi: OH protoni azotga ko'chadi, C=N → C–N va C–O → C=O. Natija — <b>keto-enamin</b>, u enol-imindan barqarorroq, shuning uchun o'tish qaytmas."
+       "<p><b>COF-3:</b> aldegid + amin kondensatsiyasi → imin (C=N). IQ spektrida imin bor ✓. Gidroksi guruhlar o'z joyida qoladi.</p>",
+       "<p><b>COF-4:</b> ikki belgi berilgan — iminga xos tebranish yo'q, lekin boshqa C=N bor; har bir birlikda <b>6 ta H kam</b>. H yo'qolishi oksidlanishni bildiradi. Imin uglerodiga qo'shni OH hujum qilib halqa yopadi, so'ng oksidlanadi → <b>benzbisoksazol</b>.</p>",
+       "<p><b>COF-5:</b> yana imin bog'i, lekin OH guruhi imin azotiga yaqin joyda → <b>enol-imin</b> shakli.</p>",
+       "<p><b>COF-6:</b> \"qaytmas izomerlanish\" va imin yo'qligi tautomeriyani ko'rsatadi: OH protoni azotga ko'chadi, C=N → C–N va C–O → C=O. Natija — <b>keto-enamin</b>, u enol-imindan barqarorroq, shuning uchun o'tish qaytmas.</p>"
       ],
       "tekshiruv": "<p>Har bir chizmada takrorlanuvchi birlik chegarasini uzuq chiziq bilan belgilashni unutmang — to'g'ri tuzilish uchun ham chegara belgilanmasa ball yarmiga tushadi. Izomerlanishda (COF-5 → COF-6) atomlar soni o'zgarmasligini ham tekshiring.</p>"
      }
@@ -1912,7 +1912,7 @@
       "qadamlar": [
        "<p>Boshlang'ich nuqtani aniq yozing: COF-7 = C2 + D4, ya'ni amin + aldegid → <b>imin</b> bog'li karkas. C2 da ftor atomlari bor — ularni oxirigacha saqlang.</p>",
        "<p>Reagentlarni birin-ketin \"tarjima\" qiling, hammasini birdan emas. <b>NaClO<sub>2</sub> + NaH<sub>2</sub>PO<sub>4</sub></b> — Pinnik oksidlanishi; bu sharoitda imin bog'i <b>amid</b> ga oksidlanadi.</p>",
-       "<b>O<sub>3</sub>, so'ng Me<sub>2</sub>S</b> — ozonoliz va qaytaruvchi ishlov. C=C bog'i uziladi va ikkita <b>aldegid</b> hosil bo'ladi. Me<sub>2</sub>S reaksiyani aynan aldegid bosqichida to'xtatadi (kislotagacha ketmaydi).",
+       "<p><b>O<sub>3</sub>, so'ng Me<sub>2</sub>S</b> — ozonoliz va qaytaruvchi ishlov. C=C bog'i uziladi va ikkita <b>aldegid</b> hosil bo'ladi. Me<sub>2</sub>S reaksiyani aynan aldegid bosqichida to'xtatadi (kislotagacha ketmaydi).</p>",
        "<p>Ikkala o'zgarishni birlashtiring: imin → amid, C=C uzilib CHO uchlari qoladi. Shunday qilib makrotsikl X ochiladi va uning takrorlanuvchi birligi aniqlanadi.</p>",
        "<p>Chizmada uchta narsani tekshiring, chunki har biri uchun ball ayiriladi: <b>amid</b> (imin emas), <b>aldegid</b> uchlari, va <b>ftor</b> atomlari joyida.</p>"
       ],
@@ -2203,7 +2203,7 @@
        "<p>Shartda berilmagan, lekin kerak bo'ladigan ma'lumotni toping: uranning <b>o'rtacha atom massasi</b> davriy jadvaldan = 238,03 a.u.</p>",
        "<p>O'rtacha atom massasi — izotoplarning ulushlari bo'yicha og'irlangan o'rtachasi. x ni <sup>235</sup>U ulushi deb oling: <b>238,03 = x·235,04 + (1 − x)·238,05</b></p>",
        "<p>Yeching: 238,03 − 238,05 = x(235,04 − 238,05) → −0,02 = −3,01·x</p>",
-       "<b>x = 0,02/3,01 = 0,00664 = 0,66%</b>"
+       "<p><b>x = 0,02/3,01 = 0,00664 = 0,66%</b></p>"
       ],
       "tekshiruv": "<p>Diqqat: ayirma juda kichik sonlardan iborat (−0,02), shuning uchun natija yaxlitlashga o'ta sezgir. Oraliq hisoblarda yaxlitlamang. Javobni ma'lum qiymat (~0,7%) bilan solishtiring — tartib mos ✓</p>"
      }
@@ -2283,9 +2283,9 @@
      "zanjir": {
       "qadamlar": [
        "<p>Uchala reaksiyada bitta qoida ishlaydi: <b>massa soni A</b> va <b>zaryad Z</b> ikkala tomonda teng. Har birida bitta neytron (A = 1, Z = 0) chiqadi, demak noma'lum yadroni topish uchun yig'indidan neytronni ayirish kifoya.</p>",
-       "<b>(a)</b> <sup>11</sup><sub>5</sub>B + <sup>4</sup><sub>2</sub>α: A = 15, Z = 7. Neytronni ayiring → A = 14, Z = 7 = <b><sup>14</sup><sub>7</sub>N</b>",
-       "<b>(b)</b> γ + <sup>2</sup><sub>1</sub>D: γ-kvant uchun A = 0 va Z = 0, shuning uchun u balansga ta'sir qilmaydi. A = 2, Z = 1. Neytronni ayiring → A = 1, Z = 1 = <b><sup>1</sup><sub>1</sub>H</b>",
-       "<b>(c)</b> <sup>9</sup><sub>4</sub>Be + <sup>4</sup><sub>2</sub>α: A = 13, Z = 6. Neytronni ayiring → A = 12, Z = 6 = <b><sup>12</sup><sub>6</sub>C</b>"
+       "<p><b>(a)</b> <sup>11</sup><sub>5</sub>B + <sup>4</sup><sub>2</sub>α: A = 15, Z = 7. Neytronni ayiring → A = 14, Z = 7 = <b><sup>14</sup><sub>7</sub>N</b></p>",
+       "<p><b>(b)</b> γ + <sup>2</sup><sub>1</sub>D: γ-kvant uchun A = 0 va Z = 0, shuning uchun u balansga ta'sir qilmaydi. A = 2, Z = 1. Neytronni ayiring → A = 1, Z = 1 = <b><sup>1</sup><sub>1</sub>H</b></p>",
+       "<p><b>(c)</b> <sup>9</sup><sub>4</sub>Be + <sup>4</sup><sub>2</sub>α: A = 13, Z = 6. Neytronni ayiring → A = 12, Z = 6 = <b><sup>12</sup><sub>6</sub>C</b></p>"
       ],
       "tekshiruv": "<p>Har bir tenglamada A va Z ni alohida qo'shib chiqing. (b) dagi eng ko'p uchraydigan xato — γ ga massa yoki zaryad berib yuborish.</p>"
      }
@@ -2517,7 +2517,7 @@
       "qadamlar": [
        "<p>ξ ning ta'rifini so'zma-so'z o'qing: bitta to'qnashuvda ln(E) o'rtacha ξ ga kamayadi.</p>",
        "<p>n ta to'qnashuv uchun kamayishlar qo'shiladi: <b>ln(E<sub>boshl</sub>/E<sub>oxirgi</sub>) = n·ξ</b></p>",
-       "<b>Birliklarni birxillashtiring</b> — bu punktdagi asosiy xato manbai. 2 MeV = 2·10<sup>6</sup> eV, oxirgi energiya 0,012 eV.",
+       "<p><b>Birliklarni birxillashtiring</b> — bu punktdagi asosiy xato manbai. 2 MeV = 2·10<sup>6</sup> eV, oxirgi energiya 0,012 eV.</p>",
        "<p>n = ln(2·10<sup>6</sup>/0,012) / 0,948 = ln(1,67·10<sup>8</sup>) / 0,948 = 18,93 / 0,948 = 19,97 ≈ <b>20 ta to'qnashuv</b></p>"
       ],
       "tekshiruv": "<p>Agar birliklarni aralashtirsangiz (masalan 2 ni 0,012 ga bo'lsangiz), ln(167) = 5,1 va n ≈ 5 chiqadi — real emas. Neytronni ~10<sup>8</sup> marta sekinlatish uchun o'nlab to'qnashuv kerak.</p>"
@@ -2861,7 +2861,7 @@
        "<p>Bitta bo'linish energiyasini ham J ga o'tkazing: 185,2 MeV · 1,602·10<sup>−13</sup> J/MeV = <b>2,967·10<sup>−11</sup> J</b></p>",
        "<p>Bo'linishlar sonini toping: TN = 1,2552·10<sup>14</sup> / 2,967·10<sup>−11</sup> = <b>4,23·10<sup>24</sup></b></p>",
        "<p>Bo'lingan <sup>235</sup>U massasini hisoblang: n = 4,23·10<sup>24</sup> / 6,022·10<sup>23</sup> = 7,02 mol → m = 7,02 · 235 = 1,65 kg</p>",
-       "<b>Ikkita ulushni ketma-ket qo'llang</b> — eng ko'p xato shu yerda. <sup>235</sup>U ning faqat 33% i bo'lingan, uranning o'zi esa 90% boyitilgan:<br>m = 1,65 / 0,33 = 5,00 kg (jami <sup>235</sup>U) → m = 5,00 / 0,90 = <b>5,56 kg</b> boyitilgan uran"
+       "<p><b>Ikkita ulushni ketma-ket qo'llang</b> — eng ko'p xato shu yerda. <sup>235</sup>U ning faqat 33% i bo'lingan, uranning o'zi esa 90% boyitilgan:<br>m = 1,65 / 0,33 = 5,00 kg (jami <sup>235</sup>U) → m = 5,00 / 0,90 = <b>5,56 kg</b> boyitilgan uran</p>"
       ],
       "tekshiruv": "<p>Ikkala ulushga ham <b>bo'linadi</b>, ko'paytirilmaydi: bo'lingan qism butun miqdordan kichik, boyitilgan uran esa undagi <sup>235</sup>U dan og'ir. Natija ~5,6 kg — <sup>235</sup>U ning kritik massasi tartibiga mos ✓</p>"
      }
@@ -3101,7 +3101,7 @@
        "<p>R = C<sub>x</sub>H<sub>y</sub> uchun vodorodni x orqali ifodalang. To'yingan atsil qoldig'i C<sub>x</sub>H<sub>2x+1</sub> bo'lardi; har bir C=C ikkita H ni olib ketadi: <b>y = 2x + 1 − 4 = 2x − 3</b></p>",
        "<p>PL1 dagi barcha σ va π bog'larni fragmentlar bo'yicha sanab, x va y orqali yozing:<br>0,5·1 + 5·2 + 11,5·3 + 4·(3 + 2x + 0,5y) = 255 → <b>4x + y = 99</b></p>",
        "<p>Ikki tenglamani birlashtiring: 4x + (2x − 3) = 99 → 6x = 102 → <b>x = 17, y = 31</b></p>",
-       "<b>RCOOH = C<sub>17</sub>H<sub>31</sub>COOH = C<sub>18</sub>H<sub>32</sub>O<sub>2</sub></b> — linol kislota."
+       "<p><b>RCOOH = C<sub>17</sub>H<sub>31</sub>COOH = C<sub>18</sub>H<sub>32</sub>O<sub>2</sub></b> — linol kislota.</p>"
       ],
       "tekshiruv": "<p>To'yinmaganlik darajasi bilan tekshiring: C<sub>18</sub>H<sub>32</sub>O<sub>2</sub> uchun (2·18 + 2 − 32)/2 = 3 = 2 ta C=C + 1 ta C=O ✓ Natija biologik jihatdan ham mantiqiy: linol kislota sutemizuvchilar kardiolipinining asosiy komponenti.</p>"
      }
@@ -3461,9 +3461,9 @@
       "qadamlar": [
        "<p>Siklouglerodning kalit xususiyatini eslang: har bir uglerod <b>sp-gibrid</b>, shuning uchun molekulada <b>ikkita o'zaro perpendikulyar π-sistema</b> bor — biri halqa tekisligida, ikkinchisi unga tik. Har bir sistemani <b>alohida</b> baholash kerak.</p>",
        "<p>Elektronlarni taqsimlang: har bir uglerod har bir sistemaga bittadan p-elektron beradi. Demak C<sub>n</sub> da har bir sistemada <b>n ta</b> π-elektron bo'ladi.</p>",
-       "<b>C<sub>18</sub>:</b> har bir sistemada 18 ta elektron. 18 = 4·4 + 2 → ikkalasi ham <b>aromatik</b>. A = 2, AA = 0",
-       "<b>C<sub>16</sub>:</b> har bir sistemada 16 ta elektron. 16 = 4·4 → ikkalasi ham <b>antiaromatik</b>. A = 0, AA = 2",
-       "<b>C<sub>13</sub>:</b> jami 26 ta elektron, toq son muammo tug'diradi. <b>Triplet</b> (S = 1) da ular 13 + 13 bo'lib taqsimlanadi: 13 na 4n, na 4n+2 → ikkala sistema ham <b>na aromatik, na antiaromatik</b> (0/0). <b>Singlet</b> (S = 0) da ikki elektron juftlashadi: 14 + 12 → bittasi aromatik (14 = 4·3+2), ikkinchisi antiaromatik (12 = 4·3) → 1/1."
+       "<p><b>C<sub>18</sub>:</b> har bir sistemada 18 ta elektron. 18 = 4·4 + 2 → ikkalasi ham <b>aromatik</b>. A = 2, AA = 0</p>",
+       "<p><b>C<sub>16</sub>:</b> har bir sistemada 16 ta elektron. 16 = 4·4 → ikkalasi ham <b>antiaromatik</b>. A = 0, AA = 2</p>",
+       "<p><b>C<sub>13</sub>:</b> jami 26 ta elektron, toq son muammo tug'diradi. <b>Triplet</b> (S = 1) da ular 13 + 13 bo'lib taqsimlanadi: 13 na 4n, na 4n+2 → ikkala sistema ham <b>na aromatik, na antiaromatik</b> (0/0). <b>Singlet</b> (S = 0) da ikki elektron juftlashadi: 14 + 12 → bittasi aromatik (14 = 4·3+2), ikkinchisi antiaromatik (12 = 4·3) → 1/1.</p>"
       ],
       "tekshiruv": "<p>Har bir ustunda A + AA ≤ 2 bo'lishi kerak, chunki sistemalar atigi ikkita. Triplet holatda 0/0 chiqishi g'alati tuyulsa ham to'g'ri: toq sonli elektron Hückel qoidasining ikkala shartiga ham mos kelmaydi.</p>"
      }
@@ -3546,9 +3546,9 @@
        "<p>Chizishdan <b>oldin</b> har bir bosqichda qolgan xlor atomlarini sanang — bu eng arzon qadam va u chizmani yarim belgilab beradi. C<sub>14</sub>Cl<sub>10</sub> → A (−2Cl) = C<sub>14</sub>Cl<sub>8</sub> → B (−5Cl) = <b>C<sub>14</sub>Cl<sub>3</sub></b> → C (−2Cl) = <b>C<sub>14</sub>Cl</b> → C<sub>14</sub>. Boshqa tarmoq: A (−3Cl) → D = <b>C<sub>14</sub>Cl<sub>5</sub></b></p>",
        "<p>Retro-Bergman reaksiyasini (1) aniq o'qing: <b>1,4-biradikal benzol halqasi ochilib, ikkita alkin tutgan en-diin beradi</b>. Ya'ni bitta halqa yo'qoladi va ikkita C≡C paydo bo'ladi.</p>",
        "<p>A da radikal markazlari 9,10-holatlarda — bu antratsenning markaziy halqasi. Demak birinchi retro-Bergman aynan <b>markaziy halqani</b> ochadi.</p>",
-       "<b>B</b> (C<sub>14</sub>Cl<sub>3</sub>): markaziy halqa ochilgan, 1,5-holatlarda ikkita alkin, 3 ta Cl qolgan, radikal markazlari bor.",
-       "<b>C</b> (C<sub>14</sub>Cl): yana bir halqa ochilib, deyarli to'liq siklik C<sub>14</sub> skeleti hosil bo'lgan — navbatlashuvchi uch va oddiy bog'lar, bitta Cl va radikal markaz.",
-       "<b>D</b> (C<sub>14</sub>Cl<sub>5</sub>): A dan boshqa yo'l bilan, faqat bitta halqa ochilgan — ikkita xloralkinil o'rinbosarli <b>naftalin biradikali</b>."
+       "<p><b>B</b> (C<sub>14</sub>Cl<sub>3</sub>): markaziy halqa ochilgan, 1,5-holatlarda ikkita alkin, 3 ta Cl qolgan, radikal markazlari bor.</p>",
+       "<p><b>C</b> (C<sub>14</sub>Cl): yana bir halqa ochilib, deyarli to'liq siklik C<sub>14</sub> skeleti hosil bo'lgan — navbatlashuvchi uch va oddiy bog'lar, bitta Cl va radikal markaz.</p>",
+       "<p><b>D</b> (C<sub>14</sub>Cl<sub>5</sub>): A dan boshqa yo'l bilan, faqat bitta halqa ochilgan — ikkita xloralkinil o'rinbosarli <b>naftalin biradikali</b>.</p>"
       ],
       "tekshiruv": "<p>Har bir chizmada <b>radikal markazlarini aniq belgilang</b> — ular ko'rsatilmasa yoki noto'g'ri bo'lsa ball ayiriladi. Uglerodlar sonini ham tekshiring: barcha bosqichlarda C atomlari 14 ta bo'lib qoladi, faqat Cl kamayadi.</p>"
      }
@@ -3836,9 +3836,9 @@
        "<p>24 ballik bu punktni <b>ettita mustaqil bosqich</b> deb qarang. Hammasini birdan emas, har bir reagentni alohida \"tarjima\" qiling.</p>",
        "<p>Reagentlar lug'atini tuzib oling: <b>NaH + ArLi</b> — OH ni deprotonlab, keyin karbonilga nukleofil birikish; <b>TESCl/imidazol</b> — OH ni himoyalash; <b>LiOH</b> — TBS silil efirini ochib, erkin fenol berish; <b>PhI(OAc)<sub>2</sub>/H<sub>2</sub>O</b> — fenolning ikki elektronli oksidlovchi dearomatizatsiyasi (p-xinol); <b>Ni(COD)<sub>2</sub>/bipy</b> — aril bromidlarning Yamamoto kuplanishi.</p>",
        "<p>Boshlang'ich moddani aniq o'qing: 4-(4-bromfenil)-4-gidroksisiklogeksa-2,5-dien-1-on — unda <b>keton</b> va <b>uchlamchi spirt</b> bor. <b>F</b>: ArLi ketonga qo'shiladi → ikkinchi uchlamchi spirt, ya'ni diol. <b>G</b>: ikkala OH TES bilan himoyalanadi.</p>",
-       "<b>H</b> (C<sub>36</sub>H<sub>47</sub>BrO<sub>3</sub>Si<sub>2</sub>): formulada <b>atigi 2 ta Si</b> bor — demak LiOH TBS ni olib tashlagan, TES lar qolgan. H — erkin fenol.",
-       "<b>I</b>: PhI(OAc)<sub>2</sub>/H<sub>2</sub>O fenolni dearomatizatsiya qiladi → yangi keton va OH tutgan p-xinol. <b>J</b>: unga yana aril-litiy qo'shiladi → diol. <b>K</b>: barcha OH lar TES bilan himoyalanadi.",
-       "<b>L</b>: Ni(COD)<sub>2</sub> ikkita aril bromidni o'zaro kuplab <b>makrotsikl</b> hosil qiladi. Bu [5]CPP ning himoyalangan ko'rinishi."
+       "<p><b>H</b> (C<sub>36</sub>H<sub>47</sub>BrO<sub>3</sub>Si<sub>2</sub>): formulada <b>atigi 2 ta Si</b> bor — demak LiOH TBS ni olib tashlagan, TES lar qolgan. H — erkin fenol.</p>",
+       "<p><b>I</b>: PhI(OAc)<sub>2</sub>/H<sub>2</sub>O fenolni dearomatizatsiya qiladi → yangi keton va OH tutgan p-xinol. <b>J</b>: unga yana aril-litiy qo'shiladi → diol. <b>K</b>: barcha OH lar TES bilan himoyalanadi.</p>",
+       "<p><b>L</b>: Ni(COD)<sub>2</sub> ikkita aril bromidni o'zaro kuplab <b>makrotsikl</b> hosil qiladi. Bu [5]CPP ning himoyalangan ko'rinishi.</p>"
       ],
       "tekshiruv": "<p>Berilgan molekulyar formulalar (H va L) — tekshiruv vositasi, ularni e'tiborsiz qoldirmang. Si atomlari sonini sanang: har bir TES bitta Si beradi, demak Si soni qancha himoya guruhi qolganini aniq aytadi.</p>"
      }
@@ -3942,11 +3942,11 @@
      "javob_md": "**M** — 1,3-di-*tert*-butil-5-metilbenzol; **N** — 3,5-di-*tert*-butilbenzaldegid; **O** — Zn-5,15-diarilporfirin; **Q** — 10,20-dibrom hosila; **R** — 10,20-dietinil hosila.",
      "zanjir": {
       "qadamlar": [
-       "<b>M</b> ni shartdagi \"<b>to'rt xil proton</b>\" ko'rsatmasidan chiqaring. Toluol + 2 t-BuCl/AlCl<sub>3</sub> — Fridel–Krafts alkillanishi; t-Bu juda hajmli, shuning uchun orto holatga bormaydi. Agar t-Bu lar 3 va 5 holatlarda bo'lsa: H-2 (1 ta), H-4 va H-6 (ekvivalent), CH<sub>3</sub>, t-Bu — aynan <b>4 xil</b> ✓ → <b>1,3-di-tert-butil-5-metilbenzol</b>",
-       "<b>N</b> uchun uch bosqichni ketma-ket o'qing: NBS/(BzO)<sub>2</sub> — benzil holatida radikal bromlash (CH<sub>3</sub> → CH<sub>2</sub>Br); HMTA (urotropin) va HCl/H<sub>2</sub>O — <b>Delépine–Sommelet</b> reaksiyasi, benzil bromidni aldegidga aylantiradi → <b>3,5-di-tert-butilbenzaldegid</b>",
-       "<b>O</b>: dipirrometan + aldegid (CF<sub>3</sub>COOH kataliz) → porfirinogen; DDQ uni oksidlab aromatik porfirin qiladi; Zn(OAc)<sub>2</sub> metall kiritadi → <b>5,15-bis(3,5-di-tert-butilfenil)porfirinato-Zn</b>",
-       "<b>Q</b>: NBS porfirinning bo'sh <b>mezo-holatlarini</b> (10 va 20) bromlaydi → 10,20-dibrom hosila.",
-       "<b>R</b>: Sonogashira kuplanishi (Pd<sup>0</sup>, CuI, trigeksilsililatsetilen) etinil guruhlarini kiritadi, so'ng n-Bu<sub>4</sub>NF silil himoyasini olib tashlaydi → <b>10,20-dietinil hosila</b>, keyingi butadiin halqasi uchun tayyor."
+       "<p><b>M</b> ni shartdagi \"<b>to'rt xil proton</b>\" ko'rsatmasidan chiqaring. Toluol + 2 t-BuCl/AlCl<sub>3</sub> — Fridel–Krafts alkillanishi; t-Bu juda hajmli, shuning uchun orto holatga bormaydi. Agar t-Bu lar 3 va 5 holatlarda bo'lsa: H-2 (1 ta), H-4 va H-6 (ekvivalent), CH<sub>3</sub>, t-Bu — aynan <b>4 xil</b> ✓ → <b>1,3-di-tert-butil-5-metilbenzol</b></p>",
+       "<p><b>N</b> uchun uch bosqichni ketma-ket o'qing: NBS/(BzO)<sub>2</sub> — benzil holatida radikal bromlash (CH<sub>3</sub> → CH<sub>2</sub>Br); HMTA (urotropin) va HCl/H<sub>2</sub>O — <b>Delépine–Sommelet</b> reaksiyasi, benzil bromidni aldegidga aylantiradi → <b>3,5-di-tert-butilbenzaldegid</b></p>",
+       "<p><b>O</b>: dipirrometan + aldegid (CF<sub>3</sub>COOH kataliz) → porfirinogen; DDQ uni oksidlab aromatik porfirin qiladi; Zn(OAc)<sub>2</sub> metall kiritadi → <b>5,15-bis(3,5-di-tert-butilfenil)porfirinato-Zn</b></p>",
+       "<p><b>Q</b>: NBS porfirinning bo'sh <b>mezo-holatlarini</b> (10 va 20) bromlaydi → 10,20-dibrom hosila.</p>",
+       "<p><b>R</b>: Sonogashira kuplanishi (Pd<sup>0</sup>, CuI, trigeksilsililatsetilen) etinil guruhlarini kiritadi, so'ng n-Bu<sub>4</sub>NF silil himoyasini olib tashlaydi → <b>10,20-dietinil hosila</b>, keyingi butadiin halqasi uchun tayyor.</p>"
       ],
       "tekshiruv": "<p>M ni tekshirish usuli: taklif qilgan tuzilishingizdagi har xil protonlarni sanang. 1,2- yoki 1,4-joylashuvda proton turlari soni 4 ta chiqmaydi. Porfirin chizmalarida qo'sh bog'lar joylashuvini ham diqqat bilan tekshiring — bu yerda ham ball ayiriladi.</p>"
      }
@@ -4155,7 +4155,18 @@
       "elementlar kimyosi"
      ],
      "shart_md": "**M1** va **M2** tarkibidagi gazlarni **belgilang**; $x$ va $y$ orasidagi to'g'ri munosabatni **belgilang**.\n\nO'zbekistondagi *Navoiyazot* korxonasida yillik quvvati 660 000 tonna bo'lgan ammiak ishlab chiqarish majmuasi ishga tushirildi; u 97.0% umumiy unum bilan ishlaydi.",
-     "javob_md": "**M1**: CO, H~2~, N~2~; **M2**: H~2~, N~2~, NH~3~; $x > y$."
+     "javob_md": "**M1**: CO, H~2~, N~2~; **M2**: H~2~, N~2~, NH~3~; $x > y$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Sxemani oqim bo'ylab kuzating va har bosqichdan keyin <b>nima qoladi</b> degan savolni bering. Shart barcha reaksiyalar miqdoriy borishini aytgan, demak reagentlar to'liq sarflanadi va o'tib ketmaydi.</p>",
+       "<p>Ikki reaktorni ajrating: birinchisida bug' konversiyasi (CH<sub>4</sub> + H<sub>2</sub>O → CO + 3H<sub>2</sub>), ikkinchisida havo bilan qisman oksidlanish (2CH<sub>4</sub> + O<sub>2</sub> → 2CO + 4H<sub>2</sub>). <b>Azot aynan havo bilan kiradi.</b></p>",
+       "<p><b>M1</b> — ikkinchi reaktordan keyin. CH<sub>4</sub> va O<sub>2</sub> to'liq sarflangan, N<sub>2</sub> esa reaksiyaga kirmay o'tadi → <b>CO, H<sub>2</sub>, N<sub>2</sub></b></p>",
+       "<p>Keyingi ikki bosqichni ham kuzating: siljish reaksiyasi CO ni CO<sub>2</sub> ga aylantiradi, Z skrubber esa CO<sub>2</sub> ni tutib qoladi. Sintez reaktoriga faqat N<sub>2</sub> + H<sub>2</sub> kiradi.</p>",
+       "<p><b>M2</b> — sintez reaktoridan keyin, lekin NH<sub>3</sub> ajratilishidan oldin. Ammiak hosil bo'lishi <b>muvozanatli</b>, ya'ni to'liq emas → <b>H<sub>2</sub>, N<sub>2</sub>, NH<sub>3</sub></b></p>",
+       "<p>x va y ni solishtiring: x — <b>jami</b> metan, y — faqat birinchi reaktorga beriladigan suv. Metanning bir qismi ikkinchi reaktorda kislorod bilan yonadi, u yerga suv kerak emas → <b>x > y</b></p>"
+      ],
+      "tekshiruv": "<p>M1 va M2 da CH<sub>4</sub> va O<sub>2</sub> yo'qligini tekshiring — ular miqdoriy sarflanadi. CO<sub>2</sub> ham M2 da bo'lmaydi, chunki uni skrubber olib ketgan.</p>"
+     }
     },
     {
      "kod": "26n7.2",
@@ -4293,7 +4304,18 @@
       "stexiometriya"
      ],
      "shart_md": "Agar *Navoiyazot* **1-rasm**ga muvofiq ishlasa, 660 000 tonna ammiak ishlab chiqarish uchun yiliga talab qilinadigan CH~4~ massasini (tonnada) **hisoblang**.\n\n<!-- sahifa 33 -->\n\nReagentlarning qayta aylanishini (retsirkulyatsiyasini) o'z ichiga olgan real reaksiya sistemasining modelini ko'rib chiqing. Ochiq sistema siklik rejimda ishlaydi. Har bir sikl to'rt bosqichdan iborat:\n\n1. Har bir sikldan keyin reaktorga umumiy miqdori n~0~ mol bo'lgan stexiometrik N~2~ : H~2~ = 1 : 3 aralashma beriladi.\n2. Reaksiya o'zgarmas $\\eta$ = 0.150 unum bilan boradi.\n3. Ammiak suyultirish yo'li bilan ajratib olinadi.\n4. Reaksiyaga kirishmagan gazlar reaktorga qaytariladi.\n\nSikl talab qilingan umumiy unumga erishilguncha takrorlanadi.\n\n![Asl manba, 33-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r030_b33.png)\n\n*Rasmdagi yozuvlar: kirish N~2~ + 3H~2~; N~2~ + 3H~2~ ⇌ 2NH~3~; **M2**; **CLR** (NH~3~ chiqariladi); N~2~, H~2~ (qaytariladi).*\n\n**2-rasm.** **M2** — 2-aralashma, **CLR** — sovutgich.",
-     "javob_md": "$m(\\mathrm{CH_4}) \\approx 280\\,000$ tonna ($n(\\mathrm{CH_4}) = 1.75\\cdot10^{10}$ mol)."
+     "javob_md": "$m(\\mathrm{CH_4}) \\approx 280\\,000$ tonna ($n(\\mathrm{CH_4}) = 1.75\\cdot10^{10}$ mol).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Zanjirni mahsulotdan teskari yuring. n(NH<sub>3</sub>) = 6,6·10<sup>11</sup> g / 17 = <b>3,88·10<sup>10</sup> mol</b></p>",
+       "<p>97% unumni hisobga olib azotni toping: n(N<sub>2</sub>) = 3,88·10<sup>10</sup> / (2 · 0,97) = <b>2,0·10<sup>10</sup> mol</b>; stexiometrik H<sub>2</sub> = 3 · 2,0·10<sup>10</sup> = <b>6,0·10<sup>10</sup> mol</b></p>",
+       "<p><b>Kalit bog'lanish:</b> azot havodan keladi, havoda esa 4N<sub>2</sub> : 1O<sub>2</sub>. Demak kislorod miqdori azot orqali belgilangan: n(O<sub>2</sub>) = 2,0·10<sup>10</sup>/4 = <b>5,0·10<sup>9</sup> mol</b></p>",
+       "<p>Ikkinchi reaktorni to'liq hisoblang (2CH<sub>4</sub> + O<sub>2</sub> → 2CO + 4H<sub>2</sub>): CH<sub>4</sub> = 1,0·10<sup>10</sup>, CO = 1,0·10<sup>10</sup>, H<sub>2</sub> = 2,0·10<sup>10</sup> mol.</p>",
+       "<p><b>Vodorod balansini</b> yozing. x — birinchi reaktordagi CH<sub>4</sub>. H<sub>2</sub> uchta manbadan keladi: qisman oksidlanish (2,0·10<sup>10</sup>) + konversiya (3x) + siljish (CO ning jami miqdori = x + 1,0·10<sup>10</sup>):<br>2,0·10<sup>10</sup> + 3x + x + 1,0·10<sup>10</sup> = 6,0·10<sup>10</sup> → <b>x = 7,5·10<sup>9</sup></b></p>",
+       "<p>Jami metan: 1,0·10<sup>10</sup> + 7,5·10<sup>9</sup> = 1,75·10<sup>10</sup> mol → m = 1,75·10<sup>10</sup> · 16 = <b>2,8·10<sup>11</sup> g = 280 000 tonna</b></p>"
+      ],
+      "tekshiruv": "<p>Natijani mantiq bilan tekshiring: 660 000 t ammiakka 280 000 t metan ketdi, ya'ni ammiakdan ~2,4 marta kam. Bu to'g'ri, chunki ammiak massasining ko'p qismi havodan olingan azot. Siljish reaksiyasidagi CO <b>ikkala</b> reaktordan kelishini unutmaslik — eng ko'p yo'qotiladigan ball shu yerda.</p>"
+     }
     },
     {
      "kod": "26n7.3",
@@ -4428,7 +4450,18 @@
       "muvozanat"
      ],
      "shart_md": "a) Agar $n_0$ = 4 mol bo'lsa, 58-sikldan keyin (aralashmaning 59-ulushi qo'shilishidan oldin) sistemada mavjud bo'lgan azot miqdorini **hisoblang**. Verguldan keyin 4 ta xona aniqligida **keltiring**. *Ko'rsatma: geometrik progressiya hadlari yig'indisi formulasi kerak bo'ladi.*\n\nb) **Umumiy** unumni 15.0% dan 97.0% gacha oshirish uchun zarur bo'lgan sikllar sonini **hisoblang**.\n\nAralashmadan CO~2~ ni chiqarib yuborish uchun **3** ning suvli eritmasidan foydalaniladi.\n\n![Asl manba, 33-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r031_b33.png)\n\n*Rasmda: **3** — N-metildietanolamin, CH~3~N(CH~2~CH~2~OH)~2~.*",
-     "javob_md": "a) $f_{58} = 5.6662$ mol N~2~; b) $n = 189$ sikl."
+     "javob_md": "a) $f_{58} = 5.6662$ mol N~2~; b) $n = 189$ sikl.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Bitta siklni tenglamaga aylantiring. Har siklda qo'shiladigan N<sub>2</sub> = n<sub>0</sub>/4 (chunki N<sub>2</sub>:H<sub>2</sub> = 1:3). Reaksiyadan keyin (1 − η) qismi qaytib keladi.</p>",
+       "<p>Rekurrent munosabatni yozing: <b>f<sub>n</sub> = (n<sub>0</sub>/4 + f<sub>n−1</sub>)(1 − η)</b>, boshlanishi f<sub>1</sub> = (1 − η)·n<sub>0</sub>/4</p>",
+       "<p>n<sub>0</sub> = 4 bo'lgani uchun n<sub>0</sub>/4 = 1. Bir nechta hadni ochib yozing va naqshni ko'ring:<br>f<sub>1</sub> = (1−η); f<sub>2</sub> = (1−η) + (1−η)<sup>2</sup>; f<sub>n</sub> = Σ<sub>k=1..n</sub> (1−η)<sup>k</sup> — bu <b>geometrik progressiya</b>.</p>",
+       "<p>Yopiq formulaga keltiring: <b>f<sub>n</sub> = (1−η)·(1 − (1−η)<sup>n</sup>) / η</b></p>",
+       "<p>n = 58 va η = 0,150 (ya'ni 1−η = 0,85) ni qo'ying: 0,85<sup>58</sup> = 8,04·10<sup>−5</sup> → f<sub>58</sub> = 0,85·(1 − 8,04·10<sup>−5</sup>)/0,15 = <b>5,6662 mol</b></p>",
+       "<p><b>b) qismi:</b> n sikl davomida jami n mol N<sub>2</sub> kirgan, f<sub>n</sub> esa reaktorda qolgan. Umumiy unum η<sub>umumiy</sub> = 1 − f<sub>n</sub>/n. 0,97 = 1 − f<sub>n</sub>/n → f<sub>n</sub> = 0,03n. Katta n da f<sub>n</sub> chegaraga yaqinlashadi: (1−η)/η = 5,6667. Demak 0,03n = 5,6667 → <b>n = 189 sikl</b></p>"
+      ],
+      "tekshiruv": "<p>f<sub>58</sub> = 5,6662 chegaraviy qiymat 5,6667 ga deyarli teng — 58-siklda sistema allaqachon turg'un holatga chiqqan. Shuning uchun b) qismida chegaraviy qiymatni ishlatish to'g'ri. Javobni 4 xonali aniqlikda so'rashgan, demak oraliq hisoblarda yaxlitlamang.</p>"
+     }
     },
     {
      "kod": "26n7.4",
@@ -4478,7 +4511,16 @@
       "muvozanat"
      ],
      "shart_md": "Ushbu reaksiya tenglamasini **yozing**.\n\nMolekulyar azotni quyidagi sxema bo'yicha fiksatsiyalash orqali **5** kompleks olinadi.\n\n![Asl manba, 33-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r032_b33.png)\n\n*Rasmdagi yozuvlar: **4** (PNP-qisqich (pincer) ligandli MoCl~3~ kompleksi) + N~2~ (1.0 bar), Na-Hg (3 ekviv.) → **5**; M~W~(**4**) = 597.824 g mol^−1^. Ramkada: soddalashtirilgan ligand belgisi N⌒P,P = 2,6-bis(di-tert-butilfosfinometil)piridin.*\n\n<!-- sahifa 34 -->",
-     "javob_md": "$\\mathrm{CO_2 + H_2O + CH_3N(CH_2CH_2OH)_2 \\to CH_3NH(CH_2CH_2OH)_2^{+} + HCO_3^{-}}$"
+     "javob_md": "$\\mathrm{CO_2 + H_2O + CH_3N(CH_2CH_2OH)_2 \\to CH_3NH(CH_2CH_2OH)_2^{+} + HCO_3^{-}}$",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Ishtirokchilarni tasniflang: CO<sub>2</sub> — kislotali oksid, <b>3</b> (N-metildietanolamin) — <b>uchlamchi</b> amin, ya'ni asos.</p>",
+       "<p>Muhim detalni payqang: uchlamchi aminda <b>N–H bog'i yo'q</b>. Shuning uchun u birlamchi aminlar kabi karbamat (R<sub>2</sub>N–COO<sup>−</sup>) hosil qila olmaydi.</p>",
+       "<p>Demak mexanizm boshqacha bo'lishi kerak: CO<sub>2</sub> <b>suv</b> bilan reaksiyaga kirib gidrokarbonat beradi, amin esa shunchaki protonni qabul qiladi.</p>",
+       "<p>Tenglamani yozing: <b>CO<sub>2</sub> + H<sub>2</sub>O + CH<sub>3</sub>N(CH<sub>2</sub>CH<sub>2</sub>OH)<sub>2</sub> → CH<sub>3</sub>NH(CH<sub>2</sub>CH<sub>2</sub>OH)<sub>2</sub><sup>+</sup> + HCO<sub>3</sub><sup>−</sup></b></p>"
+      ],
+      "tekshiruv": "<p>Zaryad balansini tekshiring: chapda 0, o'ngda +1 − 1 = 0 ✓ Reaksiya qaytar — aynan shuning uchun skrubber qizdirilganda CO<sub>2</sub> chiqarilib, amin qayta ishlatiladi.</p>"
+     }
     },
     {
      "kod": "26n7.5",
@@ -4547,7 +4589,18 @@
       "stexiometriya"
      ],
      "shart_md": "Ligand uchun soddalashtirilgan sxemadan foydalanib, **5** ning tuzilishini **chizing**. 1.00 g **4** 273.15 K va 1.0 bar da 94.97 cm^3^ N~2~ bilan stexiometrik reaksiyaga kirishishini e'tiborga oling.\n\nTurli qaytaruvchilar (Red) va qo'shimchalar (Ad) ning NH~3~ unumiga ta'siri o'rganildi. Turli Red va Ad kombinatsiyalari, ularning mos $E^\\circ$ va $pK_a$ qiymatlari hamda hosil bo'lgan NH~3~ unumi quyida keltirilgan.\n\n![Asl manba, 34-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r033_b34.png)\n\n| # | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| Red | Cp~2~Cr (xromotsen) | Cp~2~Co (kobaltotsen) | Cp~2~Co (kobaltotsen) | Cp~2~Co (kobaltotsen) |\n| $E^\\circ$ (V) | -0.88 | -1.15 | -1.15 | -1.15 |\n| Ad | 2,6-dimetilpiridiniy CF~3~SO~3~^−^ | 2,6-dimetilpiridiniy Cl^−^ | 2-metilpiridiniy CF~3~SO~3~^−^ | 2,6-dimetilpiridiniy CF~3~SO~3~^−^ |\n| $pK_a$ | 14.4 | 14.4 | 13.9 | 14.4 |\n| NH~3~ unumi (mol) | 0 | 0.7 | 9.1 | 11.8 |\n\n<!-- sahifa 35 -->",
-     "javob_md": "$n(\\mathrm{N_2})/n(\\mathbf{4}) = 2.5$; **5** — (PNP)Mo(N~2~)~2~(μ-N~2~)Mo(N~2~)~2~(PNP) (ikkita Mo, jami 5 ta N~2~)."
+     "javob_md": "$n(\\mathrm{N_2})/n(\\mathbf{4}) = 2.5$; **5** — (PNP)Mo(N~2~)~2~(μ-N~2~)Mo(N~2~)~2~(PNP) (ikkita Mo, jami 5 ta N~2~).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Ikki mol sonini <b>alohida</b> hisoblab, nisbatini oling — tuzilishni chizishdan oldin shu raqam kerak.</p>",
+       "<p>n(N<sub>2</sub>) = PV/RT. Birliklarni SI ga keltiring: P = 1,0 bar = 100 kPa, V = 94,97 cm<sup>3</sup> = 0,09497 dm<sup>3</sup>, T = 273,15 K →<br>n = 100 · 0,09497 / (8,314 · 273,15) = <b>4,182·10<sup>−3</sup> mol</b></p>",
+       "<p>n(<b>4</b>) = 1,00 / 597,824 = <b>1,673·10<sup>−3</sup> mol</b></p>",
+       "<p>Nisbat: 4,182/1,673 = <b>2,5</b></p>",
+       "<p><b>Kasr chiqdi — bu tasodif emas, balki ma'lumot.</b> Bitta molekula 2,5 ta N<sub>2</sub> biriktira olmaydi, demak kompleks <b>dimer</b>: ikkita Mo markaziga 5 ta N<sub>2</sub> to'g'ri keladi.</p>",
+       "<p>Tuzilishni yig'ing: <b>(PNP)Mo(N<sub>2</sub>)<sub>2</sub>(μ-N<sub>2</sub>)Mo(N<sub>2</sub>)<sub>2</sub>(PNP)</b> — har bir Mo da 2 ta terminal N<sub>2</sub>, o'rtada 1 ta ko'prikli (μ) N<sub>2</sub>. Jami 2 + 2 + 1 = 5 ✓</p>"
+      ],
+      "tekshiruv": "<p>Kasrli nisbat chiqqanda uni yaxlitlamang — eng kichik butun sonlarga keltiring. 2,5 = 5/2, ya'ni 2 ta kompleks va 5 ta N<sub>2</sub>. Bu usul koordinatsion kimyoda ko'p ishlatiladi.</p>"
+     }
     },
     {
      "kod": "26n7.6",
@@ -4605,7 +4658,18 @@
       "kataliz"
      ],
      "shart_md": "Quyidagi **A–D** **Red/Ad** kombinatsiyalarini ammiak unumining kamayishi tartibida **joylashtiring**.\n\n![Asl manba, 35-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r034_b35.png)\n\n| # | A | B | C | D |\n|---|---|---|---|---|\n| Red | Cp~2~Ni (nikelotsen) | Cp~2~V (vanadotsen) | Cp~2~V (vanadotsen) | Cp~2~V (vanadotsen) |\n| $E^\\circ$ (V) | -0.09 | -1.10 | -1.10 | -1.10 |\n| Ad | 1,10-fenantroliniy CF~3~SO~3~^−^ | 2,4,6-trimetilpiridiniy CF~3~SO~3~^−^ | 1,10-fenantroliniy CF~3~SO~3~^−^ | aniliniy (PhNH~3~^+^) CF~3~SO~3~^−^ |\n| $pK_a$ | 13.7 | 15.0 | 13.7 | 10.6 |\n\nAzot fiksatsiyasini binar nitridlar (N^3−^ saqlovchi birikmalar) orqali ham amalga oshirish mumkin. Shunday nitridlar **7**, **8**, **9** toza elementlardan olingan. Ular SiO~2~ bilan birga qizdirilganda yagona mahsulot sifatida barqaror **10** birikmaning qizil kristallari hosil bo'ladi. **10** birikmaning tuzilishini ifodalovchi eng kichik mumkin bo'lgan formula **Q**~α~**R**~β~**S**~2~**T**[Si~12~N~24~]. Bundan tashqari:\n\n1. Azotning massa ulushlari: $w(\\mathrm{N})_\\mathbf{7}$ = 9.16%, $w(\\mathrm{N})_\\mathbf{8}$ = 18.90%, $w(\\mathrm{N})_\\mathbf{9}$ = 39.94%.\n2. **Q** va **R** — eng yuqori oksidlanish darajasidagi metall kationlari.\n3. **S** — bir atomli anion.\n4. **T** — tetraedrik konfiguratsiyali anion.\n5. **10** ning miqdoriy hosil bo'lishi uchun massalar nisbati **7** : **8** : **9** : SiO~2~ = 5.09 : 2.96 : 3.27 : 1.00.",
-     "javob_md": "**B > C > D > A** (A da unum 0)."
+     "javob_md": "**B > C > D > A** (A da unum 0).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Avval berilgan jadvalni <b>mos yozuvlar nuqtasi</b> sifatida o'qing: u yerda 4 ta tajriba natijasi bor va ular qoidalarni belgilab beradi.</p>",
+       "<p><b>Chegarani toping:</b> 1-tajribada Cp<sub>2</sub>Cr (E° = −0,88 V) unum 0 bergan. Demak −0,88 V qaytarish uchun yetarli emas.</p>",
+       "<p><b>A</b> ni baholang: Cp<sub>2</sub>Ni, E° = −0,09 V — bu −0,88 V dan ham ancha musbat. Unum 0, demak A oxirgi o'rinda.</p>",
+       "<p>B, C va D da qaytaruvchi <b>bir xil</b> (Cp<sub>2</sub>V, −1,10 V). Demak ularni faqat qo'shimchaning pK<sub>a</sub> si bo'yicha tartiblash kerak.</p>",
+       "<p>Jadvaldan qoidani chiqaring: 3-tajriba (pK<sub>a</sub> 13,9) → 9,1 mol; 4-tajriba (pK<sub>a</sub> 14,4) → 11,8 mol. <b>Yuqoriroq pK<sub>a</sub> yaxshiroq unum beradi</b> (juda kuchli kislota vodorod ajralishiga olib ketadi).</p>",
+       "<p>pK<sub>a</sub> bo'yicha tartiblang: B (15,0) > C (13,7) > D (10,6) > A (unum 0) → <b>B > C > D > A</b></p>"
+      ],
+      "tekshiruv": "<p>Tartibni bitta mezon bilan emas, ikkita bilan tuzganingizni tekshiring: avval qaytaruvchi (A ni chiqarib tashlaydi), keyin pK<sub>a</sub> (qolgan uchtasini tartiblaydi). Faqat pK<sub>a</sub> ga qarasangiz, A ni noto'g'ri joyga qo'yasiz.</p>"
+     }
     },
     {
      "kod": "26n7.7",
@@ -4712,7 +4776,18 @@
       "elementlar kimyosi"
      ],
      "shart_md": "**7 – 10** ning eng oddiy (empirik) formulalarini **aniqlang**. **S** va **T** anionlarining tarkibini **ko'rsating**.\n\n<!-- sahifa 36 -->",
-     "javob_md": "**7** — LaN; **8** — Ca~3~N~2~; **9** — Si~3~N~4~; **S** — O^2−^; **T** — SiO~3~N^5−^; **10** — La~5~Ca~9~(O)~2~(SiO~3~N)[Si~12~N~24~]."
+     "javob_md": "**7** — LaN; **8** — Ca~3~N~2~; **9** — Si~3~N~4~; **S** — O^2−^; **T** — SiO~3~N^5−^; **10** — La~5~Ca~9~(O)~2~(SiO~3~N)[Si~12~N~24~].",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Binar nitrid uchun umumiy ifoda tuzing. Z<sub>3</sub>N<sub>n</sub> deb olsak:<br>w(N) = 14,007n / (14,007n + 3M(Z)) → <b>M(Z) = (14,007/3)·(1/w(N) − 1)·n</b></p>",
+       "<p>Har bir nitrid uchun n = 1, 2, 3, 4… bo'yicha M(Z) ni hisoblab <b>jadval tuzing</b> va davriy jadvaldan mos elementni qidiring. Bu yerda taxmin qilish emas, barcha variantlarni ko'rib chiqish ishlaydi.</p>",
+       "<p>Mos kelganlarini tanlang: <b>7</b> → n = 3 da M = 138,9 = La → <b>LaN</b>; <b>8</b> → n = 2 da M = 40,07 = Ca → <b>Ca<sub>3</sub>N<sub>2</sub></b>; <b>9</b> → n = 4 da M = 28,08 = Si → <b>Si<sub>3</sub>N<sub>4</sub></b></p>",
+       "<p>Valentliklar bilan tasdiqlang: La<sup>3+</sup>N<sup>3−</sup> ✓, 3Ca<sup>2+</sup>·2N<sup>3−</sup> ✓, 3Si<sup>4+</sup>·4N<sup>3−</sup> ✓ — uchalasi ham mantiqiy.</p>",
+       "<p><b>10</b> uchun karkas zaryadidan boshlang: [Si<sub>12</sub>N<sub>24</sub>] = 12·(+4) + 24·(−3) = <b>−24</b>. Q va R — La va Ca.</p>",
+       "<p>Zaryad balansini yeching: 5 La<sup>3+</sup> (+15) + 9 Ca<sup>2+</sup> (+18) = +33. Anionlar: 2 O<sup>2−</sup> (−4) + SiO<sub>3</sub>N<sup>5−</sup> (−5) + karkas (−24) = −33 ✓ Demak <b>S = O<sup>2−</sup></b>, <b>T = SiO<sub>3</sub>N<sup>5−</sup></b> va <b>10 = La<sub>5</sub>Ca<sub>9</sub>(O)<sub>2</sub>(SiO<sub>3</sub>N)[Si<sub>12</sub>N<sub>24</sub>]</b></p>"
+      ],
+      "tekshiruv": "<p>T anionining zaryadini mustaqil tekshiring: Si<sup>4+</sup> + 3 O<sup>2−</sup> + N<sup>3−</sup> = 4 − 6 − 3 = −5 ✓ va u tetraedrik (markazda Si, atrofida 4 ta atom) — shart talab qilgan geometriyaga mos.</p>"
+     }
     }
    ]
   },
@@ -4771,7 +4846,16 @@
       "elektrokimyo"
      ],
      "shart_md": "Kislotali muhitda CO~2~ ning CO gacha qaytarilishi uchun yarim reaksiya tenglamasini **yozing**.\n\nUnga bog'liq (qo'shma) oksidlanish reaksiyasi suvli eritmada \"qurbon qilinadigan\" (sarflanadigan) qaytaruvchi **2** bilan quyidagi mexanizm bo'yicha boradi:\n\n![Asl manba, 36-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r036_b36.png)\n\n*Rasmda: **2** (trietanolamin, N(CH~2~CH~2~OH)~3~) —(−1e^−^)→ [**3**] —(−H^+^)→ [**4**] —(−1e^−^)→ [**5**] —(+H~2~O, −H^+^)→ **6** + **7**.*\n\n**3**, **4** va **5** — qisqa yashovchi ionli va/yoki radikal oraliq mahsulotlar. **7** [Ag(NH~3~)~2~]OH bilan sinovda \"kumush ko'zgu\" hosil qiladi.",
-     "javob_md": "$\\mathrm{CO_2 + 2H^+ + 2e^- \\rightarrow CO + H_2O}$"
+     "javob_md": "$\\mathrm{CO_2 + 2H^+ + 2e^- \\rightarrow CO + H_2O}$",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Oksidlanish darajasidan elektronlar sonini toping: CO<sub>2</sub> da C = +4, CO da C = +2 → <b>2 ta elektron</b> kerak.</p>",
+       "<p>Kislotali muhit qoidasini qo'llang: kislorodni <b>H<sub>2</sub>O</b> bilan, vodorodni <b>H<sup>+</sup></b> bilan tenglashtiring (OH<sup>−</sup> ishlatilmaydi).</p>",
+       "<p>Kislorodni tenglashtiring: chapda 2 ta O, o'ngda CO da 1 ta → o'ngga 1 ta H<sub>2</sub>O qo'shiladi. Endi o'ngda 2 ta H bor → chapga 2 ta H<sup>+</sup>.</p>",
+       "<p><b>CO<sub>2</sub> + 2H<sup>+</sup> + 2e<sup>−</sup> → CO + H<sub>2</sub>O</b></p>"
+      ],
+      "tekshiruv": "<p>Uchta balansni tekshiring: O 2 = 2 ✓, H 2 = 2 ✓, zaryad (+2 − 2) = 0 = 0 ✓</p>"
+     }
     },
     {
      "kod": "26n8.2",
@@ -4869,7 +4953,17 @@
       "organik sintez"
      ],
      "shart_md": "**3–7** tuzilishlarini **chizing**.\n\n**1** katalizatorni quyidagi reaksiya bilan sintez qilish mumkin.\n\n![Asl manba, 36-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r037_b36.png)\n\n*Rasmda: ligand **8** — 4'-(4-karboksifenil)-2,2':6',2'':6'',2'''-kvaterpiridin (soddalashtirilgan belgisi: to'rtta N donor atomli yoy) + FeCl~2~ → **1**.*",
-     "javob_md": "**3** — amin radikal kationi; **4** — α-aminoalkil radikal; **5** — iminiy kationi; **6** — dietanolamin; **7** — glikolaldegid."
+     "javob_md": "**3** — amin radikal kationi; **4** — α-aminoalkil radikal; **5** — iminiy kationi; **6** — dietanolamin; **7** — glikolaldegid.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Sxemadagi har bir strelka ustidagi yozuvni <b>mustaqil bosqich</b> deb o'qing: −1e<sup>−</sup>, −H<sup>+</sup>, −1e<sup>−</sup>, +H<sub>2</sub>O/−H<sup>+</sup>. Beshta tuzilishni birdan emas, ketma-ket chiqaring.</p>",
+       "<p><b>3:</b> trietanolaminda eng oson ionlanadigan joy — azotning bo'linmagan elektron jufti. Bir elektron ketadi → <b>amin radikal kationi</b> (N<sup>•+</sup>).</p>",
+       "<p><b>4:</b> qaysi proton ketadi? Azotga qo'shni (α) uglerodning C–H protoni, chunki hosil bo'ladigan uglerod radikali azotning juftligi bilan barqarorlashadi → <b>α-aminoalkil radikal</b>.</p>",
+       "<p><b>5:</b> bu radikal yana bir elektron beradi va C–N orasida qo'sh bog' paydo bo'ladi → <b>iminiy kationi</b> (C=N<sup>+</sup>). Ikkala rezonans shakli ham to'g'ri.</p>",
+       "<p><b>6 va 7:</b> iminiy kationi suv bilan gidrolizlanadi va molekula C=N bog'i bo'ylab ikkiga bo'linadi → <b>6 = dietanolamin</b> HN(CH<sub>2</sub>CH<sub>2</sub>OH)<sub>2</sub> va <b>7 = glikolaldegid</b> HOCH<sub>2</sub>CHO.</p>"
+      ],
+      "tekshiruv": "<p>7 ni mustaqil belgi bilan tasdiqlang: \"kumush ko'zgu\" (Tollens) sinovi <b>aldegid</b> guruhini ko'rsatadi, glikolaldegidda esa u bor ✓ Agar 7 sifatida kislota yoki keton chiqargan bo'lsangiz, bu sinov mos kelmaydi.</p>"
+     }
     },
     {
      "kod": "26n8.3",
@@ -4931,7 +5025,16 @@
       "stereokimyo"
      ],
      "shart_md": "**1** ning tuzilishi uchun to'g'ri geometriyani **belgilang**.\n\n<!-- sahifa 37 -->\n\n**1** kristall uglerod nitrid (C~3~N~4~) tashuvchi materialga yuklanganda u CO~2~ ni quyidagi mexanizm bo'yicha qaytara oladi.\n\n![Asl manba, 37-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r038_b37.png)\n\n*Rasmda: **1** —(+2H~2~O, −2Cl^−^)→ **9** —(+hν, +1e^−^, −H~2~O)→ **10** —(−H~2~O, +CO~2~)→ **11** —(+hν, +1e^−^, +H^+^)→ **12** —(+H~2~O)→ **13** —(+H^+^, −H~2~O)→ **14** —(−CO)→ **15** —(+H~2~O)→ **9**.*",
-     "javob_md": "To'g'ri javob — 7-variant (oxirgi): to'rt N atomi ekvatorial tekislikda, ikkita Cl trans-aksial holatda."
+     "javob_md": "To'g'ri javob — 7-variant (oxirgi): to'rt N atomi ekvatorial tekislikda, ikkita Cl trans-aksial holatda.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Ligand 8 ning turini aniqlang: kvaterpiridin — zanjir bo'lib bog'langan <b>4 ta piridin halqasi</b>, ya'ni <b>to'rt dentatli</b> ligand (4 ta N donor).</p>",
+       "<p>Kalit geometrik cheklov: piridin halqalari o'zaro qo'shmalangan va yassi, shuning uchun 4 ta N atomi <b>bitta tekislikda yotishga majbur</b>. Ular metallni o'rab, oktaedrning ekvatorial tekisligini egallaydi.</p>",
+       "<p>Fe(II) oktaedrik, 6 ta koordinatsion o'rni bor. 4 tasi ligandga ketdi, <b>2 tasi qoldi</b>.</p>",
+       "<p>Qolgan ikkita o'rin — ekvatorial tekislikning yuqorisi va pastidagi <b>aksial</b> holatlar, ya'ni ikkala Cl bir-biriga nisbatan <b>trans</b> turadi. Shu shartga mos variantni tanlang.</p>"
+      ],
+      "tekshiruv": "<p>Variantlarni tekshirishning tez usuli: 4 ta N ni bitta tekislikda, bir-biriga qo'shni (sis) holatda joylashtirmagan har qanday variant yassi ligand uchun imkonsiz.</p>"
+     }
     },
     {
      "kod": "26n8.4",
@@ -5065,7 +5168,18 @@
       "kataliz"
      ],
      "shart_md": "**9–15** tuzilishlarini **chizing**. **8** ligand uchun yuqorida ko'rsatilgan soddalashtirilgan (sxematik) tuzilishdan foydalaning. **9–15** uchun Fe ning oksidlanish darajasi $OS$, koordinatsion soni $CN$ va valent elektronlari soni $VE$ ni, shuningdek tegishli kompleks tuzilmalarning umumiy zaryadi $Z$ ni **ko'rsating**. Eslatma: ba'zi ma'lumotlar javob varaqasida berilgan.",
-     "javob_md": "Sikl: **9** [Fe(8)(H~2~O)~2~]^2+^ → **10** → **11** (η^2^-CO~2~) → **12** (C(O)OH) → **13** → **14** (CO) → **15** → **9**. Jadval: 9: OS +2, CN 6, VE 18, Z +2; 10: OS +1, CN 5, VE 17, Z +1; 11: OS +3, CN 6, VE 17, Z +1; 12: OS +2, CN 5, VE 16, Z +1; 13: OS +2, CN 6, VE 18, Z +1; 14: OS +2, CN 6, VE 18, Z +2; 15: OS +2, CN 5, VE 16, Z +2."
+     "javob_md": "Sikl: **9** [Fe(8)(H~2~O)~2~]^2+^ → **10** → **11** (η^2^-CO~2~) → **12** (C(O)OH) → **13** → **14** (CO) → **15** → **9**. Jadval: 9: OS +2, CN 6, VE 18, Z +2; 10: OS +1, CN 5, VE 17, Z +1; 11: OS +3, CN 6, VE 17, Z +1; 12: OS +2, CN 5, VE 16, Z +1; 13: OS +2, CN 6, VE 18, Z +1; 14: OS +2, CN 6, VE 18, Z +2; 15: OS +2, CN 5, VE 16, Z +2.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>29 ballik bu punktni bitta katta masala emas, <b>yettita kichik qadam</b> deb qarang. Har bir strelkada ligandlar ro'yxatini, Fe ning oksidlanish darajasini va umumiy zaryadni yangilab boring.</p>",
+       "<p><b>Hisoblash qoidalarini oldindan yozib oling</b>, shunda har bir qator mexanik to'ldiriladi: CN = donor atomlar soni (ligand 8 har doim 4 ta N beradi); neytral ligandlar (H<sub>2</sub>O, CO, CO<sub>2</sub>) zaryadga ta'sir qilmaydi, anion ligandlar (Cl<sup>−</sup>, OH<sup>−</sup>) −1 beradi; VE = Fe ning d-elektronlari + 2 × donorlar soni.</p>",
+       "<p><b>9</b> dan boshlang: 1 + 2H<sub>2</sub>O − 2Cl<sup>−</sup> → [Fe(8)(H<sub>2</sub>O)<sub>2</sub>]<sup>2+</sup>. Fe(II), CN 6, VE 18, Z +2.</p>",
+       "<p>Keyingi har bir moddani <b>avvalgisidan</b> hosil qiling, noldan emas:<br><b>10</b> (hν, +1e<sup>−</sup>, −H<sub>2</sub>O): Fe(I), CN 5, VE 17, Z +1<br><b>11</b> (−H<sub>2</sub>O, +CO<sub>2</sub>): CO<sub>2</sub> η<sup>2</sup>-koordinatsiyalanadi, Fe(III), CN 6, VE 17, Z +1<br><b>12</b> (hν, +1e<sup>−</sup>, +H<sup>+</sup>): metallokarboksil –C(O)OH, Fe(II), CN 5, VE 16, Z +1</p>",
+       "<p><b>13</b> (+H<sub>2</sub>O): CN 6, VE 18, Z +1<br><b>14</b> (+H<sup>+</sup>, −H<sub>2</sub>O): endi CO ligandi, Fe(II), CN 6, VE 18, Z +2<br><b>15</b> (−CO): CN 5, VE 16, Z +2</p>",
+       "<p>Siklni yoping va shu bilan o'zingizni tekshiring: 15 + H<sub>2</sub>O yana <b>9</b> ni berishi kerak ✓</p>"
+      ],
+      "tekshiruv": "<p>Ikkita qoidani eslab qoling: (a) elektron qo'shilishi (hν, +1e<sup>−</sup>) Fe ning oksidlanish darajasini 1 ga <b>pasaytiradi</b> va umumiy zaryadni 1 ga kamaytiradi; (b) ligandning kelishi yoki ketishi CN va VE ni 1 va 2 birlikka o'zgartiradi, lekin OS ga ta'sir qilmaydi (neytral ligand bo'lsa). Har bir qatorda VE = 16 yoki 18 chiqishi odatiy.</p>"
+     }
     },
     {
      "kod": "26n8.5",
@@ -5131,7 +5245,16 @@
       "kataliz"
      ],
      "shart_md": "Agar C~3~N~4~ ning solishtirma sirt yuzasi 17.8 m^2^ g^−1^ bo'lsa, katalizatorning massa ulushi $\\omega_{cat}$ = 3.8% bo'lganda, **1** yuklangan C~3~N~4~ ning har nm^2^ yuzasiga to'g'ri keladigan katalizator molekulalari soni $N_{cat}$ ni **hisoblang**. M~cat~ = 557.21 g mol^−1^.\n\nKatalizatorning aylanish chastotasi (TOF, Turnover Frequency) — bir soatda bitta faol katalizator molekulasiga to'g'ri keladigan hosil bo'lgan mahsulot molekulalari soni. Quvvati 50 mW bo'lgan LED nurlanishida ($\\lambda$ = 390 nm) $\\omega_{cat}$ = 3.8% bilan **1** yuklangan 10 mg C~3~N~4~ uchun TOF 8 h^−1^ ga teng bo'ldi.\n\nKvant unumini hisoblash formulasi quyida berilgan:\n\n$$\\varphi = \\frac{\\text{reaksiyaga kirishgan elektronlar soni}}{\\text{tushgan fotonlar soni}} \\cdot 100\\%$$",
-     "javob_md": "$N_{cat} \\approx 2.4\\ \\mathrm{nm^{-2}}$."
+     "javob_md": "$N_{cat} \\approx 2.4\\ \\mathrm{nm^{-2}}$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>1 nm<sup>2</sup> ga to'g'ri keladigan C<sub>3</sub>N<sub>4</sub> massasini toping. 1 m<sup>2</sup> = 10<sup>18</sup> nm<sup>2</sup>, demak:<br>m = 1 / (17,8 · 10<sup>18</sup>) = <b>5,618·10<sup>−20</sup> g</b></p>",
+       "<p><b>Asosiy tuzoq:</b> ω katalizator massasining <b>umumiy</b> massaga nisbati, tashuvchining massasiga emas:<br>m<sub>cat</sub> / (m<sub>cat</sub> + m<sub>C<sub>3</sub>N<sub>4</sub></sub>) = 0,038</p>",
+       "<p>Tenglamani m<sub>cat</sub> ga nisbatan yeching: m<sub>cat</sub>(1 − 0,038) = 0,038 · 5,618·10<sup>−20</sup> → <b>m<sub>cat</sub> = 2,219·10<sup>−21</sup> g</b></p>",
+       "<p>Molekulalar soniga o'ting: N = (2,219·10<sup>−21</sup> / 557,21) · 6,02·10<sup>23</sup> = <b>2,4 nm<sup>−2</sup></b></p>"
+      ],
+      "tekshiruv": "<p>Natijani mantiq bilan tekshiring: 1 nm<sup>2</sup> ga ~2 ta molekula — bu bitta molekula ~0,4 nm<sup>2</sup> joy egallashini bildiradi, ya'ni kvaterpiridin kompleksining o'lchamiga mos. Agar yuzlab yoki mingdan kichik son chiqsa, 10<sup>18</sup> koeffitsientini tekshiring.</p>"
+     }
     },
     {
      "kod": "26n8.6",
@@ -5244,7 +5367,17 @@
       "kataliz"
      ],
      "shart_md": "CO hosil bo'lishi uchun kvant unumi $\\varphi(\\%)$ ni **hisoblang**.\n\n<!-- sahifa 38 -->\n\nQuyidagi diagrammada $\\omega_{cat}$ o'zgarishi bilan CO bo'yicha TOF ning o'zgarishi ko'rsatilgan.\n\n![Asl manba, 38-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r039_b38.png)\n\n*Rasmdagi yozuvlar: vertikal o'q — CO TOF (h^−1^); gorizontal o'q — $\\omega_{cat}$, %. Nuqtalar: 0.1 → 62; 0.3 → 56; 0.6 → 37; 1 → 29; 2 → 15; 2.9 → 11.*",
-     "javob_md": "$r_{CO}=9.48\\times10^{14}$ s^−1^; $E_{foton}=5.1\\times10^{-19}$ J; $r_{foton}=9.8\\times10^{16}$ s^−1^; $\\varphi \\approx 1.94\\ \\%$."
+     "javob_md": "$r_{CO}=9.48\\times10^{14}$ s^−1^; $E_{foton}=5.1\\times10^{-19}$ J; $r_{foton}=9.8\\times10^{16}$ s^−1^; $\\varphi \\approx 1.94\\ \\%$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Ishni uchga bo'ling: (1) CO hosil bo'lish tezligi, (2) foton oqimi, (3) ularning nisbati.</p>",
+       "<p>Katalizator massasi va mol miqdorini toping: m/(m + 0,010) = 0,038 → m = 3,95·10<sup>−4</sup> g; n = 3,95·10<sup>−4</sup>/557,21 = <b>7,089·10<sup>−7</sup> mol</b></p>",
+       "<p>TOF ta'rifini qo'llang (soatiga bitta molekulaga to'g'ri keladigan mahsulot):<br>r<sub>CO</sub> = n · TOF · N<sub>A</sub> / 3600 = 7,089·10<sup>−7</sup> · 8 · 6,02·10<sup>23</sup> / 3600 = <b>9,48·10<sup>14</sup> s<sup>−1</sup></b></p>",
+       "<p>Foton tomonini hisoblang: E = hc/λ = 6,626·10<sup>−34</sup> · 3,00·10<sup>8</sup> / 390·10<sup>−9</sup> = <b>5,1·10<sup>−19</sup> J</b>; r<sub>foton</sub> = P/E = 50·10<sup>−3</sup>/5,1·10<sup>−19</sup> = <b>9,8·10<sup>16</sup> s<sup>−1</sup></b></p>",
+       "<p><b>Eng ko'p unutiladigan qadam:</b> formulada <b>elektronlar</b> soni turibdi, molekulalar emas. 8.1 dagi yarim reaksiyaga ko'ra 1 mol CO uchun <b>2 mol elektron</b> kerak:<br>φ = 2 · 9,48·10<sup>14</sup> / 9,8·10<sup>16</sup> · 100% = <b>1,94%</b></p>"
+      ],
+      "tekshiruv": "<p>Koeffitsient 2 ni unutsangiz, javob 0,97% chiqadi — aniq ikki barobar kam. Natijaning tartibini ham baholang: ~2% fotokatalitik sistema uchun oddiy qiymat (keyinroq aytilgan PS sistemasi ~23% beradi).</p>"
+     }
     },
     {
      "kod": "26n8.7",
@@ -5302,7 +5435,16 @@
       "kinetika"
      ],
      "shart_md": "$0.1 \\le \\omega_{cat} \\le 2.9$ oralig'ida $\\omega_{cat}$ ortishi bilan **1** yuklangan C~3~N~4~ ning bir grammiga to'g'ri keladigan CO hosil bo'lishining umumiy tezligi qanday **o'zgaradi**? To'g'ri katakchani **belgilang**.\n\na) ortadi\nb) kamayadi\nc) o'zgarmaydi\n\nCO~2~ ning qaytarilishi qo'shimcha protonlarning qaytarilishi bilan birga borishi mumkin. Bu ikki reaksiya davomida Gibbs energiyasining o'zgarishi diagrammada ko'rsatilgan.\n\n<!-- sahifa 39 -->\n\n![Asl manba, 39-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r040_b39.png)\n\n*Rasmdagi yozuvlar: vertikal o'q — ΔG (eV). Yuqori yo'l (H~2~ hosil bo'lishi): +e^−^ (−0.04 eV); +H^+^ (+0.756 eV); +e^−^ (+1.832 eV); +H^+^ (−0.168 eV); −H~2~ (−1.14 eV). Pastki yo'l (CO hosil bo'lishi): +e^−^ (−0.04 eV); +CO~2~ (+0.02 eV); +e^−^ (+0.16 eV); +H^+^ (−0.36 eV); +H^+^, −H~2~O (−0.22 eV); −CO (+0.1 eV).*\n\nSistema turli LED lar yordamida nurlantirildi. Quyidagi diagrammada to'rt xil sharoitda CO~2~ ning qaytarilishi davomida hosil bo'lgan H~2~ va CO ning mol foizlari $\\chi$ ko'rsatilgan: nurlantirishsiz (N) hamda qizil (R), yashil (G) va ko'k (B) nur bilan nurlantirish.\n\n<!-- sahifa 40 -->\n\n![Asl manba, 40-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r041_b40.png)\n\n*Rasmdagi yozuvlar: vertikal o'q — χ, %; ustunlar a, b, c, d; shtrixlangan qism — H~2~, vertikal chiziqli qism — CO. (a — mahsulot yo'q; b — taxm. 28% H~2~; c — taxm. 8% H~2~; d — taxm. 4% H~2~; qolgani CO.)*",
-     "javob_md": "**a)** ortadi."
+     "javob_md": "**a)** ortadi.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Savolni ikkita omilga ajrating: <b>umumiy tezlik = TOF × katalizator molekulalari soni</b>. Diagrammada faqat birinchisi berilgan.</p>",
+       "<p>ω<sub>cat</sub> ortganda ikkala omil <b>qarama-qarshi</b> yo'nalishda o'zgaradi: TOF kamayadi (diagramma), molekulalar soni esa ortadi. Demak ko'z bilan javob berib bo'lmaydi — ko'paytmani hisoblash kerak.</p>",
+       "<p>Diagrammadagi har bir nuqta uchun TOF · ω<sub>cat</sub> ni hisoblang:<br>0,1·62 = 6,2 · 0,3·56 = 16,8 · 0,6·37 = 22,2 · 1·29 = 29 · 2·15 = 30 · 2,9·11 = 31,9</p>",
+       "<p>Ko'paytma monoton o'sib boradi (sekinlashsa ham) → umumiy tezlik <b>ortadi</b>.</p>"
+      ],
+      "tekshiruv": "<p>Bu tipik tuzoq: TOF pasayayotgani \"sistema yomonlashyapti\" degani emas. TOF bitta molekulaga nisbatan o'lchanadi; molekulalar soni esa tezroq ortadi, shuning uchun umumiy natija yaxshilanadi.</p>"
+     }
     },
     {
      "kod": "26n8.8",
@@ -5423,7 +5565,17 @@
       "fotokimyo"
      ],
      "shart_md": "Diagrammadagi **a**, **b**, **c** va **d** yuqorida keltirilgan to'rt sharoitdan qaysi biriga mos kelishini **belgilang**.\n\n<!-- sahifa 41 -->\n\nCO~2~ ni qaytarishda fotosensibilizatorlar (PS) C~3~N~4~ ga nisbatan ayrim afzalliklarga ega. Mn(I) saqlovchi komplekslar PS bilan birgalikda ~23% kvant unumiga erisha oladi. Bu sistemada PS ning *singlet* (**S~1~**) va *triplet* (**T~1~**) qo'zg'algan holatlarining qaytaruvchi (Red) tomonidan qaytaruvchi so'ndirilishi (reductive quenching) natijasida PS^•−^ hosil bo'ladi; u Mn(I) saqlovchi kompleks orqali CO~2~ ga elektron beradi.\n\n$$\\mathrm{PS_{(S_1)} + Red \\xrightarrow{k_S} PS^{\\bullet -} + Red^{\\bullet +}} \\qquad k_S = 2.7 \\times 10^{9}\\ \\mathrm{M^{-1}\\ s^{-1}}$$\n\n$$\\mathrm{PS_{(T_1)} + Red \\xrightarrow{k_T} PS^{\\bullet -} + Red^{\\bullet +}} \\qquad k_T = 1.5 \\times 10^{8}\\ \\mathrm{M^{-1}\\ s^{-1}}$$\n\nQuyidagi Yablonskiy diagrammasi PS da sodir bo'ladigan jarayonlarni tasvirlaydi:\n\n![Asl manba, 41-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r042_b41.png)\n\n*Rasmdagi yozuvlar: S~1~, T~1~, S~0~ — energetik holatlar; k~ISC~ — interkombinatsion konversiya (S~1~ → T~1~); k~RISC~ — teskari interkombinatsion konversiya (T~1~ → S~1~); k~F~ — fluoressensiya; k~IC~ — ichki konversiya; k~P~ — fosforessensiya; k~N~ — T~1~ ning nurlanishsiz so'nishi; k~S~, k~T~ — Red bilan so'ndirish (Red → Red^•+^).*\n\n$\\tau_0(\\mathbf{S_1}) = 2.9$ ns va $\\tau_0(\\mathbf{T_1}) = 84$ μs, bunda $\\tau_0$ — so'ndiruvchi bo'lmagandagi nurlanish (emissiya) yashash vaqti.",
-     "javob_md": "a — N (nurlantirishsiz); b — B (ko'k); c — G (yashil); d — R (qizil)."
+     "javob_md": "a — N (nurlantirishsiz); b — B (ko'k); c — G (yashil); d — R (qizil).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Eng oson ustundan boshlang: <b>nurlantirishsiz</b> (N) fotokatalitik mahsulot umuman hosil bo'lmaydi. Diagrammada mahsuloti yo'q ustun → <b>a = N</b></p>",
+       "<p>Qolgan uchtasini foton energiyasi bo'yicha tartiblang: E = hc/λ, demak <b>ko'k > yashil > qizil</b>.</p>",
+       "<p>Gibbs energiyasi diagrammasini solishtiring: H<sub>2</sub> yo'lida eng katta to'siq +1,832 eV, CO yo'lida esa atigi +0,16 eV. Demak <b>H<sub>2</sub> hosil bo'lishi ancha ko'p energiya talab qiladi</b>.</p>",
+       "<p>Mantiqni birlashtiring: energiyasi yuqori foton (ko'k) H<sub>2</sub> to'sig'ini ham yengadi, past energiyali (qizil) esa faqat CO beradi.</p>",
+       "<p>H<sub>2</sub> ulushi bo'yicha tartiblang: <b>b = B</b> (ko'k, H<sub>2</sub> eng ko'p), <b>c = G</b> (yashil), <b>d = R</b> (qizil, H<sub>2</sub> eng kam).</p>"
+      ],
+      "tekshiruv": "<p>Bu punktda noto'g'ri belgi uchun −1 ball jarima bor. Shuning uchun avval a (nurlantirishsiz) ni aniq belgilang — u eng ishonchli, keyin qolganlarini energiya tartibi bo'yicha joylang.</p>"
+     }
     },
     {
      "kod": "26n8.9",
@@ -5541,7 +5693,17 @@
       "kinetika"
      ],
      "shart_md": "[Red] = 0.1 M bo'lganda **S~1~** va **T~1~** holatlarining so'ndirilish foizi $\\eta_q$ ni (% da) **hisoblang**. Eslatma: bu yerda $k_{ISC}$ va $k_{RISC}$ qiymatlari juda kichik (e'tiborga olinmaydi).",
-     "javob_md": "$\\eta_q(S_1) \\approx 44\\ \\%$; $\\eta_q(T_1) \\approx 99.9\\ \\%$."
+     "javob_md": "$\\eta_q(S_1) \\approx 44\\ \\%$; $\\eta_q(T_1) \\approx 99.9\\ \\%$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>So'ndirilish ulushining ma'nosini aniq yozing: <b>so'ndirish tezligi / umumiy so'nish tezligi</b>. Bu raqobatlashuvchi jarayonlar nisbati.</p>",
+       "<p>Red yo'qligidagi holatni belgilang. S<sub>1</sub> birinchi tartibli so'nadi: k<sub>0</sub> = k<sub>F</sub> + k<sub>IC</sub> (k<sub>ISC</sub> e'tiborga olinmaydi), demak <b>τ<sub>0</sub> = 1/k<sub>0</sub></b>. T<sub>1</sub> uchun xuddi shunday: k<sub>0</sub> = k<sub>P</sub> + k<sub>N</sub>.</p>",
+       "<p>Red qo'shilganda yangi kanal paydo bo'ladi, umumiy tezlik k<sub>0</sub> + k·[Red] bo'ladi:<br><b>η<sub>q</sub> = k·[Red] / (k<sub>0</sub> + k·[Red])</b></p>",
+       "<p>k<sub>0</sub> o'rniga 1/τ<sub>0</sub> ni qo'ying va surat-maxrajni τ<sub>0</sub> ga ko'paytiring:<br><b>η<sub>q</sub> = k·τ<sub>0</sub>·[Red] / (1 + k·τ<sub>0</sub>·[Red])</b></p>",
+       "<p>τ<sub>0</sub> ni Yablonskiy diagrammasidan olib, sekundda ifodalang va [Red] = 0,1 M bilan hisoblang:<br>η<sub>q</sub>(S<sub>1</sub>) ≈ <b>44%</b>, η<sub>q</sub>(T<sub>1</sub>) ≈ <b>99,9%</b></p>"
+      ],
+      "tekshiruv": "<p>Natijadagi katta farqni tushuntiring: k<sub>T</sub> k<sub>S</sub> dan ~18 marta kichik, lekin T<sub>1</sub> holatning yashash vaqti S<sub>1</sub> nikidan minglab marta uzun. Uzoq umr sekin so'ndirishni to'liq qoplaydi — shuning uchun deyarli butun triplet so'ndiriladi.</p>"
+     }
     },
     {
      "kod": "26n8.10",
@@ -5599,7 +5761,16 @@
       "kinetika"
      ],
      "shart_md": "[Red] ortganda **S~1~** va **T~1~** holatlarining nurlanish yashash vaqtlari qanday **o'zgaradi**? To'g'ri katakchani **belgilang**.\n\na) ortadi\nb) kamayadi\nc) o'zgarmaydi\n\n<!-- sahifa 42 -->",
-     "javob_md": "**b)** kamayadi."
+     "javob_md": "**b)** kamayadi.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>So'nish tenglamasiga Red ning hissasini qo'shing:<br>−d[S<sub>1</sub>]/dt = (k<sub>F</sub> + k<sub>IC</sub> + k<sub>S</sub>·[Red])·[S<sub>1</sub>]</p>",
+       "<p>Birinchi tartibli jarayonda yashash vaqti tezlik konstantalari yig'indisiga <b>teskari</b>:<br>τ = 1 / (k<sub>F</sub> + k<sub>IC</sub> + k<sub>S</sub>·[Red])</p>",
+       "<p>[Red] ortsa, maxraj ortadi, demak τ <b>kamayadi</b>.</p>",
+       "<p>Fizik ma'nosi: so'ndirish — qo'zg'algan holat uchun <b>qo'shimcha yo'qolish kanali</b>. Qancha ko'p yo'l bo'lsa, holat shuncha tez yo'qoladi.</p>"
+      ],
+      "tekshiruv": "<p>Chegaraviy holat bilan tekshiring: [Red] = 0 bo'lsa, τ = τ<sub>0</sub> (eng uzun); [Red] → ∞ bo'lsa, τ → 0. Demak o'zgarish faqat kamayish tomonga bo'lishi mumkin.</p>"
+     }
     }
    ]
   },
@@ -5671,7 +5842,16 @@
       "polimerlar"
      ],
      "shart_md": "β-CD ning molyar massasini **hisoblang**. M~w~(glyukoza) = 180.16 g mol^−1^ deb **oling**.\n\n![Asl manba, 42-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r043_b42.png)\n\n*Rasmda: siklodekstrinning takrorlanuvchi birligi (n); siklodekstrinning kesik konus shaklidagi fazoviy modeli; CD ni soddalashtirilgan halqa-shablon ko'rinishida tasvirlash (7 ta CH~2~OH/HOH~2~C katakchasi va (OH)~14~); β-CD (n = 7) ning to'liq tuzilishi (bitta OBn guruhli namuna).*\n\n<!-- sahifa 43 -->\n\nCD lar makrotsiklik xossalarni glyukoza kimyosi bilan birlashtiradi; bu **X** sintezida namoyon bo'lgan. CD tarkibida bo'lgani uchun birlamchi va ikkilamchi gidroksi guruhlar turlicha reaksion qobiliyatga ega. Stoddart va hammualliflari (*et al.*) har bir glyukopiranozid birligida faqat bitta OH guruh erkin qolgan **K** birikmani sintez qilishgan.\n\n![Asl manba, 43-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r044_b43.png)\n\n*Rasmdagi yozuvlar: β-CD (n = 7) —[1) NaIO~4~; 2) NaBH~4~, H~2~O; 3) Ac~2~O, Py]→ **X**; β-CD —[1) TsCl (7 ekviv.), Py; 2) NaOH, H~2~O, 60 °C]→ **K**. Py = piridin; Ac~2~O = (CH~3~CO)~2~O (sirka angidrid); TsCl = p-toluolsulfonil xlorid.*\n\nequiv. = ekvivalent",
-     "javob_md": "$M(\\beta\\text{-CD}) = 7\\cdot180.16 - 7\\cdot18.016 = 1135.01$ g mol^−1^."
+     "javob_md": "$M(\\beta\\text{-CD}) = 7\\cdot180.16 - 7\\cdot18.016 = 1135.01$ g mol^−1^.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Siklodekstrin — <b>halqali</b> oligomer. Halqada nechta glikozid bog' borligini sanang: 7 ta birlik yopiq halqada 7 ta bog' beradi (ochiq zanjirda 6 ta bo'lardi).</p>",
+       "<p>Har bir glikozid bog'i hosil bo'lishida bitta <b>suv molekulasi ajraladi</b>.</p>",
+       "<p>Formulani yozing: M = 7·M(glyukoza) − 7·M(H<sub>2</sub>O) = 7·180,16 − 7·18,016</p>",
+       "<p>M(β-CD) = 1261,12 − 126,11 = <b>1135,01 g/mol</b></p>"
+      ],
+      "tekshiruv": "<p>Eng ko'p uchraydigan xato — 6 ta suv ayirish. Halqa yopiq bo'lgani uchun bog'lar soni birliklar soniga <b>teng</b>, bittaga kam emas.</p>"
+     }
     },
     {
      "kod": "26n9.2",
@@ -5740,7 +5920,17 @@
       "organik sintez"
      ],
      "shart_md": "Qulay kreslo konformatsiyasini **belgilang** va CD shablonini to'ldirib, **K** ning tuzilishini **chizing**. Stereokimyoni bir ma'noli **ko'rsating**.",
-     "javob_md": "**K** — 3,6-angidro-β-CD (har birlikda faqat 2-OH erkin); ko'prik atomlari aksial bo'lgan ikkinchi (teskari) kreslo konformatsiya."
+     "javob_md": "**K** — 3,6-angidro-β-CD (har birlikda faqat 2-OH erkin); ko'prik atomlari aksial bo'lgan ikkinchi (teskari) kreslo konformatsiya.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Reagentlarni ketma-ket tarjima qiling: <b>TsCl</b> eng reaksiyaga moyil, ya'ni <b>birlamchi</b> OH ni (6-holat) tozillaydi — u sterik jihatdan eng ochiq. <b>NaOH</b> esa qolgan gidroksillardan birini alkoksidga aylantiradi.</p>",
+       "<p>Ichki molekulyar S<sub>N</sub>2 ni o'ylang: alkoksid tozilat ketayotgan C-6 ga orqa tomondan hujum qiladi. Qaysi gidroksil bunga yeta oladi? Geometriya bo'yicha bu <b>3-OH</b> → <b>3,6-angidro</b> ko'prigi hosil bo'ladi.</p>",
+       "<p>Natijada har bir glyukoza birligida <b>faqat 2-OH</b> erkin qoladi — shart aynan shuni talab qilgan ✓</p>",
+       "<p><b>Konformatsiyani ko'prik belgilaydi.</b> C-3 va C-6 orasida yangi halqa yopilishi uchun bog'lanuvchi guruhlar bir-biriga yaqin, ya'ni <b>aksial</b> holatda bo'lishi kerak.</p>",
+       "<p>Odatiy <sup>4</sup>C<sub>1</sub> kreslo konformatsiyasida bu guruhlar ekvatorial, shuning uchun halqa <b>teskari</b> kreslo shakliga o'tadi. Shu konformatsiyani belgilang va K ni chizing.</p>"
+      ],
+      "tekshiruv": "<p>O'zingizni ikki belgi bilan tekshiring: (1) har bir birlikda aynan bitta erkin OH qolishi kerak, (2) yangi halqa chizilmagan bo'lsa javob 0 ball oladi. Stereomarkazlarni ham aniq ko'rsating.</p>"
+     }
     },
     {
      "kod": "26n9.3",
@@ -5815,7 +6005,16 @@
       "organik sintez"
      ],
      "shart_md": "**X** makrotsiklining halqa o'lchami $rs$ ni **aniqlang**. **X** dagi stereomarkazlar soni $sc$ ni **keltiring**.\n\nα-CD ning sintetik analogi bo'lgan α-sikloaltrin quyidagicha sintez qilingan.\n\n![Asl manba, 43-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r045_b43.png)\n\n*Rasmdagi yozuvlar: α-CD (n = 6) —[1) TBSCl (6 ekviv.), Py; 2) NaH (12 ekviv.); 3) TsCl (6 ekviv.)]→ **Y** (C~72~H~132~O~24~Si~6~) —[1) t-Bu~4~NF; 2) H~2~O, 100 °C]→ α-sikloaltrin (α-cycloaltrin). TBSCl = tert-butildimetilsilil xlorid; t-Bu = tert-butil.*",
-     "javob_md": "$rs = 35$; $sc = 21$."
+     "javob_md": "$rs = 35$; $sc = 21$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Reagentlarni birin-ketin tarjima qiling: <b>NaIO<sub>4</sub></b> vitsinal diolni (C2–C3) uzadi va ikkita karbonil beradi; <b>NaBH<sub>4</sub></b> ularni spirtga qaytaradi; <b>Ac<sub>2</sub>O/Py</b> hosil bo'lgan OH larni asetillaydi.</p>",
+       "<p><b>Bitta birlikka</b> e'tiboringizni qarating, keyin 7 ga ko'paytiring — bu usul butun punktni soddalashtiradi.</p>",
+       "<p>Bitta birlikda makrotsikl halqasiga nechta atom hissa qo'shishini sanang: parchalanishdan keyin halqa bo'ylab <b>5 ta</b> atom qoladi. Demak rs = 5 · 7 = <b>35</b>.</p>",
+       "<p>Stereomarkazlarni ham bitta birlikda sanang: diol uzilgach, birlikda <b>3 ta</b> stereomarkaz qoladi (ulardan biri atsetal uglerodi, psevdoxiral). Demak sc = 3 · 7 = <b>21</b>.</p>"
+      ],
+      "tekshiruv": "<p>Ikkala javob ham 7 ga bo'linishi kerak — bu halqaning takrorlanuvchi tuzilishidan kelib chiqadigan oddiy tekshiruv. 35/7 = 5 ✓ va 21/7 = 3 ✓</p>"
+     }
     },
     {
      "kod": "26n9.4",
@@ -5865,7 +6064,16 @@
       "stereokimyo"
      ],
      "shart_md": "CD shablonini to'ldirib, **Y** ning tuzilishini stereokimyosi bilan **chizing**.\n\n<!-- sahifa 44 -->\n\n2000-yilda Sinay va hammualliflari (*et al.*) makrotsiklik halqadagi 1-birlikdagi bitta protonli guruh (NH va OH) birlamchi OH guruhning **navbatdagi** qaytaruvchi debenzillanishini 4-birlikka (yoki 4-birlik holati band bo'lsa, 3-birlikka) yo'naltirishini ko'rsatishgan. Bu quyidagi β-CD dimerini konstitutsion bog'lanish izomerlari aralashmasi sifatida sintez qilish imkonini bergan.\n\n![Asl manba, 44-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r046_b44.png)\n\n*Rasmdagi yozuvlar: β-CD (birliklar 1–7 raqamlangan, (OH)~14~) —[1) NaH (30 ekviv.), BnCl (30 ekviv.); 2) DIBAL-H (2 ekviv.)]→ **L** —[1) t-BuOK, 5-brompent-1-en; 2) Grubbs I; 3) H~2~, PtO~2~]→ β-CD dimeri (ikki β-CD birlamchi CH~2~O– guruhlari orqali –(CH~2~)~8~– zanjiri bilan bog'langan; qolgan guruhlar CH~2~OBn, bittadan CH~2~OH, (OBn)~14~). DIBAL-H = diizobutilalyuminiy gidrid; Grubbs I — birinchi avlod Grubbs katalizatori; Cy = siklogeksil; Bn = benzil.*",
-     "javob_md": "**Y** — har bir birlikda 6-O-TBS himoyasi va 2,3-angidro (epoksid) halqasi bo'lgan α-CD."
+     "javob_md": "**Y** — har bir birlikda 6-O-TBS himoyasi va 2,3-angidro (epoksid) halqasi bo'lgan α-CD.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Uchta reagentni ketma-ket o'qing. <b>TBSCl (6 ekviv.)</b> — har bir birlikda bittadan, ya'ni <b>birlamchi 6-OH</b> ni himoyalaydi.</p>",
+       "<p><b>NaH (12 ekviv.)</b> qolgan ikkilamchi gidroksillarni (2-OH va 3-OH) deprotonlaydi; <b>TsCl (6 ekviv.)</b> esa har bir birlikda bittasini tozillaydi.</p>",
+       "<p>Ichki molekulyar S<sub>N</sub>2 ni yozing: qo'shni alkoksid tozilatni siqib chiqaradi va uch a'zoli halqa yopiladi → <b>2,3-angidro (epoksid)</b> hosilasi.</p>",
+       "<p>Javobni berilgan formula bilan tekshiring: <b>Y = C<sub>72</sub>H<sub>132</sub>O<sub>24</sub>Si<sub>6</sub></b>. Si atomlari 6 ta — har bir birlikda bitta TBS ✓ Har bir birlikda bitta epoksid va bitta TBS bo'lgan α-CD ni chizing.</p>"
+      ],
+      "tekshiruv": "<p>Kislorodlarni sanab tekshiring: 6 birlik × (1 halqa O + 1 glikozid O + 1 epoksid O + 1 TBS-O) = 24 ✓ Formula bilan to'liq mos. Epoksidning teskari konfiguratsiyasi ham qabul qilinadi, lekin qolgan o'rinbosarlar aniq bo'lishi kerak.</p>"
+     }
     },
     {
      "kod": "26n9.5",
@@ -5914,7 +6122,16 @@
       "organik sintez"
      ],
      "shart_md": "β-CD shablonida **L** ning tuzilishini **chizing**. Barcha katakchalarni **to'ldiring**.",
-     "javob_md": "**L** — β-CD, 1- va 4-birliklarda erkin CH~2~OH, qolganlari OBn."
+     "javob_md": "**L** — β-CD, 1- va 4-birliklarda erkin CH~2~OH, qolganlari OBn.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Birinchi bosqichni tarjima qiling: <b>NaH (30 ekviv.) + BnCl (30 ekviv.)</b> — ortiqcha miqdor, demak <b>barcha</b> gidroksillar benzillanadi (7 ta birlamchi + 14 ta ikkilamchi = 21 ta).</p>",
+       "<p>Ikkinchi bosqich tanlovli: <b>DIBAL-H atigi 2 ekvivalent</b>. U faqat ikkita <b>birlamchi</b> benzil efirni ochadi va erkin CH<sub>2</sub>OH qoldiradi.</p>",
+       "<p>Qaysi ikkita birlikda? Matnda berilgan yo'naltirish qoidasini qo'llang: birinchi debenzillanish 1-birlikda sodir bo'lgach, u keyingisini <b>4-birlikka</b> yo'naltiradi.</p>",
+       "<p>L ni chizing: <b>1- va 4-birliklarda erkin CH<sub>2</sub>OH</b>, qolgan 5 ta birlamchi guruh CH<sub>2</sub>OBn, barcha 14 ta ikkilamchi guruh OBn.</p>"
+      ],
+      "tekshiruv": "<p>Shablondagi barcha katakchalarni to'ldiring — bo'sh qolgan katak ham xato hisoblanadi. Ikkitadan ortiq noto'g'ri o'rinbosar bo'lsa, punkt 0 ball oladi, shuning uchun har bir katakni alohida tekshiring.</p>"
+     }
     },
     {
      "kod": "26n9.6",
@@ -5975,7 +6192,16 @@
       "stereokimyo"
      ],
      "shart_md": "Sinay va hammualliflari (*et al.*) sintezi davomida hosil bo'lishi mumkin bo'lgan β-CD dimeri izomerlari sonini **aniqlang**.\n\n<!-- sahifa 45 -->\n\nDebenzillanish holatlarini tasdiqlash uchun **L** quyida ko'rsatilgandek \"geks-5-enoza degradatsiyasi\" (\"hexo-5-enose degradation\") reaksiyasiga uchratildi. So'ngra mahsulotlar mass-spektrometriya yordamida tahlil qilindi.\n\n![Asl manba, 45-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r047_b45.png)\n\n*Rasmdagi yozuvlar: **L** fragmenti (benzillangan glyukopiranoza birliklari, bittasida erkin CH~2~OH) —[1) I~2~, P(C~6~H~5~)~3~; 2) Zn, C~3~H~7~OH; 3) NaBH~4~; 4) Ac~2~O, Py]→ degradatsiya mahsulotlari; qavs ichidagi fragmentlar formulalari: C~27~H~28~O~5~ va C~22~H~25~O~4~.*",
-     "javob_md": "3 ta izomer: 4-4, 1-1 va 1-4 (4-1 = 1-4)."
+     "javob_md": "3 ta izomer: 4-4, 1-1 va 1-4 (4-1 = 1-4).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Dimer qanday yig'ilishini ajrating: avval L dan <b>monomer</b> hosil bo'ladi, keyin ikkita monomer qo'shiladi.</p>",
+       "<p>Monomer bosqichida nechta variant bor? Alkillash 1- yoki 4-birlikdagi CH<sub>2</sub>OH da sodir bo'lishi mumkin → <b>ikkita regioizomer</b> (M-1R va M-4R).</p>",
+       "<p>Ikkita turdagi bo'lakdan dimer yig'ing: 1-1, 1-4, 4-1, 4-4 — jami 4 ta kombinatsiya.</p>",
+       "<p><b>Simmetriyani hisobga oling:</b> dimerni 180° ga bursangiz, 1-4 va 4-1 ustma-ust tushadi, ya'ni ular bir xil modda. Demak 4 − 1 = <b>3 ta izomer</b>: 1-1, 1-4 va 4-4.</p>"
+      ],
+      "tekshiruv": "<p>Bu tanlashning klassik holati: tartibsiz juftliklar soni n(n+1)/2 = 2·3/2 = 3 ✓ Agar 4 deb javob bersangiz, 180° burilish simmetriyasini unutgan bo'lasiz.</p>"
+     }
     },
     {
      "kod": "26n9.7",
@@ -6055,7 +6281,16 @@
       "analitik kimyo"
      ],
      "shart_md": "**L** ning degradatsiya mahsulotlari uchun kuzatilgan ikkita [M + Na]^+^ cho'qqisining $m/z$ qiymatini **hisoblang**. Atom massalarining butun sonli qiymatlaridan **foydalaning**.\n\nKeyinchalik Sollogoub va hammualliflari (*et al.*) alkenlarning debenzillanishni \"*orto*\"-glyukopiranoza birligiga yo'naltirish qobiliyatidan geksadifferensiyalangan (oltita birligi har xil modifikatsiyalangan) α-CD **S** sintezida foydalanishgan:\n\n![Asl manba, 45-bet](IChO2026_nazariy_masalalar_UZ_rasmlar/r048_b45.png)\n\n*Rasmdagi yozuvlar: **N** (α-CD shabloni: 1-birlik CH~2~OH, 2- va 3-birliklar BnOH~2~C, 4-, 5-, 6-birliklar CH~2~OBn; (OBn)~12~) —[1) (COCl)~2~, DMSO; 2) (C~6~H~5~)~3~P=CH~2~]→ **O** —[1) DIBAL-H (1 ekviv.); 2) MsCl; 3) NaN~3~]→ **P** —[1) DIBAL-H (2 ekviv.); 2) NaH, 3-xlor-2-(xlormetil)prop-1-en]→ **Q** —[1) DIBAL-H (1 ekviv.); 2) Boc~2~O (1 ekviv.); 3) MsCl; 4) NaN~3~]→ **R** —[1) CF~3~COOH; 2) NaH, BnI; 3) DIBAL-H (2 ekviv.)]→ **S**. DMSO = dimetilsulfoksid; Boc~2~O = di-tert-butil dikarbonat; MsCl = metansulfonil xlorid.*",
-     "javob_md": "[M~1~ + Na]^+^: m/z = 1299 (C~78~H~84~O~16~); [M~2~ + Na]^+^: m/z = 1731 (C~105~H~112~O~21~)."
+     "javob_md": "[M~1~ + Na]^+^: m/z = 1299 (C~78~H~84~O~16~); [M~2~ + Na]^+^: m/z = 1731 (C~105~H~112~O~21~).",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Degradatsiya mahsuloti nimadan iboratligini aniqlang: <b>bitta 2-birlik</b> (C<sub>22</sub>H<sub>25</sub>O<sub>4</sub>, erkin CH<sub>2</sub>OH bo'lgan joy), bir nechta <b>1-birlik</b> (C<sub>27</sub>H<sub>28</sub>O<sub>5</sub>) va oxirgi bosqichdagi Ac<sub>2</sub>O dan kelgan <b>atsetat</b> (C<sub>2</sub>H<sub>3</sub>O<sub>2</sub>).</p>",
+       "<p>Nega ikkita cho'qqi? L da ikkita erkin CH<sub>2</sub>OH 1- va 4-birliklarda, ya'ni halqani ikkita <b>teng bo'lmagan</b> bo'lakka ajratadi: biri 2 ta, ikkinchisi 3 ta oddiy birlik tutadi.</p>",
+       "<p>Formulalarni yig'ing:<br>M<sub>1</sub> = 2·C<sub>27</sub>H<sub>28</sub>O<sub>5</sub> + C<sub>22</sub>H<sub>25</sub>O<sub>4</sub> + C<sub>2</sub>H<sub>3</sub>O<sub>2</sub> = <b>C<sub>78</sub>H<sub>84</sub>O<sub>16</sub></b><br>M<sub>2</sub> = 3·C<sub>27</sub>H<sub>28</sub>O<sub>5</sub> + C<sub>22</sub>H<sub>25</sub>O<sub>4</sub> + C<sub>2</sub>H<sub>3</sub>O<sub>2</sub> = <b>C<sub>105</sub>H<sub>112</sub>O<sub>21</sub></b></p>",
+       "<p>Massalarni butun sonlarda hisoblab, <b>natriyni qo'shing</b> (+23, chunki ion [M + Na]<sup>+</sup>):<br>[M<sub>1</sub> + Na]<sup>+</sup> = <b>1299</b>; [M<sub>2</sub> + Na]<sup>+</sup> = <b>1731</b></p>"
+      ],
+      "tekshiruv": "<p>Ikki cho'qqi farqini tekshiring: 1731 − 1299 = 432 = C<sub>27</sub>H<sub>28</sub>O<sub>5</sub> ning massasi (324 + 28 + 80 = 432) ✓ Farq aynan bitta qo'shimcha birlikka teng — bu javobni tasdiqlaydi.</p>"
+     }
     },
     {
      "kod": "26n9.8",
@@ -6153,7 +6388,17 @@
       "mexanizm"
      ],
      "shart_md": "α-CD shablonlarida **O–S** tuzilishlarini **chizing**. Barcha katakchalarni **to'ldiring**. Agar zarur bo'lsa, tuzilishlarni katakchalardan tashqarida chizishingiz mumkin. 1,2-birlik modifikatsiyasi **soat mili yo'nalishida**, 1,3-birlik modifikatsiyasi esa **soat miliga teskari yo'nalishda** sodir bo'ladi deb **hisoblang**. Protonli guruhlar alkenlarga qaraganda kuchliroq yo'naltiruvchi ta'sirga ega.\n\n<!-- sahifa 46 -->",
-     "javob_md": "**O** — vinil (1-birlik); **P** — 2-birlikda CH~2~N~3~; **Q** — 2- va 5-birliklar metilenpropandiil ko'prigi bilan; **R** — Boc va azid; **S** — geksadifferensiyalangan α-CD."
+     "javob_md": "**O** — vinil (1-birlik); **P** — 2-birlikda CH~2~N~3~; **Q** — 2- va 5-birliklar metilenpropandiil ko'prigi bilan; **R** — Boc va azid; **S** — geksadifferensiyalangan α-CD.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Reagentlar lug'atini oldindan tuzib oling: <b>(COCl)<sub>2</sub>/DMSO</b> — Swern oksidlanishi (birlamchi OH → aldegid); <b>Ph<sub>3</sub>P=CH<sub>2</sub></b> — Vittig (aldegid → vinil); <b>DIBAL-H</b> — benzil efirni <b>yo'naltirilgan</b> holda ochadi; <b>MsCl keyin NaN<sub>3</sub></b> — OH → azid; <b>Boc<sub>2</sub>O</b> — amin himoyasi; <b>TFA</b> — Boc ni ochadi.</p>",
+       "<p>Yo'naltirish qoidasini har bir DIBAL-H bosqichidan <b>oldin</b> qo'llang, bu butun punktning kaliti: 1,2-modifikatsiya soat mili bo'yicha, 1,3-modifikatsiya teskari yo'nalishda; <b>protonli guruhlar alkenlardan kuchliroq yo'naltiradi</b>.</p>",
+       "<p><b>O:</b> 1-birlikdagi CH<sub>2</sub>OH avval aldegidga, keyin vinilga aylanadi → 1-birlikda CH=CH<sub>2</sub>.<br><b>P:</b> DIBAL-H (1 ekv.) alken yo'naltirishi bo'yicha 2-birlikni ochadi, so'ng MsCl/NaN<sub>3</sub> uni azidga aylantiradi → 2-birlikda CH<sub>2</sub>N<sub>3</sub>.</p>",
+       "<p><b>Q:</b> DIBAL-H (2 ekv.) ikkita birlikni ochadi, so'ng ikki funksiyali alkillovchi reagent ularni bog'laydi → 2- va 5-birliklar metilenpropandiil ko'prigi bilan ulangan.<br><b>R:</b> yana DIBAL-H, Boc himoyasi va azid kiritish → 2-birlikda N(Boc), 6-birlikda CH<sub>2</sub>N<sub>3</sub>.</p>",
+       "<p><b>S:</b> TFA Boc ni ochadi, NaH/BnI azotni benzillaydi, DIBAL-H (2 ekv.) yana ikki benzilni ochadi → oltita birlikning har biri <b>har xil</b> funksional guruh tutadi.</p>"
+      ],
+      "tekshiruv": "<p>Har bosqichda <b>oltita katakni ham</b> to'ldiring va oldingi bosqichdan o'zgarmagan guruhlarni ham yozing — tushirib qoldirilgan har bir o'rinbosar uchun ball ayiriladi. Oxirida S da oltita guruh haqiqatan bir-biridan farq qilishini tekshiring.</p>"
+     }
     },
     {
      "kod": "26n9.9",
@@ -6214,7 +6459,16 @@
       "stereokimyo"
      ],
      "shart_md": "Geksadifferensiyalangan α-CD da funksional guruhlarning barcha mumkin bo'lgan joylashuvlari sonini **aniqlang** (faqat CH~2~OH guruhlari modifikatsiyalangan deb **hisoblang**).",
-     "javob_md": "$6!/6 = 120$."
+     "javob_md": "$6!/6 = 120$.",
+     "zanjir": {
+      "qadamlar": [
+       "<p>Avval masalani soddalashtiring: 6 ta <b>har xil</b> guruhni 6 ta holatga joylashtirish kerak.</p>",
+       "<p>Agar holatlar <b>chiziq</b> bo'ylab bo'lganida, javob oddiy o'rin almashtirish bo'lardi: 6! = <b>720</b>.</p>",
+       "<p>Lekin α-CD da holatlar <b>aylana</b> bo'ylab joylashgan. Halqani burish yangi modda hosil qilmaydi — u o'sha molekulaning o'zi.</p>",
+       "<p>Har bir joylashuv 6 marta (6 ta burilish) takrorlanadi, shuning uchun 6 ga bo'lamiz: <b>6!/6 = 120</b></p>"
+      ],
+      "tekshiruv": "<p>Nega 6·2 = 12 ga bo'linmaydi? Chunki molekulani <b>ag'darib</b> bo'lmaydi: siklodekstrin kesik konus shaklida, uning keng va tor uchlari bir xil emas. Shuning uchun faqat burilishlar hisobga olinadi, ko'zgu aksi emas.</p>"
+     }
     }
    ]
   }
