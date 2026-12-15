@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kislota konstruktori</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e5ecf5}
+.w{max-width:720px;margin:0 auto;padding:16px}h1{font-size:24px;margin:8px 0}.mut{color:#93a4bb}
+.card{background:#131c2e;border:1px solid #23304a;border-radius:14px;padding:16px;margin:12px 0}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{background:#1c2840;border-radius:999px;padding:6px 12px;font-weight:600}
+.nom{font-size:26px;font-weight:800;text-align:center;margin:6px 0 2px}
+.formula{font-size:44px;font-weight:800;text-align:center;letter-spacing:1px;min-height:60px;margin:10px 0;color:#67e8f9}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.st{display:flex;align-items:center;gap:8px}.st b{min-width:30px;text-align:center;font-size:22px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #2b3a57;background:#1a2540;color:#e5ecf5;padding:10px 14px;font-size:18px}
+.el{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}@media(max-width:520px){.el{grid-template-columns:repeat(5,1fr)}}
+.el button{padding:10px 4px;font-weight:700}.on{background:#0e7490!important;border-color:#22d3ee!important}
+.big{width:100%;padding:14px;font-size:18px;font-weight:700;background:#ea580c;border-color:#ea580c;margin-top:10px}
+.sec{width:100%;margin-top:8px}
+.fb{margin-top:10px;padding:10px;border-radius:8px;background:#0f1828}
+input{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #2b3a57;background:#0f1828;color:#e5ecf5;font-size:17px}
+.natija{font-size:46px;font-weight:800;text-align:center}
+</style></head><body><div class="w" id="app"></div>
+<script>
+const EL=['F','Cl','Br','I','S','Se','N','P','As','C','Si','B','Mn','Cr'];
+const T=[['ftorid',1,'F',1,0],['xlorid',1,'Cl',1,0],['bromid',1,'Br',1,0],['yodid',1,'I',1,0],['sulfid',2,'S',1,0],
+['gipoxlorit',1,'Cl',1,1],['xlorit',1,'Cl',1,2],['xlorat',1,'Cl',1,3],['perxlorat',1,'Cl',1,4],['gipobromit',1,'Br',1,1],['peryodat',1,'I',1,4],
+['nitrit',1,'N',1,2],['nitrat',1,'N',1,3],['sulfit',2,'S',1,3],['sulfat',2,'S',1,4],['karbonat',2,'C',1,3],
+['metasilikat',2,'Si',1,3],['ortosilikat',4,'Si',1,4],['ortofosfat',3,'P',1,4],['metafosfat',1,'P',1,3],['fosfit',3,'P',1,3],['pirofosfat',4,'P',2,7],
+['ortoborat',3,'B',1,3],['metaborat',1,'B',1,2],['permanganat',1,'Mn',1,4],['manganat',2,'Mn',1,4],['xromat',2,'Cr',1,4],['dixromat',2,'Cr',2,7],
+['ortoarsenat',3,'As',1,4],['metaarsenat',1,'As',1,3],['arsenit',3,'As',1,3]];
+const SUB=n=>n>1?'<sub>'+n+'</sub>':'';
+const fml=(h,e,n,o)=>(h?'H'+SUB(h):'')+(e?e+SUB(n):'<span style="color:#475569">?</span>')+(o?'O'+SUB(o):'');
+const val=(h,n,o)=>(2*o-h)/n;
+const app=document.getElementById('app');let S;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const aralash=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function bosh(){app.innerHTML=`<h1>Kislota konstruktori</h1><p class="mut">Kislota nomi beriladi — formulasini o‘zingiz yig‘asiz: vodorod soni, markaziy element, uning atomlari soni va kislorod soni. Variant yo‘q, faqat qoidalar! Birinchi urinishda to‘g‘ri — 10 ochko, har xato urinish −3 (kamida 1). Xato bo‘lsa, qaysi qismi noto‘g‘riligini aytadi.</p>
+<div class="card"><input id="ism" maxlength="30" placeholder="Ism va familiya"><p id="xt" style="color:#f87171;margin:6px 0 0"></p>
+<button class="big" id="b">Boshlash (12 ta kislota)</button></div>`;
+const i=document.getElementById('ism');i.value=localStorage.getItem('det.ism')||'';
+document.getElementById('b').onclick=()=>{const v=i.value.trim();if(v.length<2){document.getElementById('xt').textContent='Ismingizni yozing.';return}
+try{localStorage.setItem('det.ism',v)}catch(e){}S={ism:v,t:aralash(T).slice(0,12),n:0,ball:0,togri1:0,t0:Date.now()};yangi();ekran()}}
+function yangi(){S.h=1;S.e='';S.k=1;S.o=0;S.ur=0;S.fb='';S.yechildi=false}
+function ekran(){const [nom,h,e,k,o]=S.t[S.n];
+app.innerHTML=`<div class="top"><span class="pill">${S.n+1}/12</span><span class="pill">Ochko: ${S.ball}</span><span class="pill">${esc(S.ism)}</span></div>
+<div class="card"><p class="mut" style="text-align:center;margin:0">Formulasini yig‘ing:</p><div class="nom">${nom} kislota</div>
+<div class="formula">${fml(S.h,S.e,S.k,S.o)}</div>
+<div class="row"><span>Vodorod (H) soni</span><span class="st"><button data-a="h-">−</button><b>${S.h}</b><button data-a="h+">+</button></span></div>
+<p class="mut" style="margin:6px 0">Markaziy element:</p><div class="el">${EL.map(x=>`<button data-e="${x}" class="${S.e===x?'on':''}">${x}</button>`).join('')}</div>
+<div class="row"><span>Markaziy element atomlari</span><span class="st"><button data-a="k-">−</button><b>${S.k}</b><button data-a="k+">+</button></span></div>
+<div class="row"><span>Kislorod (O) soni</span><span class="st"><button data-a="o-">−</button><b>${S.o}</b><button data-a="o+">+</button></span></div>
+${S.fb?`<div class="fb">${S.fb}</div>`:''}
+${S.yechildi?`<button class="big" id="kel">${S.n<11?'Keyingi kislota →':'Natijani ko‘rish'}</button>`:`<button class="big" id="tek">Tekshirish</button><button class="sec" id="tas">Taslim bo‘lish (0 ochko)</button>`}</div>`;
+app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(S.yechildi)return;const [p,s]=[b.dataset.a[0],b.dataset.a[1]];const lim={h:[0,4],k:[1,2],o:[0,7]}[p];S[p]=Math.min(lim[1],Math.max(lim[0],S[p]+(s==='+'?1:-1)));ekran()});
+app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{if(S.yechildi)return;S.e=b.dataset.e;ekran()});
+const tk=document.getElementById('tek');if(tk)tk.onclick=()=>{
+ if(!S.e){S.fb='Markaziy elementni tanlang.';return ekran()}
+ const x=[];if(S.e!==e)x.push('markaziy element');if(S.h!==h)x.push('vodorod soni');if(S.k!==k)x.push('markaziy atomlar soni');if(S.o!==o)x.push('kislorod soni');
+ const iz=o?`${e} valentligi: (2·${o} − ${h}) / ${k} = ${val(h,k,o)}.`:`Kislorodsiz kislota: H soni = ${e} valentligi (${h}).`;
+ if(!x.length){const b=Math.max(1,10-3*S.ur);S.ball+=b;if(!S.ur)S.togri1++;S.yechildi=true;S.fb=`<b style="color:#4ade80">To‘g‘ri! +${b}</b><br>${iz}`}
+ else{S.ur++;S.fb=`<b style="color:#f87171">Hali emas.</b> Noto‘g‘ri: ${x.join(', ')}.`+(S.ur>=2&&S.e===e&&o?`<br>Ishora: nomdagi qo‘shimchaga qarang (gipo-…-it, -it, -at, per-…-at; meta- / orto-).`:'')}
+ ekran()};
+const ts=document.getElementById('tas');if(ts)ts.onclick=()=>{S.h=h;S.e=e;S.k=k;S.o=o;S.yechildi=true;S.fb=`To‘g‘ri formula: <b>${fml(h,e,k,o)}</b>. `+(o?`${e} valentligi: (2·${o} − ${h}) / ${k} = ${val(h,k,o)}.`:'');ekran()};
+const kl=document.getElementById('kel');if(kl)kl.onclick=()=>{S.n++;if(S.n>=12)return natija();yangi();ekran()}}
+function natija(){const t=Math.round((Date.now()-S.t0)/1000);app.innerHTML=`<div class="card" style="text-align:center"><p class="mut">${esc(S.ism)}</p><div class="natija">${S.ball} / 120</div>
+<p>Birinchi urinishda: ${S.togri1} / 12 · Vaqt: ${Math.floor(t/60)} daq ${t%60} s</p><p class="mut">Ekranni rasmga oling yoki natijani chatga yozing.</p><button class="sec" id="q">Qaytadan</button></div>`;document.getElementById('q').onclick=bosh}
+bosh();
+</script></body></html>
