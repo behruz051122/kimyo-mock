@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loyiha bilan tanishuv testi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e5ecf5}
+.w{max-width:720px;margin:0 auto;padding:16px}h1{font-size:24px;margin:8px 0}.mut{color:#93a4bb}
+.card{background:#131c2e;border:1px solid #23304a;border-radius:14px;padding:16px;margin:12px 0}
+label{display:block;margin:12px 0 6px;color:#93a4bb}input{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #2b3a57;background:#0f1828;color:#e5ecf5;font-size:17px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #2b3a57;background:#1a2540;color:#e5ecf5;padding:12px 14px;font-size:17px;text-align:left;width:100%}
+.big{text-align:center;padding:14px;font-size:18px;font-weight:700;background:#ea580c;border-color:#ea580c;margin-top:14px}
+.v{display:grid;gap:8px;margin-top:12px}.v button.on{background:#0e7490;border-color:#22d3ee}
+.ok{background:#14532d!important;border-color:#22c55e!important}.bad{background:#7f1d1d!important;border-color:#ef4444!important}
+.xato{color:#f87171;margin:8px 0 0}.bar{height:8px;background:#1e293b;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#22d3ee}
+.natija{font-size:48px;font-weight:800;text-align:center}
+</style></head><body><div class="w" id="app"></div>
+<script type="module">
+import {CFG,V} from './fb.js';
+const Q=[
+['Darslar haftada necha marta bo‘ladi?',['3 marta','2 marta','5 marta','Har kuni']],
+['Bitta dars qancha davom etadi?',['2 soat','1 soat','1,5 soat','3 soat']],
+['Darslar qayerda o‘tadi?',['Google Meet’da','Zoom’da','Telegram’da','O‘quv markazida']],
+['Dars kuni guruhga kelgan eslatmaga nima qilasiz?',['👍 reaksiya bosaman','Javob yozmayman','Eslatmani o‘chiraman','Kuratorga qo‘ng‘iroq qilaman']],
+['Yangi guruhlar uchun kurs qaysi kitobdan boshlanadi?',['Premium Kimyo 2','Premium Kimyo 1','Maktab darsligi','Olimpiada to‘plami']],
+['Jonli dars nima bilan boshlanadi?',['Nazariy test bilan','Masalalar tahlili bilan','Nazorat testi bilan','Konspekt tekshirish bilan']],
+['Nazariy testda nechta savol bo‘ladi?',['15 ta','10 ta','20 ta','30 ta']],
+['Nazariy testda har bir savolga qancha vaqt beriladi?',['15 soniya','30 soniya','1 daqiqa','Vaqt chegaralanmagan']],
+['Nazariy test savollari qanday bo‘ladi?',['Kitobdagi qoidalardan, hisob-kitobsiz','Faqat hisoblash masalalari','Olimpiada masalalari','O‘tgan darsning nazorat testi']],
+['Test paytida kamera qanday bo‘lishi kerak?',['Yoqilgan: yuz, qo‘llar va parta usti to‘liq ko‘rinadi','Yoqilgan, faqat yuz ko‘rinsa yetadi','O‘chiq bo‘lsa ham mayli','Faqat mikrofon yoqiladi']],
+['Test paytida qaysi holat qoidabuzarlik?',['Kamerada faqat yuz ko‘rinib turishi','Parta usti ko‘rinib turishi','Qo‘llar ko‘rinib turishi','Kameraning yoqilganligi']],
+['Nazariy testdan keyin darsning asosiy qismi nima?',['Premium Kimyo 2 masalalarini tahlil qilish','Og‘zaki savol-javob','Yangi mavzu ma’ruzasi','Darsdan chiqib nazorat testi ishlash']],
+['Masalalarni o‘quvchilarga kim taqsimlaydi?',['Kurator','O‘quvchilar o‘zi tanlaydi','Bot avtomatik','Guruh sardori']],
+['Mavzuda 30 ta masala, guruhda 30 ta o‘quvchi bo‘lsa, nima bo‘ladi?',['Har bir o‘quvchi bittadan masalani tahlil qiladi','Hamma bitta masalani yechadi','Faqat eng zo‘rlari tahlil qiladi','Kurator hammasini o‘zi yechadi']],
+['Masalani tahlil qilishning to‘g‘ri tartibi qaysi?',['Shart → berilgan va so‘ralgan → yechim yo‘li → javob','Javob → shart → yechim','Yechim → javob → shart','Faqat javobni aytish yetarli']],
+['Masala tahlilingiz baholanadimi?',['Ha, bahoni kurator saytga qo‘yadi','Yo‘q, baholanmaydi','Faqat konspekt baholanadi','Faqat nazariy test baholanadi']],
+['Boshqa o‘quvchi masala tahlil qilayotganda siz nima qilasiz?',['Tinglayman, konspekt yozaman, kerak bo‘lsa savol beraman','Boshqa ish qilaman','Meet’dan chiqib turaman','Kamerani o‘chirib qo‘yaman']],
+['Dars davomida Meet’dan chiqib ketish qanday hisoblanadi?',['Qoidabuzarlik','Ruxsat etiladi','Faqat test paytida ruxsat','Hech narsa bo‘lmaydi']],
+['Darsda internetingiz uzilib qolsa nima qilasiz?',['Imkon qadar tez qayta kiraman va kuratorga yozaman','Keyingi darsni kutaman','Hech narsa qilmayman','Guruhga ovozli xabar yuboraman']],
+['Nazorat testi qachon ochiladi?',['Darsdan keyin','Dars boshida','Dars o‘rtasida','Faqat yakshanba kuni']],
+['Nazorat testini qachongacha ishlash kerak?',['Ertangi darsgacha, majburiy','Bir hafta ichida','Istagan vaqtda','Ishlash shart emas']],
+['Konspekt va amaliy yechimni qayerga tashlaysiz?',['O‘z guruhimga','Kuratorga shaxsiy','Botga','Hech qayerga']],
+['Konspektni tashlash muddati (deadline) qachon?',['Dars boshlanguncha','Darsdan keyin','Ertangi kungacha','Hafta oxirigacha']],
+['Konspekt baholanadimi?',['Ha, kurator tekshiradi va baholaydi','Yo‘q','Faqat oy oxirida','Faqat yaxshilari']],
+['Vazifani bajarmay kelgan yoki konspektni tashlamagan o‘quvchi nima qiladi?',['Dars davomida kamerani yoqib tik turadi','Darsdan chiqarib yuboriladi','Hech narsa bo‘lmaydi','Keyingi darsga kelmaydi']],
+['NB nimani bildiradi?',['Darsga sababsiz kelmaslik','Nazorat testini ishlamaslik','Konspekt tashlamaslik','Darsga kechikish']],
+['Nechta NB olgan o‘quvchi loyihadan chetlatiladi?',['3 ta','5 ta','10 ta','1 ta']],
+['Darsga kela olmasangiz, eng to‘g‘ri yo‘l qaysi?',['Sababini oldindan kuratorga yozish','Hech kimga aytmaslik','Darsdan keyin yozish','Guruhga stiker yuborish']],
+['Kurator NB qo‘yib, sababini so‘rab yozsa nima qilasiz?',['Darhol javob yozib, sababini aytaman','Javob bermayman','Keyingi haftada javob beraman','Guruhga yozaman']],
+['Dars natijangizni qayerdan bilasiz?',['Shaxsiy xabar va saytdagi «Natijam»dan','Faqat oy oxirida','Hech qayerdan','Faqat ota-onadan']],
+['«Natijam» bo‘limiga kirish kodi nima?',['Telefon raqamimning oxirgi 4 raqami','Ismim','Kurator kodi','Guruh nomi']],
+['Har dushanba guruhda nima e’lon qilinadi?',['Haftaning eng ko‘p o‘sgan o‘quvchilari','Yangi qoidalar','Dars jadvali','To‘lov muddati']],
+];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aralash=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ol=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};
+let S;
+function kirish(){
+ app.innerHTML=`<h1>Loyiha bilan tanishuv testi</h1><p class="mut">Videoni ko‘rib bo‘lgach ishlang. ${Q.length} ta savol. Natijangiz kuratorga yuboriladi.</p>
+ <div class="card"><label>Ismingiz</label><input id="ism" maxlength="40" value="${esc(ol('tt.ism',''))}" placeholder="Masalan: Husniya">
+ <label>Familiyangiz</label><input id="fam" maxlength="40" value="${esc(ol('tt.fam',''))}" placeholder="Masalan: Karimova">
+ <label>Guruhingiz</label><input id="gr" maxlength="40" value="${esc(ol('tt.gr',''))}" placeholder="Masalan: G0012">
+ <p class="xato" id="x"></p><button class="big" id="b">Testni boshlash</button></div>`;
+ ['ism','fam','gr'].forEach(i=>document.getElementById(i).oninput=()=>document.getElementById('x').textContent='');
+ document.getElementById('b').onclick=()=>{
+  const g=i=>document.getElementById(i).value.trim().replace(/\s+/g,' ');
+  const ism=g('ism'),fam=g('fam'),gr=g('gr');
+  if(ism.length<2)return document.getElementById('x').textContent='Ismingizni yozing.';
+  if(fam.length<2)return document.getElementById('x').textContent='Familiyangizni yozing.';
+  if(!gr)return document.getElementById('x').textContent='Guruhingizni yozing.';
+  try{localStorage.setItem('tt.ism',ism);localStorage.setItem('tt.fam',fam);localStorage.setItem('tt.gr',gr)}catch(e){}
+  S={ism,fam,gr,qs:aralash(Q).map(([s,v])=>({s,v:aralash(v),t:v[0]})),i:0,j:[],t0:Date.now()};savol()}}
+function savol(){
+ const q=S.qs[S.i];
+ app.innerHTML=`<div class="mut">${S.i+1} / ${S.qs.length}</div><div class="bar"><i style="width:${100*S.i/S.qs.length}%"></i></div>
+ <div class="card"><h1 style="font-size:21px">${esc(q.s)}</h1><div class="v">${q.v.map((v,n)=>`<button data-n="${n}" class="${S.j[S.i]===v?'on':''}">${esc(v)}</button>`).join('')}</div>
+ <p class="xato" id="x"></p><button class="big" id="kel">${S.i+1<S.qs.length?'Keyingi →':'Yakunlash'}</button>
+ ${S.i?'<button id="orq" style="margin-top:8px;text-align:center">← Oldingi</button>':''}</div>`;
+ app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.j[S.i]=q.v[b.dataset.n];savol()});
+ document.getElementById('kel').onclick=()=>{if(!S.j[S.i])return document.getElementById('x').textContent='Avval javobni tanlang.';if(S.i+1<S.qs.length){S.i++;savol()}else yakun()};
+ const o=document.getElementById('orq');if(o)o.onclick=()=>{S.i--;savol()};
+}
+async function yakun(){
+ const ball=S.qs.filter((q,i)=>S.j[i]===q.t).length,sek=Math.round((Date.now()-S.t0)/1000);
+ app.innerHTML=`<div class="card" style="text-align:center"><p class="mut">Natija yuborilmoqda…</p></div>`;
+ let xato='';
+ try{
+  const {initializeApp}=await import(V+'firebase-app.js');const f=await import(V+'firebase-firestore.js');
+  const db=f.getFirestore(initializeApp(CFG,'tanishuv'));
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+  await f.setDoc(f.doc(db,'tanishuvTest',id),{ism:S.ism,familiya:S.fam,guruh:S.gr,ball,jami:S.qs.length,sekund:sek,vaqt:f.serverTimestamp()});
+ }catch(e){xato='Natija yuborilmadi (internetni tekshiring). Qayta urinib ko‘ring.'}
+ const xatolar=S.qs.map((q,i)=>({q,j:S.j[i]})).filter(x=>x.j!==x.q.t);
+ app.innerHTML=`<div class="card" style="text-align:center"><p class="mut">${esc(S.fam)} ${esc(S.ism)} · ${esc(S.gr)}</p><div class="natija">${ball} / ${S.qs.length}</div>
+ ${xato?`<p class="xato">${xato}</p><button class="big" id="qy">Qayta yuborish</button>`:'<p style="color:#4ade80;font-weight:700">Natija kuratorga yuborildi ✓</p>'}</div>
+ ${xatolar.length?`<div class="card"><h1 style="font-size:20px">Xato javoblaringiz</h1>${xatolar.map(x=>`<p><b>${esc(x.q.s)}</b><br><span style="color:#f87171">Siz: ${esc(x.j)}</span><br><span style="color:#4ade80">To‘g‘ri: ${esc(x.q.t)}</span></p>`).join('')}<p class="mut">Videoni yana bir bor ko‘rib, qaytadan ishlashingiz mumkin.</p><button class="big" id="qayta">Qaytadan ishlash</button></div>`:''}`;
+ const qy=document.getElementById('qy');if(qy)qy.onclick=yakun;
+ const qa=document.getElementById('qayta');if(qa)qa.onclick=kirish;
+}
+kirish();
+</script></body></html>
