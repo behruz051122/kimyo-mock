@@ -87,10 +87,11 @@ async function yakun(){
   const db=f.getFirestore(initializeApp(CFG,'tanishuv'));
   const id=Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
   await f.setDoc(f.doc(db,'tanishuvTest',id),{ism:S.ism,familiya:S.fam,guruh:S.gr,ball,jami:S.qs.length,sekund:sek,vaqt:f.serverTimestamp()});
- }catch(e){xato='Natija yuborilmadi (internetni tekshiring). Qayta urinib ko‘ring.'}
+ }catch(e){xato=String(e&&e.code||'').includes('permission')?'ruxsat':'Natija yuborilmadi (internetni tekshiring). Qayta urinib ko‘ring.'}
+ const tg='https://t.me/share/url?url='+encodeURIComponent(location.href.split('#')[0])+'&text='+encodeURIComponent(`Tanishuv testi: ${ball}/${S.qs.length} — ${S.fam} ${S.ism}, ${S.gr}`);
  const xatolar=S.qs.map((q,i)=>({q,j:S.j[i]})).filter(x=>x.j!==x.q.t);
  app.innerHTML=`<div class="card" style="text-align:center"><p class="mut">${esc(S.fam)} ${esc(S.ism)} · ${esc(S.gr)}</p><div class="natija">${ball} / ${S.qs.length}</div>
- ${xato?`<p class="xato">${xato}</p><button class="big" id="qy">Qayta yuborish</button>`:'<p style="color:#4ade80;font-weight:700">Natija kuratorga yuborildi ✓</p>'}</div>
+ ${xato==='ruxsat'?`<p>Natijangizni guruhga yuboring — kurator shu bo‘yicha belgilaydi:</p><a class="big" style="display:block;color:#fff;text-decoration:none;border-radius:10px" href="${tg}" target="_blank" rel="noopener">Natijani Telegram guruhga yuborish</a>`:xato?`<p class="xato">${xato}</p><button class="big" id="qy">Qayta yuborish</button>`:'<p style="color:#4ade80;font-weight:700">Natija kuratorga yuborildi ✓</p>'}</div>
  ${xatolar.length?`<div class="card"><h1 style="font-size:20px">Xato javoblaringiz</h1>${xatolar.map(x=>`<p><b>${esc(x.q.s)}</b><br><span style="color:#f87171">Siz: ${esc(x.j)}</span><br><span style="color:#4ade80">To‘g‘ri: ${esc(x.q.t)}</span></p>`).join('')}<p class="mut">Videoni yana bir bor ko‘rib, qaytadan ishlashingiz mumkin.</p><button class="big" id="qayta">Qaytadan ishlash</button></div>`:''}`;
  const qy=document.getElementById('qy');if(qy)qy.onclick=yakun;
  const qa=document.getElementById('qayta');if(qa)qa.onclick=kirish;
