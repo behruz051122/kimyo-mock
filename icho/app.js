@@ -167,7 +167,7 @@ function maydonHtml(p, f, qiymat, rejim, natija) {
     ichi = `<div class="kirit"><input type="text" inputmode="decimal" autocomplete="off" data-maydon="${esc(id)}" value="${esc(qiymat ?? '')}" class="${cls}" placeholder="masalan 1.2e-3" ${rejim === 'qulf' ? 'disabled' : ''}>${f.birlik ? `<span class="birlik">${birlikHtml(f.birlik)}</span>` : ''}</div>`;
   } else if (f.tur === 'tanlov') {
     const tanlangan = new Set(qiymat || []);
-    ichi = `<div class="variantlar">${(f.variantlar || []).map((v) => `<button type="button" class="variant ${tanlangan.has(String(v)) ? 'tanlangan' : ''} ${natija != null && rejim !== 'mock' && (f.togri || []).map(String).includes(String(v)) && natija === true ? 'togri-belgi' : ''}" data-variant="${esc(id)}" data-qiymat="${esc(v)}" data-kop="${f.kop ? 1 : 0}" ${rejim === 'qulf' ? 'disabled' : ''}>${esc(v)}</button>`).join('')}</div>${f.kop ? '<span class="izoh-mayda">Bir nechta variant tanlash mumkin.</span>' : ''}`;
+    ichi = `<div class="variantlar">${(f.variantlar || []).map((v, i) => `<button type="button" class="variant ${tanlangan.has(String(v)) ? 'tanlangan' : ''} ${natija != null && rejim !== 'mock' && (f.togri || []).map(String).includes(String(v)) && natija === true ? 'togri-belgi' : ''}" data-variant="${esc(id)}" data-qiymat="${esc(v)}" data-kop="${f.kop ? 1 : 0}" ${rejim === 'qulf' ? 'disabled' : ''}>${(f.variantlar_html || [])[i] || esc(v)}</button>`).join('')}</div>${f.kop ? '<span class="izoh-mayda">Bir nechta variant tanlash mumkin.</span>' : ''}`;
   } else {
     ichi = `<textarea data-maydon="${esc(id)}" placeholder="Javobingizni shu yerga yozing yoki daftarda yeching" ${rejim === 'qulf' ? 'disabled' : ''}>${esc(qiymat ?? '')}</textarea>`;
   }
