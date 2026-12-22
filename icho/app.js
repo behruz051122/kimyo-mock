@@ -126,11 +126,10 @@ const takrorSoni = () => Math.min(KUNLIK_TAKROR, takrorNavbat().length);
 // ── Bosh sahifa ──
 async function bosh() {
   const ind = await indeks();
-  const yillar = await Promise.all(ind.map((y) => yukla(y.kod)));
-  const kartalar = ind.map((y, i) => {
-    const d = yillar[i], hamma = punktlar(d);
-    const yechilgan = hamma.filter((p) => X.p[p.kod]?.s).length;
-    const mustaqil = hamma.filter((p) => ['m', 'm1', 'ozl'].includes(X.p[p.kod]?.s)).length;
+  const kartalar = ind.map((y) => {
+    const hamma = (y.punktlar || []).map((p) => p[0]);
+    const yechilgan = hamma.filter((k) => X.p[k]?.s).length;
+    const mustaqil = hamma.filter((k) => ['m', 'm1', 'ozl'].includes(X.p[k]?.s)).length;
     const mk = X.m[y.kod];
     const mockHolat = mk ? (mk.tugadi ? `Mock topshirilgan: ${mk.natija != null ? sonUz(mk.natija) + '%' : 'baholanmoqda'}` : 'Mock davom etmoqda') : '';
     return `<div class="karta yil"><div><h2>IChO ${y.yil} · ${TUR_NOMI[y.tur]}</h2>
@@ -139,7 +138,7 @@ async function bosh() {
   }).join('');
   // Mavzu xaritasi
   const teglar = {};
-  yillar.forEach((d) => punktlar(d).forEach((p) => (p.teglar || []).forEach((t) => { (teglar[t] = teglar[t] || []).push(p.kod); })));
+  ind.forEach((y) => (y.punktlar || []).forEach(([kod, tt]) => (tt || []).forEach((t) => { (teglar[t] = teglar[t] || []).push(kod); })));
   const xarita = Object.entries(teglar).sort().map(([t, kodlar]) => {
     const urinilgan = kodlar.map((k) => X.p[k]).filter((s) => s && s.s).sort((a, b) => b.t - a.t).slice(0, 10);
     if (urinilgan.length < 5) return `<div class="teg teg--k"><b>${esc(t)}</b>${urinilgan.length}/${kodlar.length} punkt</div>`;
@@ -192,6 +191,7 @@ async function organish(kod, n, fokus) {
     <nav class="masalalar" aria-label="Masalalar">${nav}</nav>
     ${d.malumot ? `<details class="karta batafsil"><summary>Doimiylar, tenglamalar va davriy jadval</summary><div class="matn">${d.malumot}</div></details>` : ''}
     <div id="banner"></div>
+    ${d.manba ? `<div class="xabar xabar--i matn">${d.manba}</div>` : ''}
     <section class="karta matn">${m.kirish}</section>
     ${m.punktlar.map((p) => `<article class="karta punkt" id="p-${p.kod}" data-punkt="${p.kod}"></article>`).join('')}
     <div class="qator" style="justify-content:space-between">
