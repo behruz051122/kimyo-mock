@@ -149,7 +149,7 @@ async function bosh() {
     const yy = davr[k];
     return `<details class="davr" data-davr="${k}" ${ochiq.has(k) ? 'open' : ''}><summary><span>${yy[yy.length - 1].yil}–${yy[0].yil}</span><small>${yy.length} yil · ${yy.reduce((s, y) => s + y.punkt, 0)} punkt</small></summary>
       <div class="yillar">${yy.map((y) => { const h = yilHolati(y), mk = mockHolati(y.kod);
-        return `<a class="yil" href="#y/${y.kod}"><b>${y.yil}</b><span class="yil__m">${y.masala} masala · ${y.punkt} punkt${h.yechilgan ? ` · yechilgan ${h.yechilgan}` : ''}${mk ? ` · ${mk}` : ''}${chiziq(h)}</span></a>`; }).join('')}</div></details>`;
+        return `<a class="yil" href="#y/${y.kod}"><b>${y.yil}</b><span class="yil__m">${y.masala} masala · ${y.punkt} punkt${y.t ? ' · tekshirilyapti' : ''}${h.yechilgan ? ` · yechilgan ${h.yechilgan}` : ''}${mk ? ` · ${mk}` : ''}${chiziq(h)}</span></a>`; }).join('')}</div></details>`;
   }).join('');
   const ox = X.oxirgi, oy = ox && ind.find((y) => y.kod === ox.kod), on = oy && (oy.nomlar || []).find((m) => m[0] === ox.n);
   ILOVA.innerHTML = panel('bosh') + `<main>
@@ -171,6 +171,7 @@ async function yilSahifa(kod) {
   ILOVA.innerHTML = panel('y') + `<main>
     <div class="yol"><a href="#/">Bosh sahifa</a></div>
     <h1>IChO ${y.yil}</h1><p class="osti">${TUR_NOMI[y.tur]} · ${y.masala} masala · ${y.punkt} punkt</p>
+    ${y.t ? `<div class="xabar xabar--o"><b>Bu yil kaliti hali qayta tekshirilyapti.</b> Ba'zi javoblar xato bo'lishi mumkin, rasmiy yechim esa to'liq turibdi.</div>` : ''}
     <div class="royxat">${(y.nomlar || []).map(([n, nom]) => {
       const kk = y.punktlar.filter((p) => p[2] === n).map((p) => p[0]), h = { jami: kk.length, yechilgan: kk.filter((k) => X.p[k]?.s).length, mustaqil: kk.filter(mustaqilMi).length };
       const tt = {}; y.punktlar.filter((p) => p[2] === n).forEach((p) => p[1].forEach((t) => { tt[t] = (tt[t] || 0) + 1; }));
@@ -254,6 +255,7 @@ async function organish(kod, n, fokus) {
     <nav class="masalalar" aria-label="Masalalar">${nav}</nav>
     ${d.malumot ? `<details class="karta batafsil"><summary>Doimiylar, tenglamalar va davriy jadval</summary><div class="matn">${d.malumot}</div></details>` : ''}
     <div id="banner"></div>
+    ${d.tekshirilmoqda ? `<div class="xabar xabar--o"><b>Bu yil kaliti hali qayta tekshirilyapti.</b> Ba'zi javoblar xato bo'lishi mumkin. Shubhali ko'rinsa, «To'liq yechim»dagi rasmiy yechimga ishoning.</div>` : ''}
     ${m.kirish ? `<section class="karta matn">${m.kirish}</section>` : ''}
     ${m.punktlar.map((p) => `<article class="karta punkt" id="p-${p.kod}" data-punkt="${p.kod}"></article>`).join('')}
     <div class="qator" style="justify-content:space-between">
