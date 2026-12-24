@@ -69,7 +69,7 @@ except Exception:
 
 from telethon import TelegramClient, errors
 
-VERSIYA = "2026.11.23a"  # saytdagi «Sozlash holati» shu bilan eski yordamchini taniydi
+VERSIYA = "2026.11.25a"  # saytdagi «Sozlash holati» shu bilan eski yordamchini taniydi
 PORT = 8765
 # Bitta so'rovda shaxsan yoziladigan odamlar soni va ular orasidagi pauza (soniya) — spam cheklovidan saqlanish uchun.
 SHAXSIY_CHEGARA = 60
@@ -1490,16 +1490,28 @@ async def natija_fayl_yubor(d):
     yol = papka / nom
     yol.write_bytes(pdf)
     izoh = f"{d.get('guruh', '')} · {d.get('sana', '')} — savol-javob natijalari.\n1-betda reyting, keyingi betlarda har bir o‘quvchining savollari va tahlili."
+    # Sayt izoh bersa (HTML: sarlavha + javob berganlar belgilari) — fayl va belgilash bitta post bo'ladi.
+    # Telegram izohi 1024 belgigacha: uzun bo'lsa, izoh fayldan keyin alohida xabar bo'lib ketadi.
+    html_izoh, keyin = d.get("izoh") if isinstance(d.get("izoh"), str) and d.get("izoh").strip() else None, None
+    if html_izoh and len(matn_norm(html_izoh)) > 1000:
+        html_izoh, keyin = None, html_izoh
+    if (html_izoh or keyin) and ent != "me":
+        await client.get_participants(ent)  # tg://user?id= belgilashlari ishlashi uchun
     for _ in range(3):
         try:
-            await client.send_file(ent, str(yol), caption=izoh, force_document=True)
+            if html_izoh:
+                await client.send_file(ent, str(yol), caption=html_izoh, parse_mode="html", force_document=True)
+            else:
+                await client.send_file(ent, str(yol), caption=izoh, force_document=True)
+            if keyin:
+                await bitta_yubor(ent, keyin)
             break
         except errors.FloodWaitError as e:
             if e.seconds > 300:
                 raise
             await asyncio.sleep(e.seconds + 1)
     print(f"  Natija fayli yuborildi: {nom} ({len(pdf) // 1024} KB)")
-    return {"ok": True, "yuborildi": 1, "fayl": nom}
+    return {"ok": True, "yuborildi": 1, "fayl": nom, "izohBilan": bool(d.get("izoh"))}
 
 
 def matn_norm(s):
@@ -1882,6 +1894,18 @@ async def marshrut(usul, yol, sarlavha, tana):
             await client.get_participants(ent)
         n = takror = 0
         oldingi = await oxirgi_xabarlar(ent, 20) if ent != "me" else []
+        # Rasmli post: bitta xabar rasm izohi bo'ladi (Telegram izohi 1024 belgigacha).
+        rasm = d.get("rasm") if isinstance(d.get("rasm"), str) else ""
+        if rasm and len(xabarlar) == 1 and len(matn_norm(xabarlar[0])) <= 1000 and len(rasm) < 4_000_000:
+            if oldin_yuborilganmi(oldingi, xabarlar[0], time.time(), 6 * 3600):
+                return 200, {"ok": True, "yuborildi": 0, "takror": 1}
+            import base64
+            import io
+            fayl = io.BytesIO(base64.b64decode(rasm.split(",", 1)[-1]))
+            fayl.name = "post.jpg"
+            await client.send_file(ent, fayl, caption=xabarlar[0], parse_mode="html")
+            print("  rasmli post yuborildi")
+            return 200, {"ok": True, "yuborildi": 1, "takror": 0}
         for x in xabarlar:
             if oldin_yuborilganmi(oldingi, x, time.time(), 6 * 3600):
                 takror += 1
@@ -2101,28 +2125,39 @@ def _belgila(o):
 
 
 def test_eslatma_matni(x, oynalar, hozir_ms):
-    """Testni hali yechmaganlar (oyna ochiq, FINISHED emas) — guruhga eslatma matni yoki None."""
+    """Testni hali yechmaganlar (oyna HOZIR ochiq, FINISHED emas) — guruhga eslatma matni yoki None.
+    Har o'quvchining yonida qaysi dars testi ochiqligi yoziladi: o'quvchi boshqa darsni ochib «yopiq» deb o'ylamasin."""
     def ms(t):
         try:
             return int(datetime.fromisoformat(str(t).replace("Z", "+00:00")).timestamp() * 1000)
         except ValueError:
             return 0
     bosh = int(x.get("vaqt", 0)) - 72 * 3600 * 1000
-    qolgan, tugash = [], []
+    qatorlar, tugash = [], []
     for o in x.get("oquvchilar") or []:
-        ochiq = [w for w in oynalar if w.get("studentId") == o["sid"] and w.get("status") != "FINISHED" and ms(w.get("openTo")) > hozir_ms and ms(w.get("openFrom")) >= bosh]
+        ochiq = [w for w in oynalar if w.get("studentId") == o["sid"] and w.get("status") != "FINISHED"
+                 and ms(w.get("openFrom")) <= hozir_ms < ms(w.get("openTo")) and ms(w.get("openFrom")) >= bosh]
         if ochiq:
-            qolgan.append(o)
+            darslar = []
+            for w in ochiq:
+                t = str(w.get("lessonTitle") or "").split("|", 1)[0].strip()[:30]
+                if t and t not in darslar:
+                    darslar.append(t)
+            qatorlar.append(_belgila(o) + (f" — {_hq(', '.join(darslar))}" if darslar else ""))
             tugash.append(min(ms(w.get("openTo")) for w in ochiq))
-    if not qolgan:
+    if not qatorlar:
         return None
     t = datetime.fromtimestamp(min(tugash) / 1000, TOSHKENT)
+    v = (hozir_ms // 60000) % 3
+    bosh_gap = ["⏰ <b>Test eslatmasi</b>", "📝 <b>Kechagi dars testi kutyapti</b>", "⏳ <b>Testni unutmang</b>"][v]
+    oxir = ["Bugun yechib qo‘ying — natija reytingga kiradi 💪", "Ko‘p vaqt olmaydi, bugunoq yechib qo‘ying 🙌", "Yechganlar reytingga kiradi — ulguring 🚀"][v]
     return "\n".join([
-        "Assalomu alaykum. Kechagi dars testini hali yechmaganlar:",
+        bosh_gap,
         "",
-        "<blockquote>" + "\n".join(_belgila(o) for o in qolgan) + "</blockquote>",
-        "",
-        f"Test platformada <b>{t.strftime('%d.%m')} soat {t.strftime('%H:%M')}</b> gacha ochiq. Bugun yechib qo‘ying — natija reytingga kiradi.",
+        "Hali yechmaganlar:",
+        "<blockquote>" + "\n".join(qatorlar) + "</blockquote>",
+        f"📅 Test platformada <b>{t.strftime('%d.%m')} soat {t.strftime('%H:%M')}</b> gacha ochiq.",
+        oxir,
     ])
 
 

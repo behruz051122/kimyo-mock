@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yakuniyga tayyorgarlik</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: do'stona o'quv ilovasi, guruh bilan birga tayyorlanish.
+   IDEA: telefondagi o'quv yo'l xaritasi — har mavzu bitta bekat.
+   PICTURE: zigzag yo'l bo'ylab raqamli doiralar va katta to'q sariq bosqich kartasi.
+   COLOUR and TYPE: oq fon, to'q sariq #f26b1d asosiy, yashil #12a37f yordamchi; Manrope.
+   LAYOUT: tepada fan tanlash, ostida bosqich kartasi va yo'l; mavzu ichida 3 qadam. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#101418);--card:light-dark(#fff,#1a2027);--ink:light-dark(#18212b,#e8edf2);--mut:light-dark(#66727f,#93a0ad);--line:light-dark(#e2e7ec,#2a333d);--or:#f26b1d;--or2:#f7931e;--gr:#12a37f;--grl:light-dark(#e3f6ef,#123228);--red:#d9363e;--redl:light-dark(#fde8e9,#3a1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 18px;font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--gr);display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.top h1{font-size:18px;margin:0;line-height:1.2}.top small{color:var(--mut);font-size:13px;display:block}
+.xp{margin-left:auto;background:var(--grl);color:var(--gr);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.fanlar{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
+.fanlar button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:14px}
+.fanlar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.tabs button.on{border-color:var(--or);color:var(--or)}
+</style>
+<header class="top"><div class="in"><div class="logo">∫</div><div><h1 id="sar">Yakuniyga tayyorgarlik</h1><small id="sar2">7–20-dekabr · guruh bilan</small></div><span class="xp" id="xp">0 XP</span></div></header>
+
+<style>
+.bosq{background:linear-gradient(120deg,var(--or),var(--or2));color:#fff;border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center;margin:8px 0 22px}
+.bosq .ic{width:56px;height:56px;border-radius:16px;background:#ffffff33;display:grid;place-items:center;font-size:26px;font-weight:800;flex:none}
+.bosq h2{margin:0;font-size:22px;line-height:1.2}.bosq p{margin:2px 0 0;opacity:.92;font-size:14px}
+.bosq .pr{margin-left:auto;background:#ffffff33;border-radius:999px;padding:6px 12px;font-weight:800;white-space:nowrap}
+.yol{position:relative}
+.bekat{display:flex;align-items:center;gap:16px;margin:0 0 26px;cursor:pointer}
+.bekat:nth-child(4n+2),.bekat:nth-child(4n+4){padding-left:22%}
+.bekat:nth-child(4n+3){padding-left:8%}
+.doira{width:84px;height:84px;border-radius:50%;background:var(--card);border:2px solid var(--line);box-shadow:0 6px 0 var(--line);display:grid;place-items:center;font-size:28px;font-weight:800;flex:none;transition:transform .15s}
+.bekat:hover .doira{transform:translateY(-2px)}
+.bekat.joriy .doira{border:5px solid var(--or);color:var(--or)}
+.bekat.tugadi .doira{background:var(--gr);border-color:var(--gr);color:#fff;box-shadow:0 6px 0 #0c7a5f}
+.bekat .mt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;flex:1}
+.bekat .mt b{display:block;line-height:1.3}.bekat .mt span{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;margin:4px 6px 0 0}
+.tag.yak{background:#fff1e8;color:#c4520f}.tag.hw{background:var(--grl);color:var(--gr)}.tag.yangi{background:light-dark(#eef1f5,#252d36);color:var(--mut)}
+@media(max-width:600px){.bekat:nth-child(n){padding-left:0}.doira{width:64px;height:64px;font-size:22px}}
+</style>
+<main class="wrap" id="app"><p style="padding:40px 0;color:var(--mut)">Yuklanmoqda…</p></main>
+
+<style>
+.orqa{background:none;color:var(--mut);padding:0;min-height:36px}
+.mav h2{font-size:clamp(24px,5vw,32px);line-height:1.1;margin:6px 0 4px;text-wrap:balance}
+.qadamlar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.qadamlar div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;font-size:13px;font-weight:700;text-align:center;color:var(--mut)}
+.qadamlar div.on{border-color:var(--or);color:var(--or)}.qadamlar div.ok{background:var(--grl);border-color:var(--gr);color:var(--gr)}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.kart h3{margin:0 0 8px;font-size:18px}
+.vid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.vid{grid-template-columns:1fr}}
+.vk{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vk .ek{aspect-ratio:16/9;background:#111;display:grid;place-items:center;color:#fff;text-decoration:none;position:relative}
+.vk .ek iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vk .ek .pl{width:64px;height:44px;border-radius:12px;background:#e62117;display:grid;place-items:center}
+.vk .ek .pl::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.vk .tl{padding:10px 12px;font-size:14px}.vk .tl b{display:block}.vk .tl small{color:var(--mut)}
+.til{font-size:12px;font-weight:800;color:var(--or)}
+.asosiy{background:var(--or);color:#fff;width:100%;margin-top:12px}
+.ikkinchi{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.yashil{background:var(--gr);color:#fff}
+.havola{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin:8px 0;text-decoration:none}
+.havola b{display:block}.havola small{color:var(--mut)}
+.havola .pd{width:40px;height:40px;border-radius:10px;background:#fde8e9;color:#d9363e;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.rejim{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.rejim{grid-template-columns:1fr}}
+.rejim button{min-height:110px;text-align:left;padding:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.rejim button b{font-size:18px}.rejim button span{font-weight:500;color:var(--mut);font-size:14px}
+.rejim button:hover{border-color:var(--or)}
+.qulf{opacity:.45;pointer-events:none}
+</style>
+
+<style>
+.msl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.msl .bosh{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-size:13px;font-weight:700}
+.msl .shart{font-size:18px;margin:8px 0 10px;overflow-x:auto;padding:4px 0}
+.msl .qator{display:flex;gap:8px;flex-wrap:wrap}
+.msl textarea{width:100%;font:15px/1.4 Manrope,system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.msl .tanl{border-color:var(--or);color:var(--or)}
+.msl input{flex:1 1 220px;font:16px/1.4 ui-monospace,Menlo,monospace;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:44px}
+.msl.tog{border-color:var(--gr);background:var(--grl)}.msl.xat{border-color:var(--red)}
+.nat{margin-top:10px;font-size:15px}.nat .j{font-weight:800}
+.nat.tog .j{color:var(--gr)}.nat.xat .j{color:var(--red)}
+.yech{margin-top:8px;padding:10px 12px;border-radius:12px;background:light-dark(#f6f8fa,#141a20);font-size:15px}
+.bolim{font-size:15px;font-weight:800;margin:22px 0 4px;color:var(--mut)}
+.izoh{font-size:14px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.panel{position:sticky;top:64px;z-index:4;background:var(--bg);padding:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden;min-width:120px}.bar i{display:block;height:100%;background:var(--gr)}
+.vaqt{font-weight:800;font-variant-numeric:tabular-nums;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 12px}
+.vaqt.kam{background:var(--red);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nav button{min-width:44px;padding:0 8px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13px}
+.nav button.bor{background:var(--ink);color:var(--bg)}.nav button.joriy{outline:3px solid var(--or)}
+.nav button.t{background:var(--gr);color:#fff;border-color:var(--gr)}.nav button.x{background:var(--red);color:#fff;border-color:var(--red)}
+.qoida li{margin:6px 0}
+.ball{font-size:clamp(40px,10vw,64px);font-weight:800;line-height:1;color:var(--or)}
+.oyna{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9;padding:16px}
+.oyna .kart{max-width:420px;width:100%}
+</style>
+
+<style>
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:light-dark(#f0f3f6,#1f262e);font-size:13px}
+td.s{white-space:nowrap;font-weight:800}
+tr.bugun td{background:#fff1e8;color:#18212b}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+// Ifoda tahlilchisi: "3x^2 + sqrt(x) - ln|x|" kabi yozuvni funksiyaga aylantiradi.
+// Qo'llab-quvvatlanadi: + - * / ^, yashirin ko'paytirish (2x, 3sin x, (x+1)(x-1)),
+// sqrt, cbrt, ln, log, exp, sin, cos, tan, cot, sec, csc, arcsin, arccos, arctan, abs, |x|, e, pi, inf.
+const IFODA = (() => {
+  const FUN = {
+    sqrt: Math.sqrt, cbrt: Math.cbrt, ln: Math.log, log: Math.log, exp: Math.exp, abs: Math.abs,
+    sin: Math.sin, cos: Math.cos, tan: Math.tan, tg: Math.tan,
+    cot: x => 1 / Math.tan(x), ctg: x => 1 / Math.tan(x),
+    sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x),
+    arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan, arctg: Math.atan,
+    asin: Math.asin, acos: Math.acos, atan: Math.atan,
+    sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, coth: x => 1 / Math.tanh(x), sech: x => 1 / Math.cosh(x),
+    asinh: Math.asinh, acosh: Math.acosh, atanh: Math.atanh, arsinh: Math.asinh, arcosh: Math.acosh, artanh: Math.atanh,
+    arcsinh: Math.asinh, arccosh: Math.acosh, arctanh: Math.atanh,
+    arcsec: x => Math.acos(1 / x), arccsc: x => Math.asin(1 / x), arccot: x => Math.PI / 2 - Math.atan(x), arcctg: x => Math.PI / 2 - Math.atan(x),
+    lg: Math.log10, sh: Math.sinh, ch: Math.cosh, th: Math.tanh,
+  };
+  const CONST = { e: Math.E, pi: Math.PI, 'π': Math.PI, inf: Infinity, '∞': Infinity };
+
+  function tokenlar(s) {
+    s = s.replace(/\s+/g, ' ').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/÷/g, '/')
+      .replace(/√/g, 'sqrt').replace(/²/g, '^2').replace(/³/g, '^3').replace(/,/g, '.');
+    const t = [];
+    let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === ' ') { i++; continue; }
+      if (/[0-9.]/.test(c)) {
+        let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++;
+        t.push({ k: 'son', v: parseFloat(s.slice(i, j)) }); i = j; continue;
+      }
+      if (/[a-zA-Zπ∞]/.test(c)) {
+        let j = i; while (j < s.length && /[a-zA-Z]/.test(s[j])) j++;
+        if (j === i) j = i + 1;
+        let w = s.slice(i, j).toLowerCase();
+        // so'zni funksiya/konstanta/o'zgaruvchilarga ajratish (masalan "xsinx" -> x sin x)
+        while (w.length) {
+          const f = Object.keys(FUN).concat(Object.keys(CONST)).sort((a, b) => b.length - a.length).find(n => w.startsWith(n));
+          if (f) { t.push(FUN[f] ? { k: 'fun', v: f } : { k: 'son', v: CONST[f] }); w = w.slice(f.length); }
+          else { t.push({ k: 'var', v: w[0] }); w = w.slice(1); }
+        }
+        i = j; continue;
+      }
+      if ('+-*/^()|'.includes(c)) { t.push({ k: c }); i++; continue; }
+      throw new Error("Tushunarsiz belgi: " + c);
+    }
+    return t;
+  }
+
+  function tahlil(s) {
+    const t = tokenlar(s);
+    let p = 0;
+    let absChuqur = 0;
+    const qarash = () => t[p];
+    const ol = k => { if (!t[p] || t[p].k !== k) throw new Error("Kutilgan: " + k); return t[p++]; };
+    const boshlanadimi = x => x && (x.k === 'son' || x.k === 'var' || x.k === 'fun' || x.k === '(' || (x.k === '|' && absChuqur === 0));
+
+    function yigindi() {
+      let a = kopaytma();
+      while (qarash() && (qarash().k === '+' || qarash().k === '-')) {
+        const op = t[p++].k; const b = kopaytma(); const A = a;
+        a = op === '+' ? v => A(v) + b(v) : v => A(v) - b(v);
+      }
+      return a;
+    }
+    function kopaytma() {
+      let a = unar();
+      for (;;) {
+        const x = qarash();
+        if (x && (x.k === '*' || x.k === '/')) { p++; const b = unar(); const A = a; a = x.k === '*' ? v => A(v) * b(v) : v => A(v) / b(v); }
+        else if (boshlanadimi(x)) { const b = unar(); const A = a; a = v => A(v) * b(v); }
+        else break;
+      }
+      return a;
+    }
+    function unar() {
+      const x = qarash();
+      if (x && x.k === '-') { p++; const a = unar(); return v => -a(v); }
+      if (x && x.k === '+') { p++; return unar(); }
+      return daraja();
+    }
+    function daraja() {
+      const a = asos();
+      if (qarash() && qarash().k === '^') { p++; const b = unar(); return v => Math.pow(a(v), b(v)); }
+      return a;
+    }
+    function asos() {
+      const x = t[p++];
+      if (!x) throw new Error("Ifoda to'liq emas");
+      if (x.k === 'son') { const c = x.v; return () => c; }
+      if (x.k === 'var') { const n = x.v; return v => { if (!(n in v)) throw new Error("Noma'lum o'zgaruvchi: " + n); return v[n]; }; }
+      if (x.k === '(') { const a = yigindi(); ol(')'); return a; }
+      if (x.k === '|') { absChuqur++; const a = yigindi(); absChuqur--; ol('|'); return v => Math.abs(a(v)); }
+      if (x.k === 'fun') {
+        const f = FUN[x.v];
+        // sin^2 x  ->  (sin x)^2
+        let kuch = null;
+        if (qarash() && qarash().k === '^') { p++; kuch = asos(); }
+        let arg;
+        if (qarash() && qarash().k === '(') { p++; arg = yigindi(); ol(')'); }
+        else arg = kopaytmaArg();
+        return kuch ? v => Math.pow(f(arg(v)), kuch(v)) : v => f(arg(v));
+      }
+      throw new Error("Kutilmagan: " + x.k);
+    }
+    // "sin 2x", "ln x" kabi qavssiz argument: bitta hadni (son*o'zgaruvchi^daraja) oladi
+    function kopaytmaArg() {
+      let a = unarArg();
+      while (qarash() && (qarash().k === 'son' || qarash().k === 'var') ) { const b = darajaArg(); const A = a; a = v => A(v) * b(v); }
+      return a;
+    }
+    function unarArg() { if (qarash() && qarash().k === '-') { p++; const a = unarArg(); return v => -a(v); } return darajaArg(); }
+    function darajaArg() { const a = asos(); if (qarash() && qarash().k === '^') { p++; const b = asos(); return v => Math.pow(a(v), b(v)); } return a; }
+
+    const f = yigindi();
+    if (p < t.length) throw new Error("Ortiqcha belgi: " + (t[p].k === 'son' ? t[p].v : t[p].v || t[p].k));
+    return f;
+  }
+
+  function hisob(s, v = {}) { return tahlil(s)(v); }
+  return { tahlil, hisob };
+})();
+
+
+// Javobni tekshirish (saytda ham, sinovda ham ishlatiladi). null — tekshirilmaydi (bo'sh yoki o'zi baholaydi).
+const TEKSHIRUV = (() => {
+  const I = (typeof IFODA !== 'undefined') ? IFODA : require('./ifoda.js');
+  const teng = (a, b, tol = 1e-6) => (a === Infinity && b === Infinity) || (a === -Infinity && b === -Infinity) ||
+    (isFinite(a) && isFinite(b) && Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)));
+  const normal = s => String(s).toLowerCase().replace(/[‘’ʻʼ`]/g, "'").replace(/\s+/g, '');
+  const bosh = s => /^(∅|\{\}|bo'?sh|empty|yo'?q|-|)$/i.test(normal(s));
+  const toza = s => String(s).replace(/[−–]/g, '-').replace(/∞/g, 'inf').replace(/\+inf/g, 'inf').replace(/\s+/g, '');
+  function intervallar(s) {
+    s = toza(s);
+    if (bosh(s)) return [];
+    if (/^(r|ℝ|\(-inf,inf\))$/i.test(s)) return [{ a: -Infinity, b: Infinity, ay: false, by: false }];
+    return s.split(/[U∪u]/).map(q => {
+      const m = q.match(/^([\[\(])(.+),(.+)([\]\)])$/);
+      if (!m) throw new Error("Interval ko'rinishi: (a,b), [a,b] yoki (a,b)U(c,d)");
+      return { a: I.hisob(m[2]), b: I.hisob(m[3]), ay: m[1] === '[', by: m[4] === ']' };
+    }).sort((x, y) => x.a - y.a);
+  }
+  function sonlar(s, tartib) {
+    s = toza(s);
+    if (bosh(s)) return [];
+    const q = (s.includes(';') ? s.split(';') : s.split(',')).filter(Boolean).map(x => I.hisob(x));
+    return tartib ? q : q.sort((a, b) => a - b);
+  }
+  function variantlar(chk) {
+    if (!chk || !chk.vars) return [{}];
+    const k = Object.keys(chk.vars);
+    return chk.vars[k[0]].map((_, i) => Object.fromEntries(k.map(n => [n, chk.vars[n][i]])));
+  }
+  function tekshir(m, javob) {
+    const [, , t, ans, , chk] = m;
+    if (t === 'O') return null;
+    javob = String(javob == null ? '' : javob).trim();
+    if (!javob) return null;
+    if (t === 'C' || t === 'M') return normal(javob) === normal(ans);
+    if (t === 'I') {
+      const U = intervallar(javob), A = intervallar(ans);
+      return U.length === A.length && U.every((u, i) => teng(u.a, A[i].a) && teng(u.b, A[i].b) &&
+        (!(chk && chk.b) || ((!isFinite(u.a) || u.ay === A[i].ay) && (!isFinite(u.b) || u.by === A[i].by))));
+    }
+    if (t === 'N' || t === 'Q') {
+      const U = sonlar(javob, t === 'Q'), A = sonlar(ans, t === 'Q');
+      return U.length === A.length && U.every((u, i) => teng(u, A[i]));
+    }
+    const U = I.tahlil(javob), A = I.tahlil(ans);
+    if (t === 'F') {
+      const v = (chk && chk.v) || 'x', pts = (chk && chk.pts) || [0.3, 0.7, 1.2, 1.7], f = I.tahlil(chk.f);
+      return pts.every(p => { const h = 1e-5; const d = (U({ [v]: p + h }) - U({ [v]: p - h })) / (2 * h); return teng(d, f({ [v]: p }), 1e-4); });
+    }
+    if (t === 'S') return [1, 2, 3, 4, 5].every(n => teng(U({ n }), A({ n }), 1e-9));
+    if (t === 'E' || t === 'D') {
+      const v = (chk && chk.v) || 'x', pts = (chk && chk.pts) || [0.3, 0.7, 1.2];
+      return variantlar(chk).every(o => pts.every(p => teng(U({ ...o, [v]: p }), A({ ...o, [v]: p }), 1e-6)));
+    }
+    return variantlar(chk).every(o => teng(U(o), A(o), 1e-6));
+  }
+  return { tekshir, intervallar, sonlar, variantlar, teng };
+})();
+
+
+const FANLAR = [{"id":"calc","qisqa":"Matematika","nom":"Calculus for Chemistry","kod":"MATH20","belgi":"∫","yakuniy":"CLO4–CLO8, bahoning 40%","izoh":"0 dan tayyorlanish: 1-mavzudan boshlab ketma-ket boring. Yakuniy imtihon 7–15-mavzularni qamraydi (CLO4–CLO8), lekin ular 1–6-mavzularga tayanadi.","darslik":"Stewart, Calculus: Early Transcendentals, 9-nashr","darslikQisqa":"Stewart","yangiIzoh":"Bu mavzu sillabusda bor, lekin uning materiali Classroom'ga hali joylanmagan. Darslikdan o'qing.","hwYoqIzoh":"Bu mavzu bo'yicha uy vazifasi hali berilmagan. Darslikdagi mashqlarni yeching.","mavzular":[{"n":1,"uz":"Sonli to'plamlar va funksiyalar","en":"Number Sets and Functions","hafta":"1-2","clo":"CLO1","yak":false,"hw":1,"L":"L1","T":"T1","vEN":["djT6-YamHaA","How To Find The Domain of a Function","The Organic Chemistry Tutor"],"vUZ":["g3mvGQ4TLL8","Funksiya tushunchasi (1-dars)","Oliy Ta'limda Matematika"],"st":"1.1–1.5","yangi":false},{"n":2,"uz":"Sonli ketma-ketlik limiti","en":"Limit of a Numerical Sequence","hafta":"1-2","clo":"CLO1","yak":false,"hw":2,"L":"L2","T":"T2","vEN":["XdkoTb8PEG0","Converging and Diverging Sequences Using Limits","The Organic Chemistry Tutor"],"vUZ":["YBHN0Seyzso","Sonlar ketma-ketligi va uning limiti (1-dars)","Oliy Ta'limda Matematika"],"st":"11.1","yangi":false},{"n":3,"uz":"Funksiya limiti va uzluksizlik","en":"Limit of a Function and Continuity","hafta":"3","clo":"CLO2","yak":false,"hw":3,"L":"L3","T":"T3","vEN":["9brk313DjV8","Limits and Continuity","The Organic Chemistry Tutor"],"vUZ":["AS51ygRv-ME","Funksiya limiti (1-dars)","Oliy Ta'limda Matematika"],"st":"2.1–2.8","yangi":false},{"n":4,"uz":"Hosila va differensial","en":"Derivative and Differential","hafta":"4","clo":"CLO3","yak":false,"hw":4,"L":"L4","T":"T4","vEN":["5yfh5cf4-0w","Calculus 1 - Derivatives","The Organic Chemistry Tutor"],"vUZ":["eNiwzfL_Ds8","Funksiyaning hosilasi (1-dars)","Oliy Ta'limda Matematika"],"st":"3.1–3.10","yangi":false},{"n":5,"uz":"Hosilaning tatbiqlari","en":"Applications of Derivatives","hafta":"5","clo":"CLO3","yak":false,"hw":5,"L":"L5","T":"T5","vEN":["V239IIoGVT8","Relative Extrema, First Derivative Test","The Organic Chemistry Tutor"],"vUZ":["lZoUO-FZQwk","Differensial hisobning ba'zi tadbiqlari (1-dars)","Oliy Ta'limda Matematika"],"st":"4.1–4.9","yangi":false},{"n":6,"uz":"Funksiyani to'liq tekshirish. Lopital qoidasi","en":"Complete Analysis of a Function. L'Hospital's Rule","hafta":"6","clo":"CLO3","yak":false,"hw":6,"L":"L6","T":"T6","vEN":["thEnl_gCjXA","L'Hospital's Rule: Indeterminate Forms","The Organic Chemistry Tutor"],"vUZ":["eIGJNDybETI","Lopital qoidalari (Jamolova Feruza)","Oliy Ta'limda Matematika"],"st":"4.4, 4.5","yangi":false},{"n":7,"uz":"Aniqmas integral. Ratsional funksiyalar","en":"Indefinite Integral. Rational Functions","hafta":"7","clo":"CLO4","yak":true,"hw":7,"L":"L7","T":"T7","vEN":["6rXByMcuAyI","Integration By Partial Fractions","The Organic Chemistry Tutor"],"vUZ":["IY2YyDPGCeY","Aniqmas integral (1-dars) Jamolova Feruza","Oliy Ta'limda Matematika"],"st":"4.9, 5.5, 7.4","yangi":false},{"n":8,"uz":"Irratsional va trigonometrik integrallar","en":"Integrals of Irrational and Trig Functions","hafta":"9","clo":"CLO4","yak":true,"hw":8,"L":"L8","T":"T8","vEN":["3pXALn2ovIE","Trigonometric Integrals","The Organic Chemistry Tutor"],"vUZ":["xqFOtBjSADs","Ba'zi irratsional va trigonometrik funksiyalarni integrallash","O'zbekiston Milliy Universiteti Jizzax filiali"],"st":"7.2, 7.5","yangi":false},{"n":9,"uz":"Aniq integral va uning tatbiqlari","en":"Definite Integral and Applications","hafta":"10","clo":"CLO5","yak":true,"hw":9,"L":"L9","T":"T9","vEN":["kgg5Rspf1Js","Area Between Two Curves","The Organic Chemistry Tutor"],"vUZ":["2dJZjUBUbHk","Aniq integral (1-dars) Jamolova Feruza","Oliy Ta'limda Matematika"],"st":"5.2–5.5, 6.1, 6.5","yangi":false},{"n":10,"uz":"Sonli qatorlar","en":"Numerical Series","hafta":"11","clo":"CLO6","yak":true,"hw":10,"L":"L10","T":"T10","vEN":["zg9N2gAf6a4","Convergence and Divergence - Introduction to Series","The Organic Chemistry Tutor"],"vUZ":["xG7DtBcaU-M","Sonli qatorlar 1-qism","Oliy Ta'limda Matematika"],"st":"11.1–11.2","yangi":false},{"n":11,"uz":"Musbat hadli qatorlar alomatlari","en":"Convergence Tests for Positive Series","hafta":"12","clo":"CLO6","yak":true,"hw":null,"vEN":["0YeON4p0ogw","Geometric Series, P-Series, Ratio Test, Root Test, Integral Test","The Organic Chemistry Tutor"],"vUZ":["h3r4Me1F2H4","Sonli qatorlar 2-qism","Oliy Ta'limda Matematika"],"st":"11.3–11.6","yangi":true},{"n":12,"uz":"Darajali qatorlar. Teylor va Makloren","en":"Power Series. Taylor and Maclaurin","hafta":"12","clo":"CLO6","yak":true,"hw":null,"vEN":["LDBnS4c7YbA","Taylor Series and Maclaurin Series","The Organic Chemistry Tutor"],"vUZ":["p_RHqSiztwQ","Teylor va Makloren qatorlari","Matematikadan video darsliklar"],"st":"11.8–11.10","yangi":true},{"n":13,"uz":"Ko'p o'zgaruvchili funksiya. Xususiy hosilalar","en":"Functions of Several Variables. Partial Derivatives","hafta":"13","clo":"CLO7","yak":true,"hw":null,"vEN":["JAf_aSIJryg","Partial Derivatives - Multivariable Calculus","The Organic Chemistry Tutor"],"vUZ":["mLVYbBkCtr0","Ko'p o'zgaruvchili funksiya 1-qism","Oliy Ta'limda Matematika"],"st":"14.1–14.3","yangi":true},{"n":14,"uz":"Ko'p o'zgaruvchili funksiya ekstremumlari","en":"Extrema of Multivariable Functions","hafta":"14","clo":"CLO7","yak":true,"hw":null,"vEN":["UID893EosM8","Local Extrema, Critical Points & Saddle Points","The Organic Chemistry Tutor"],"vUZ":["3dLcS11Kcg8","Ko'p o'zgaruvchili funksiya 3-qism","Oliy Ta'limda Matematika"],"st":"14.7","yangi":true},{"n":15,"uz":"Karrali integrallar","en":"Multiple Integrals","hafta":"15","clo":"CLO8","yak":true,"hw":null,"vEN":["BJ_0FURo9RE","Double Integrals","The Organic Chemistry Tutor"],"vUZ":["OuE2VqDm9Zo","Ikki karrali integrallar va ularning tadbiqlari","Matematikadan video darsliklar"],"st":"15.1–15.3","yangi":true}],"fayl":{"L1":"19IHjFBDzPzuj_FUZa0c5Pcf7rAxWd6gr","T1":"18g9eYgFkhV_XyvQPuBxobMloxX2E3-Bm","L2":"1YFGPgPKyQ_09bgMdOD-2MEaDzXSTGw0O","T2":"1K8Id3Clm4D1tFpq8Ams4GZTIAGuyLvLq","L3":"1jIaiO_0ks3u67W8K5z1L5wvmSBqfy47X","T3":"1wY_oQq5RLugSdG4ZO-QeLXOqxEa-bEan","L4":"1EHI_bKDv8y3kWbAyGEna1Z1YpqRrCvp-","T4":"1Ft2GQTBQICUaOxYzh0L7aYhq56k3vrTT","L5":"1DFyodHSFQNf6bG0RxaFM-b7gP9EENu7k","T5":"1Vh0tikCUSp_PyQ9FJpJRDjKwg1QP6GJ3","L6":"1o99fNzNIIaTtP8cZgNkV_UQWrqdiMAhJ","T6":"1aZ4kFRELPra2tbanecMpsIJYjYC0rgFk","L7":"1CWAuDlAEzUAVGVRnsS2bYc1_m3fiO0qW","T7":"1vQchHhYMLhLXG8TjhQnCK0hUOM862OmZ","L8":"1KPtVZ6WRQgL6f3fZ-JKVdPdTY1Xj9Nn4","T8":"17Q1rrHulgWYr-B1ua9cEha92KM-_bhTf","L9":"1iD6_S74eE6-dml0IPSor5o379mi97EzB","T9":"1BPOcuauaHyCamvcIlJltXt53IGFEqIfU","L10":"1R3kgnmwVDywA2Na7YDKULBp4CC9R_34U","T10":"121rCd6OapDuPuWrGTNyhX1UT-KHKL0Kz","HW6":"1glXV48tsUUauoHWRJizK3V9-qF9Qb4BU","HW7":"1uvqr8rudJrvBgaVV9qnjLeAdwVOAYEKO","HW8":"1CvaAgVRo5DQyOmcX7cVYyz9rIPxWg7cX","HW9":"1XcZ4utJEpW7e7QfwfASrtl5QziL3pJNY","HW10":"1mhy_Iukwa8BxQFdoTF9yDv4u_94cHdsr","Textbook":"1OcKn9Sk1BvsmWeOEzqo7a-XXsdXiOjTE","Syllabus":"14RTgedj2-sqA3shjjZe661JYW4Cz6t2C","classwork":"https://classroom.google.com/u/0/w/ODI2Mjk4NjY3NTU3/t/all"},"uy":[{"id":"hw1","nom":"Homework 1","mavzu":1,"sarlavha":"Sonli to'plamlar va funksiyalar","vaqt":120,"izoh":"Intervalni (-3,7), [2,3], (-inf,1)U(4,inf) ko'rinishida yozing; bo'sh to'plam — ∅ yoki {}. Sonlar to'plami: 1;2;3. Ifoda: 3x+2, sqrt(x).","bolimlar":[{"nom":"Problem 1. Sonlar","masalalar":[["P1.1","-7,\\ 0,\\ \\tfrac58,\\ \\sqrt{16},\\ \\sqrt{10},\\ \\pi\\ \\text{— natural, butun, ratsional, irratsional, haqiqiy?}","O","−7: butun, ratsional, haqiqiy; 0: butun, ratsional, haqiqiy; 5/8: ratsional, haqiqiy; √16 = 4: natural, butun, ratsional, haqiqiy; √10 va π: irratsional, haqiqiy","Ildizdan chiqadigan son (\\(\\sqrt{16}=4\\)) ratsional. \\(\\sqrt{10}\\) va \\(\\pi\\) cheksiz davriy bo'lmagan kasr."],["P1.2","\\sqrt{25},\\ \\sqrt{12},\\ \\tfrac{\\sqrt{49}}{3},\\ 0.272727\\ldots,\\ \\pi-2","O","√25 = 5 — ratsional; √12 = 2√3 — irratsional; √49/3 = 7/3 — ratsional; 0,(27) = 3/11 — ratsional; π − 2 — irratsional","Davriy kasr har doim ratsional: \\(0.(27)=\\frac{27}{99}=\\frac3{11}\\)."],["P1.3","\\sqrt2\\cdot\\sqrt8,\\quad \\sqrt{18}-\\sqrt8,\\quad \\dfrac{\\sqrt{36}}{\\sqrt4}","O","√2·√8 = 4 — ratsional; √18 − √8 = √2 — irratsional; √36/√4 = 3 — ratsional","\\(\\sqrt{18}=3\\sqrt2,\\ \\sqrt8=2\\sqrt2\\)."],["P1.4","|x-2|<5\\ \\text{— interval ko'rinishida}","I","(-3,7)","\\(-5<x-2<5\\Rightarrow -3<x<7\\).",{"b":1}]]},{"nom":"Problem 2. A ∪ B, A ∩ B, A \\ B, B \\ A","masalalar":[["2.1a","A=[-3,4],\\ B=(1,7):\\quad A\\cup B","I","[-3,7)","Ikkala oraliqni birlashtiramiz.",{"b":1}],["2.1b","A\\cap B","I","(1,4]","Umumiy qism.",{"b":1}],["2.1c","A\\setminus B","I","[-3,1]","1 soni B ga kirmaydi, shuning uchun A\\B ga kiradi.",{"b":1}],["2.1d","B\\setminus A","I","(4,7)","4 soni A ga kiradi.",{"b":1}],["2.2a","A=\\{1,2,3,4,5,6\\},\\ B=\\{2,4,6,8,10\\}:\\quad A\\cup B","N","1;2;3;4;5;6;8;10","Barcha elementlar bir martadan."],["2.2b","A\\cap B","N","2;4;6","Ikkalasida ham bor elementlar."],["2.2c","A\\setminus B","N","1;3;5","A da bor, B da yo'q."],["2.2d","B\\setminus A","N","8;10","B da bor, A da yo'q."],["2.3a","A=\\{x: x^2-5x+6\\le0\\},\\ B=\\{x: 2x^2-5x<0\\}:\\ A\\cup B","I","(0,3]","\\(A=[2,3]\\), \\(B=(0,\\tfrac52)\\).",{"b":1}],["2.3b","A\\cap B","I","[2,5/2)","\\([2,3]\\cap(0,\\tfrac52)\\).",{"b":1}],["2.3c","A\\setminus B","I","[5/2,3]","\\(\\tfrac52\\) B ga kirmaydi.",{"b":1}],["2.3d","B\\setminus A","I","(0,2)","2 soni A ga kiradi.",{"b":1}],["2.4a","A=\\{x: |x|+|x-1|\\le3\\},\\ B=\\{x: x^2-5|x|+6<0\\}:\\ A\\cup B","I","(-3,-2)U[-1,3)","\\(A=[-1,2]\\), \\(B: 2<|x|<3\\Rightarrow(-3,-2)\\cup(2,3)\\).",{"b":1}],["2.4b","A\\cap B","I","∅","2 soni B ga kirmaydi, demak kesishma bo'sh.",{"b":1}],["2.4c","A\\setminus B","I","[-1,2]","A va B umumiy nuqtaga ega emas.",{"b":1}],["2.4d","B\\setminus A","I","(-3,-2)U(2,3)","B to'liq A dan tashqarida.",{"b":1}],["2.5a","A=\\{x: 1<|x-3|\\le2\\},\\ B=\\{x: 2|x|<3\\}:\\ A\\cup B","I","(-3/2,2)U(4,5]","\\(A=[1,2)\\cup(4,5]\\), \\(B=(-\\tfrac32,\\tfrac32)\\).",{"b":1}],["2.5b","A\\cap B","I","[1,3/2)","Umumiy qism.",{"b":1}],["2.5c","A\\setminus B","I","[3/2,2)U(4,5]","\\(\\tfrac32\\) B ga kirmaydi.",{"b":1}],["2.5d","B\\setminus A","I","(-3/2,1)","1 soni A ga kiradi.",{"b":1}]]},{"nom":"Problem 3. Funksiyalar","masalalar":[["3.1","f(x)=x^2-1:\\ f(-2),f(-1),f(0),f(1),f(2)","Q","3;0;-1;0;3","Qiymatlarni qo'yamiz; grafik — uchi \\((0,-1)\\) bo'lgan parabola."],["3.2","x:0,1,2,3,4;\\ f(x):3,5,7,9,11.\\ f(x)=?","E","2x+3","Har qadamda 2 ga oshadi, \\(f(0)=3\\).",{"pts":[0,1,2.5]}],["3.3a","x:1..5;\\ f:4,7,10,13,16.\\ f(2)=?","L","7","Jadvaldan."],["3.3b","f(5)=?","L","16","Jadvaldan."],["3.3c","f(x)\\ \\text{formulasi}","E","3x+1","Qadam 3, \\(f(1)=4\\).",{"pts":[1,2,3.5]}],["3.3d","\\text{Aniqlanish va qiymatlar sohasi}","O","D = {1, 2, 3, 4, 5}, E = {4, 7, 10, 13, 16}","Jadvalda faqat shu qiymatlar berilgan."],["3.4","f(x)=|x-2|:\\ f(0),f(2),f(5)","Q","2;0;3","Soha: \\(\\mathbb R\\), qiymatlar sohasi \\([0,\\infty)\\)."],["3.5","x:1,2,2,3,4;\\ y:5,6,8,9,10.\\ \\text{Bu funksiyami?}","M","Yo'q","\\(x=2\\) ga ikki xil qiymat (6 va 8) mos keladi.",{"opt":["Ha","Yo'q"]}],["3.6a","f(0)=2,f(1)=5,f(2)=8,f(3)=11,\\ f\\ \\text{chiziqli}.\\ f(x)=?","E","3x+2","Burchak koeffitsienti 3, \\(f(0)=2\\).",{"pts":[0,1,4]}],["3.6b","f(10)=?","L","32","\\(3\\cdot10+2\\)."]]},{"nom":"Problem 4. Aniqlanish sohasi (interval ko'rinishida)","masalalar":[["4.1","f(x)=\\sqrt{2x+1}-\\sqrt{x+1}","I","[-1/2,inf)","\\(2x+1\\ge0\\) va \\(x+1\\ge0\\).",{"b":1}],["4.2","f(x)=\\lg(1-x^2)","I","(-1,1)","\\(1-x^2>0\\).",{"b":1}],["4.3","f(x)=3-2\\cos x","I","(-inf,inf)","Kosinus hamma joyda aniqlangan.",{"b":1}],["4.4","f(x)=\\sqrt{-\\log_6(x-x^2)}","I","(0,1)","\\(x-x^2>0\\); \\(x-x^2\\le\\frac14<1\\), demak \\(-\\log_6\\ge0\\) har doim.",{"b":1}],["4.5","f(x)=5x-2^{x+1}","I","(-inf,inf)","Ko'rsatkichli funksiya hamma joyda aniqlangan.",{"b":1}],["4.6","f(x)=\\tan\\sqrt{16-x^2}","I","[-4,-sqrt(16-pi^2/4))U(-sqrt(16-pi^2/4),sqrt(16-pi^2/4))U(sqrt(16-pi^2/4),4]","\\(|x|\\le4\\) va \\(\\sqrt{16-x^2}\\ne\\frac\\pi2\\), ya'ni \\(x\\ne\\pm\\sqrt{16-\\pi^2/4}\\approx\\pm3.674\\).",{"b":1}],["4.7","f(x)=\\arcsin x+\\sqrt{\\dots}\\ \\text{(PDF da)}","O","arcsin uchun −1 ≤ x ≤ 1, ildiz ostidagi kasr ≥ 0 va maxraj ≠ 0 — ikkala shartni kesishtiring","Ildiz ostidagi ifoda PDF yozuvidan aniq o'qilmadi; shartni Classroom'dagi PDF dan qarang."],["4.8","f(x)=|x|-2","I","(-inf,inf)","Modul hamma joyda aniqlangan.",{"b":1}],["4.9","f(x)=\\sqrt{\\dfrac{1}{|x|-2|x-1|}}","I","(2/3,2)","\\(|x|>2|x-1|\\Rightarrow 3x^2-8x+4<0\\Rightarrow \\frac23<x<2\\).",{"b":1}],["4.10","f(x)=\\sqrt{\\cos x}","O","[−π/2 + 2πk; π/2 + 2πk], k ∈ Z","\\(\\cos x\\ge0\\)."],["4.11","f(x)=\\ln(\\cos x)","O","(−π/2 + 2πk; π/2 + 2πk), k ∈ Z","\\(\\cos x>0\\)."],["4.12","f(x)=\\arccos(3-x)","I","[2,4]","\\(-1\\le3-x\\le1\\).",{"b":1}],["4.13","f(x)=3\\sqrt{\\dfrac{x}{1-|x|}}","I","(-inf,-1)U[0,1)","\\(\\frac{x}{1-|x|}\\ge0\\): \\(x\\ge0\\) da \\(|x|<1\\), \\(x<0\\) da \\(|x|>1\\).",{"b":1}],["4.14","f(x)=\\sqrt{x^2-|x|-2}","I","(-inf,-2]U[2,inf)","\\((|x|-2)(|x|+1)\\ge0\\Rightarrow|x|\\ge2\\).",{"b":1}],["4.15","f(x)=\\log_{x+1}(x^2-3x+2)","I","(-1,0)U(0,1)U(2,inf)","Asos: \\(x+1>0,\\ x+1\\ne1\\); argument: \\((x-1)(x-2)>0\\).",{"b":1}]]},{"nom":"Problem 5. Kompozitsiya (ifodani soddalashtirib yozing)","masalalar":[["5.1a","f=x^2,\\ g=\\sqrt x:\\quad f\\circ g","E","x","\\((\\sqrt x)^2=x,\\ x\\ge0\\).",{"pts":[0.5,2,3]}],["5.1b","g\\circ f","E","|x|","\\(\\sqrt{x^2}=|x|\\).",{"pts":[-2,0.5,3]}],["5.2a","f=g=\\sqrt{1-x^2}:\\quad f\\circ g","E","|x|","\\(\\sqrt{1-(1-x^2)}=|x|,\\ |x|\\le1\\).",{"pts":[-0.6,0.3,0.8]}],["5.2b","g\\circ f","E","|x|","Xuddi shunday.",{"pts":[-0.6,0.3,0.8]}],["5.3a","f=x^5,\\ g=x+5:\\quad f\\circ g","E","(x+5)^5","\\(f(g(x))\\).",{"pts":[-1,0.5,1]}],["5.3b","g\\circ f","E","x^5+5","\\(g(f(x))\\).",{"pts":[-1,0.5,1]}],["5.4a","f=e^x,\\ g=\\ln x:\\quad f\\circ g","E","x","\\(e^{\\ln x}=x,\\ x>0\\).",{"pts":[0.5,2,3]}],["5.4b","g\\circ f","E","x","\\(\\ln e^x=x\\).",{"pts":[-1,0.5,2]}],["5.5a","f=x,\\ g=1+x^2:\\quad f\\circ g","E","1+x^2","\\(f(g(x))=g(x)\\).",{"pts":[-1,0.5,2]}],["5.5b","g\\circ f","E","1+x^2","\\(g(x)\\).",{"pts":[-1,0.5,2]}],["5.6a","f=\\ln(x^2),\\ g=\\sin x:\\quad f\\circ g","E","ln(sin(x)^2)","\\(\\ln(\\sin^2x)\\).",{"pts":[0.5,1,2]}],["5.6b","g\\circ f","E","sin(ln(x^2))","\\(\\sin(\\ln x^2)\\).",{"pts":[0.5,1.5,2]}]]},{"nom":"Problem 6–9","masalalar":[["6","\\text{f va g grafiklari bo'yicha savollar (a)–(h)}","O","Grafik Classroom'dagi PDF da (Problem 6)","Grafikdan qiymatlarni o'qing: \\(f(x)\\le g(x)\\) — f ning grafigi g nikidan pastda bo'lgan joylar."],["7.1","f(x)=1-x^2,\\ x\\ge0.\\ f^{-1}(x)=?","E","sqrt(1-x)","\\(y=1-x^2\\Rightarrow x=\\sqrt{1-y}\\).",{"pts":[0.2,0.5,0.9]}],["7.2","g(x)=x^2-2x,\\ x\\ge1.\\ g^{-1}(x)=?","E","1+sqrt(1+x)","\\(y=(x-1)^2-1\\).",{"pts":[0,1,3]}],["7.3","g(x)=2+\\sqrt{x+1}.\\ g^{-1}(x)=?","E","(x-2)^2-1","\\(x\\ge2\\).",{"pts":[2.5,3,4]}],["7.4","h(x)=\\dfrac{6-3x}{5x+7}.\\ h^{-1}(x)=?","E","(6-7x)/(5x+3)","\\(y(5x+7)=6-3x\\Rightarrow x=\\frac{6-7y}{5y+3}\\).",{"pts":[0,1,2]}],["7.5","y=e^{1-x}.\\ y^{-1}=?","E","1-ln(x)","\\(x=1-\\ln y\\).",{"pts":[0.5,2,3]}],["7.6","y=3\\ln(x-2).\\ y^{-1}=?","E","2+e^(x/3)","\\(x=2+e^{y/3}\\).",{"pts":[-1,0.5,2]}],["7.7","y=(2+\\sqrt[3]{x})^5.\\ y^{-1}=?","E","(x^(1/5)-2)^3","\\(\\sqrt[3]x=y^{1/5}-2\\).",{"pts":[40,100,300]}],["7.8","y=\\dfrac{1-e^{-x}}{1+e^{-x}}.\\ y^{-1}=?","E","ln((1+x)/(1-x))","\\(e^{-x}=\\frac{1-y}{1+y}\\).",{"pts":[-0.5,0.2,0.7]}],["8.1","f(x)=2x^5-3x^2+2","M","Hech biri","\\(f(-x)\\ne\\pm f(x)\\).",{"opt":["Juft","Toq","Hech biri"]}],["8.2","f(x)=x^3-x^7","M","Toq","\\(f(-x)=-f(x)\\).",{"opt":["Juft","Toq","Hech biri"]}],["8.3","f(x)=e^{-x^2}","M","Juft","\\(f(-x)=f(x)\\).",{"opt":["Juft","Toq","Hech biri"]}],["8.4","f(x)=1+\\sin x","M","Hech biri","\\(1-\\sin x\\ne\\pm(1+\\sin x)\\).",{"opt":["Juft","Toq","Hech biri"]}],["8.5","f(x)=1-\\cos2x","M","Juft","Kosinus juft.",{"opt":["Juft","Toq","Hech biri"]}],["8.6","f(x)=(x+1)^2","M","Hech biri","\\((1-x)^2\\ne(x+1)^2\\).",{"opt":["Juft","Toq","Hech biri"]}],["9","f(x)=2^x+4^x.\\ f^{-1}(6)=?","L","1","\\(2^1+4^1=6\\)."]]}]},{"id":"hw2","nom":"Homework 2","mavzu":2,"sarlavha":"Sonli ketma-ketliklar va ularning limiti","vaqt":120,"izoh":"Hadlarni nuqtali vergul bilan yozing: 2/5; 3/7; 4/9; 5/11. Limit cheksiz bo'lsa inf yoki -inf.","bolimlar":[{"nom":"Problem 1.1 Dastlabki to'rtta had","masalalar":[["a","a_n=2n^2-3","Q","-1;5;15;29","\\(n=1,2,3,4\\) ni qo'yamiz."],["b","a_n=\\dfrac{n+1}{2n+3}","Q","2/5;3/7;4/9;5/11","\\(n=1,2,3,4\\)."],["c","a_n=(-1)^{n+1}(n+2)","Q","3;-4;5;-6","Ishora navbatlashadi."],["d","a_n=\\dfrac{(-1)^n}{n^2}","Q","-1;1/4;-1/9;1/16","Ishora navbatlashadi."],["e","a_n=\\dfrac{3^n}{n+1}","Q","3/2;3;27/4;81/5","\\(\\frac32,\\frac93,\\frac{27}4,\\frac{81}5\\)."],["f","a_n=1+\\dfrac2n","Q","3;2;5/3;3/2","\\(n=1,2,3,4\\)."],["g","a_n=\\dfrac{n^2-1}{n^2+1}","Q","0;3/5;4/5;15/17","\\(n=1,2,3,4\\)."],["h","a_n=\\cos\\dfrac{n\\pi}{2}","Q","0;-1;0;1","\\(\\cos\\frac\\pi2,\\cos\\pi,\\cos\\frac{3\\pi}2,\\cos2\\pi\\)."],["i","a_n=\\dfrac{(-2)^n}{n!}","Q","-2;2;-4/3;2/3","\\(-2,\\frac42,-\\frac86,\\frac{16}{24}\\)."],["j","a_n=\\left(1+\\dfrac1n\\right)^n","Q","2;9/4;64/27;625/256","\\(2,\\ (\\frac32)^2,\\ (\\frac43)^3,\\ (\\frac54)^4\\)."]]},{"nom":"Problem 1.2 O'suvchi yoki kamayuvchi","masalalar":[["2a","x_n=\\dfrac{3^n}{n!}","O","n ≥ 2 dan kamayuvchi (x₁ = 3, x₂ = x₃ = 4,5, keyin kamayadi)","\\(\\frac{x_{n+1}}{x_n}=\\frac{3}{n+1}\\le1\\) da \\(n\\ge2\\)."],["2b","x_1=1,\\ x_{n+1}=1-\\dfrac{1}{4x_n}","M","Kamayuvchi","\\(1,\\frac34,\\frac23,\\frac58,\\dots\\to\\frac12\\).",{"opt":["O'suvchi","Kamayuvchi"]}],["2c","x_{n+1}=\\tfrac12\\left(x_n+\\tfrac{a}{x_n}\\right),\\ x_1>0","O","n ≥ 2 dan kamayuvchi va √a ga intiladi","O'rta arifmetik ≥ o'rta geometrik: \\(x_n\\ge\\sqrt a\\), shuning uchun \\(x_{n+1}-x_n=\\frac{a-x_n^2}{2x_n}\\le0\\)."],["2d","x_{n+1}=x_n(2-x_n),\\ 0<x_n<1","M","O'suvchi","\\(x_{n+1}-x_n=x_n(1-x_n)>0\\).",{"opt":["O'suvchi","Kamayuvchi"]}]]},{"nom":"Problem 2. Limitlar","masalalar":[["a","\\lim\\dfrac n2","L","inf","Cheksiz o'sadi."],["b","\\lim\\dfrac1n","L","0","Maxraj cheksiz o'sadi."],["c","\\lim\\dfrac{n+2}{2n+1}","L","1/2","Bosh hadlar nisbati."],["d","\\lim\\dfrac{2n^2(n-2)}{(1-3n)(2+n^2)}","L","-2/3","\\(\\frac{2n^3}{-3n^3}\\)."],["e","\\lim\\dfrac{1+3+\\dots+(2n-1)}{2+4+\\dots+2n}","L","1","\\(\\frac{n^2}{n(n+1)}\\)."],["f","\\lim\\dfrac{1+2+\\dots+n}{n^2}","L","1/2","\\(\\frac{n(n+1)}{2n^2}\\)."],["g","\\lim\\dfrac{(n+1)!}{n!-(n+1)!}","L","-1","\\(n!\\) ga bo'lamiz: \\(\\frac{n+1}{1-(n+1)}=\\frac{n+1}{-n}\\)."],["h","\\lim(-2n^5+3n^2-10)","L","-inf","Bosh had \\(-2n^5\\)."],["i","\\lim\\left(3n^4-\\sqrt[3]{n^3+4n}\\right)","L","inf","Bosh had \\(3n^4\\)."],["j","\\lim\\dfrac{3-8n}{n+2}","L","-8","Bosh hadlar nisbati."],["k","\\lim\\dfrac{4n^2}{-n+2}","L","-inf","Surat darajasi katta, ishora manfiy."],["l","\\lim\\dfrac{7n+2n^3}{7n^2-n-1}","L","inf","Surat darajasi katta."],["m","\\lim\\dfrac{-3n^2+4n}{4n^3-n+2}","L","0","Maxraj darajasi katta."],["n","\\lim\\dfrac{(n+3)(2n-1)}{(n-3)^2}","L","2","\\(\\frac{2n^2}{n^2}\\)."],["o","\\lim\\dfrac{3n+2}{\\sqrt{16n^4+6n^3-2}}","L","0","Maxraj \\(\\approx4n^2\\)."],["p","\\lim\\sqrt{\\dfrac{9+n^2}{4n^2}}","L","1/2","\\(\\sqrt{\\frac14}\\)."],["q","\\lim\\sqrt{\\dfrac{4n+1}{n}}","L","2","\\(\\sqrt4\\)."],["r","\\lim\\left(\\sqrt{n^2+n+1}-\\sqrt{n^2-1}\\right)","L","1/2","Qo'shmasiga ko'paytiramiz: \\(\\frac{n+2}{\\sqrt{\\dots}+\\sqrt{\\dots}}\\to\\frac{n}{2n}\\)."],["s","\\lim n\\left(\\sqrt{n^4+n+1}-\\sqrt{n^4+1}\\right)","L","1/2","\\(\\frac{n\\cdot n}{2n^2}\\)."],["t","\\lim\\dfrac{(n+1)^{13}+(n+2)^{10}}{(n-1)^{13}+1}","L","1","Bosh hadlar \\(n^{13}\\)."],["u","\\lim\\dfrac{n^3+2n+\\cos n}{2n+\\sin n}","L","inf","Surat \\(\\sim n^3\\), maxraj \\(\\sim2n\\)."],["v","\\lim\\dfrac{a^n}{1+a^n},\\ a\\ge0","O","0 (agar 0 ≤ a < 1), 1/2 (agar a = 1), 1 (agar a > 1)","\\(a<1\\) da \\(a^n\\to0\\); \\(a>1\\) da \\(a^n\\) ga bo'lamiz."],["w","\\lim\\dfrac{a^n+3b^n}{5a^n+7b^n}","O","1/5 (a > b), 3/7 (a < b), 1/3 (a = b)","Kattasining darajasiga bo'lamiz."]]},{"nom":"Problem 3. Yuqori (limsup) va quyi (liminf) limitlar","masalalar":[["1↑","x_n=\\dfrac{1+(-1)^n}{2}:\\ \\overline{\\lim}","L","1","Hadlar \\(0,1,0,1,\\dots\\)"],["1↓","\\underline{\\lim}","L","0","Hadlar \\(0,1,0,1,\\dots\\)"],["2↑","x_n=n^{(-1)^n}:\\ \\overline{\\lim}","L","inf","Juft \\(n\\) da \\(x_n=n\\to\\infty\\)."],["2↓","\\underline{\\lim}","L","0","Toq \\(n\\) da \\(x_n=\\frac1n\\to0\\)."],["3↑","x_n=\\dfrac{(-1)^n}{n}+\\dfrac{1+(-1)^n}{2}:\\ \\overline{\\lim}","L","1","Juft \\(n\\): \\(\\to1\\)."],["3↓","\\underline{\\lim}","L","0","Toq \\(n\\): \\(\\to0\\)."],["4↑","x_n=1+\\dfrac{n}{n+1}\\cos^2\\dfrac{n\\pi}{2}:\\ \\overline{\\lim}","L","2","Juft \\(n\\): \\(\\cos^2=1\\)."],["4↓","\\underline{\\lim}","L","1","Toq \\(n\\): \\(\\cos^2=0\\)."],["5↑","x_n=1+2(-1)^{n+1}+3(-1)^{\\frac{n(n-1)}{2}}:\\ \\overline{\\lim}","L","6","Davr 4: \\(6,-4,0,2,\\dots\\)"],["5↓","\\underline{\\lim}","L","-4","Davr 4: \\(6,-4,0,2,\\dots\\)"],["6↑","x_n=\\dfrac{n-1}{n+1}\\cos\\dfrac{2n\\pi}{3}:\\ \\overline{\\lim}","L","1","\\(\\cos\\frac{2n\\pi}3\\in\\{-\\frac12,-\\frac12,1\\}\\)."],["6↓","\\underline{\\lim}","L","-1/2","\\(\\cos\\frac{2n\\pi}3\\in\\{-\\frac12,-\\frac12,1\\}\\)."],["7↑","x_n=\\left(1+\\dfrac1n\\right)^n(-1)^n+\\sin\\dfrac{n\\pi}{4}:\\ \\overline{\\lim}","L","e+1","Juft \\(n\\): \\(e+\\sin\\frac{n\\pi}4\\), eng kattasi \\(e+1\\)."],["7↓","\\underline{\\lim}","L","-e-sqrt(2)/2","Toq \\(n\\): \\(-e+\\sin\\frac{n\\pi}4\\), eng kichigi \\(-e-\\frac{\\sqrt2}2\\)."]]}]},{"id":"hw4","nom":"Homework 4","mavzu":4,"sarlavha":"Hosila va differensial","vaqt":150,"izoh":"y′ ni ifoda ko'rinishida yozing: 2x*cos(x^2), e^x(1+x). Tekshiruv sonli usulda — har qanday to'g'ri soddalashtirilgan ko'rinish qabul qilinadi.","bolimlar":[{"nom":"Problem 1. y′ ni hisoblang","masalalar":[["1","y=(x^2+x^3)^4","D","4(x^2+x^3)^3(2x+3x^2)","Murakkab funksiya hosilasi.",{"y":"(x^2+x^3)^4"}],["2","y=\\dfrac{1}{\\sqrt x}-\\dfrac{1}{\\sqrt[5]{x^3}}","D","-1/2x^(-3/2)+3/5x^(-8/5)","\\(y=x^{-1/2}-x^{-3/5}\\).",{"y":"x^(-1/2)-x^(-3/5)"}],["3","y=\\dfrac{x^2-x+2}{\\sqrt x}","D","3/2x^(1/2)-1/2x^(-1/2)-x^(-3/2)","\\(y=x^{3/2}-x^{1/2}+2x^{-1/2}\\).",{"y":"(x^2-x+2)/sqrt(x)"}],["4","y=\\dfrac{\\tan x}{1+\\cos x}","D","(sec(x)^2(1+cos(x))+tan(x)sin(x))/(1+cos(x))^2","Bo'linma hosilasi.",{"y":"tan(x)/(1+cos(x))"}],["5","y=x^2\\sin(\\pi x)","D","2x sin(pi x)+pi x^2 cos(pi x)","Ko'paytma hosilasi.",{"y":"x^2 sin(pi x)"}],["6","y=x\\cos^{-1}x","D","arccos(x)-x/sqrt(1-x^2)","\\((\\arccos x)'=-\\frac1{\\sqrt{1-x^2}}\\).",{"y":"x arccos(x)","pts":[0.2,0.5,-0.3]}],["7","y=\\dfrac{x^4-1}{x^4+1}","D","8x^3/(x^4+1)^2","Bo'linma hosilasi.",{"y":"(x^4-1)/(x^4+1)"}],["8","y=\\ln(x\\ln x)","D","1/x+1/(x ln(x))","\\(\\ln x+\\ln\\ln x\\).",{"y":"ln(x ln(x))","pts":[1.5,2,3]}],["9","y=e^{mx}\\cos(nx)","D","e^(m x)(m cos(n x)-n sin(n x))","Ko'paytma va murakkab funksiya.",{"y":"e^(m x) cos(n x)","vars":{"m":[2,-1],"n":[3,0.5]}}],["10","y=\\sqrt x\\cos\\sqrt x","D","cos(sqrt(x))/(2sqrt(x))-sin(sqrt(x))/2","\\(\\frac{1}{2\\sqrt x}\\cos\\sqrt x-\\sqrt x\\sin\\sqrt x\\cdot\\frac{1}{2\\sqrt x}\\).",{"y":"sqrt(x) cos(sqrt(x))"}],["11","y=(\\arcsin2x)^2","D","4arcsin(2x)/sqrt(1-4x^2)","\\(2\\arcsin2x\\cdot\\frac{2}{\\sqrt{1-4x^2}}\\).",{"y":"arcsin(2x)^2","pts":[0.1,0.3,-0.2]}],["12","y=\\dfrac{e^{1/x}}{x^2}","D","-e^(1/x)(1+2x)/x^4","\\(e^{1/x}\\left(-\\frac1{x^4}-\\frac2{x^3}\\right)\\).",{"y":"e^(1/x)/x^2"}],["13","y=\\ln(\\sec x)","D","tan(x)","\\(\\frac{\\sec x\\tan x}{\\sec x}\\).",{"y":"ln(sec(x))"}],["14","y=\\left(\\dfrac{u-1}{u^2+u+1}\\right)^4","D","4(u-1)^3(2+2u-u^2)/(u^2+u+1)^5","Ichki hosila: \\(\\frac{-u^2+2u+2}{(u^2+u+1)^2}\\). O'zgaruvchi: \\(u\\).",{"y":"((u-1)/(u^2+u+1))^4","v":"u"}],["15","y=\\sqrt{\\arctan x}","D","1/(2sqrt(arctan(x))(1+x^2))","Murakkab funksiya.",{"y":"sqrt(arctan(x))"}],["16","y=\\cot\\left(\\dfrac{1}{\\sin x}\\right)","D","csc(csc(x))^2 csc(x) cot(x)","\\(-\\csc^2(\\csc x)\\cdot(-\\csc x\\cot x)\\).",{"y":"cot(1/sin(x))","pts":[0.7,1,1.3]}],["17","y=\\tan\\left(\\dfrac{t}{1+t^2}\\right)","D","sec(t/(1+t^2))^2(1-t^2)/(1+t^2)^2","O'zgaruvchi: \\(t\\).",{"y":"tan(t/(1+t^2))","v":"t"}],["18","y=e^{x\\sec x}","D","e^(x sec(x))(sec(x)+x sec(x)tan(x))","Daraja ko'rsatkichining hosilasi.",{"y":"e^(x sec(x))"}],["19","y=3^{x\\ln x}","D","3^(x ln(x)) ln(3)(ln(x)+1)","\\((a^u)'=a^u\\ln a\\cdot u'\\).",{"y":"3^(x ln(x))","pts":[0.5,1.5,2]}],["20","y=\\sec(1+x^2)","D","2x sec(1+x^2)tan(1+x^2)","Murakkab funksiya.",{"y":"sec(1+x^2)","pts":[0.2,0.5,0.7]}],["21","y=(1-x^{-1})^{-1}","D","-1/(x-1)^2","\\(y=\\frac{x}{x-1}\\).",{"y":"(1-1/x)^(-1)","pts":[2,3,0.5]}],["22","y=\\dfrac{1}{\\sqrt[3]{x+\\sqrt x}}","D","-1/3(x+sqrt(x))^(-4/3)(1+1/(2sqrt(x)))","\\(y=(x+\\sqrt x)^{-1/3}\\).",{"y":"(x+sqrt(x))^(-1/3)"}],["23","y=\\sqrt{\\sin\\sqrt x}","D","cos(sqrt(x))/(4sqrt(x)sqrt(sin(sqrt(x))))","Uch qavatli murakkab funksiya.",{"y":"sqrt(sin(sqrt(x)))"}],["24","y=\\log_5(1+2x)","D","2/((1+2x)ln(5))","\\((\\log_a u)'=\\frac{u'}{u\\ln a}\\).",{"y":"ln(1+2x)/ln(5)"}],["25","y=(\\cos x)^x","D","cos(x)^x(ln(cos(x))-x tan(x))","Logarifmik differensiallash.",{"y":"cos(x)^x","pts":[0.3,0.7,1]}],["26","y=\\ln(\\sin x)-\\tfrac12\\sin^2x","D","cot(x)-sin(x)cos(x)","\\(\\frac{\\cos x}{\\sin x}-\\sin x\\cos x\\).",{"y":"ln(sin(x))-sin(x)^2/2"}],["27","y=\\dfrac{(x^2+1)^4}{(2x+1)^3(3x-1)^5}","D","(x^2+1)^4/((2x+1)^3(3x-1)^5)(8x/(x^2+1)-6/(2x+1)-15/(3x-1))","Logarifmik differensiallash.",{"y":"(x^2+1)^4/((2x+1)^3(3x-1)^5)","pts":[1,1.5,2]}],["28","y=x\\tan^{-1}(4x)","D","arctan(4x)+4x/(1+16x^2)","Ko'paytma hosilasi.",{"y":"x arctan(4x)"}],["29","y=e^{\\cos x}+\\cos(e^x)","D","-sin(x)e^(cos(x))-e^x sin(e^x)","Har bir qo'shiluvchi alohida.",{"y":"e^(cos(x))+cos(e^x)"}],["30","y=\\ln|\\sec5x+\\tan5x|","D","5sec(5x)","\\(\\frac{5\\sec5x\\tan5x+5\\sec^25x}{\\sec5x+\\tan5x}=5\\sec5x\\).",{"y":"ln|sec(5x)+tan(5x)|","pts":[0.1,0.2,0.25]}],["31","y=10^{\\tan(\\pi t)}","D","10^(tan(pi t)) ln(10) pi sec(pi t)^2","O'zgaruvchi: \\(t\\) (asl masalada \\(\\theta\\)).",{"y":"10^(tan(pi t))","v":"t","pts":[0.05,0.1,0.2]}],["32","y=\\cot(3x^2+5)","D","-6x csc(3x^2+5)^2","\\((\\cot u)'=-\\csc^2u\\cdot u'\\).",{"y":"cot(3x^2+5)","pts":[0.2,0.4,0.5]}],["33","y=\\sqrt{t\\ln(t^4)}","D","(ln(t^4)+4)/(2sqrt(t ln(t^4)))","O'zgaruvchi: \\(t\\).",{"y":"sqrt(t ln(t^4))","v":"t","pts":[1.5,2,3]}],["34","y=\\sin\\left(\\tan\\sqrt{1+x^3}\\right)","D","cos(tan(sqrt(1+x^3)))sec(sqrt(1+x^3))^2*3x^2/(2sqrt(1+x^3))","To'rt qavatli murakkab funksiya.",{"y":"sin(tan(sqrt(1+x^3)))","pts":[0.1,0.3,0.4]}],["35","y=x\\sec^{-1}x","D","arcsec(x)+1/sqrt(x^2-1)","\\(x>1\\) da \\((\\operatorname{arcsec}x)'=\\frac{1}{x\\sqrt{x^2-1}}\\).",{"y":"x arccos(1/x)","pts":[1.5,2,3]}],["36","y=5\\arctan\\dfrac1x","D","-5/(1+x^2)","\\(5\\cdot\\frac{1}{1+1/x^2}\\cdot\\left(-\\frac1{x^2}\\right)\\).",{"y":"5arctan(1/x)"}],["37","y=\\sin^{-1}(\\cos t),\\ 0<t<\\pi","D","-1","\\(\\arcsin(\\cos t)=\\frac\\pi2-t\\). O'zgaruvchi: \\(t\\).",{"y":"arcsin(cos(t))","v":"t","pts":[0.5,1,2]}],["38","y=x\\tan^{-1}x-\\tfrac12\\ln(1+x^2)","D","arctan(x)","\\(\\arctan x+\\frac{x}{1+x^2}-\\frac{x}{1+x^2}\\).",{"y":"x arctan(x)-ln(1+x^2)/2"}],["39","y=\\ln(\\arcsin x^2)","D","2x/(sqrt(1-x^4)arcsin(x^2))","Murakkab funksiya.",{"y":"ln(arcsin(x^2))","pts":[0.3,0.5,0.8]}],["40","y=\\tan^2(\\sin t)","D","2tan(sin(t))sec(sin(t))^2cos(t)","O'zgaruvchi: \\(t\\).",{"y":"tan(sin(t))^2","v":"t"}],["41","y=\\dfrac{\\sqrt{x+1}(2-x)^5}{(x+3)^7}","D","sqrt(x+1)(2-x)^5/(x+3)^7(1/(2(x+1))-5/(2-x)-7/(x+3))","Logarifmik differensiallash.",{"y":"sqrt(x+1)(2-x)^5/(x+3)^7","pts":[0,0.5,1]}],["42","y=\\dfrac{(x+a)^4}{x^4+a^4}","D","4a(x+a)^3(a^3-x^3)/(x^4+a^4)^2","Asl masalada \\(\\lambda\\); bu yerda \\(a\\) deb yozing.",{"y":"(x+a)^4/(x^4+a^4)","vars":{"a":[1,2]}}],["43","y=x\\sinh(x^2)","D","sinh(x^2)+2x^2cosh(x^2)","Ko'paytma hosilasi.",{"y":"x sinh(x^2)"}],["44","y=\\dfrac{\\sin(mx)}{x}","D","(m x cos(m x)-sin(m x))/x^2","Bo'linma hosilasi.",{"y":"sin(m x)/x","vars":{"m":[2,3]}}],["45","y=\\ln(\\cosh3x)","D","3tanh(3x)","\\(\\frac{3\\sinh3x}{\\cosh3x}\\).",{"y":"ln(cosh(3x))"}],["46","y=\\ln\\left|\\dfrac{x^2-4}{2x+5}\\right|","D","2x/(x^2-4)-2/(2x+5)","\\(\\ln|x^2-4|-\\ln|2x+5|\\).",{"y":"ln|(x^2-4)/(2x+5)|"}],["47","y=\\cosh^{-1}(\\sinh x)","D","cosh(x)/sqrt(sinh(x)^2-1)","\\((\\operatorname{arcosh}u)'=\\frac{u'}{\\sqrt{u^2-1}}\\).",{"y":"acosh(sinh(x))","pts":[1,1.5,2]}],["48","y=x\\tanh^{-1}\\sqrt x","D","atanh(sqrt(x))+sqrt(x)/(2(1-x))","\\((\\operatorname{artanh}u)'=\\frac{u'}{1-u^2}\\).",{"y":"x atanh(sqrt(x))","pts":[0.2,0.5,0.7]}],["49","y=\\cos\\left(e^{\\sqrt{\\ln3x}}\\right)","D","-sin(e^(sqrt(ln(3x))))e^(sqrt(ln(3x)))/(2x sqrt(ln(3x)))","Uch qavatli murakkab funksiya.",{"y":"cos(e^(sqrt(ln(3x))))","pts":[1,2,3]}],["50","y=\\sin^2\\left(\\cos\\sqrt{\\sin\\pi x}\\right)","D","-pi sin(2cos(sqrt(sin(pi x))))sin(sqrt(sin(pi x)))cos(pi x)/(2sqrt(sin(pi x)))","\\(2\\sin C\\cos C\\cdot(-\\sin\\sqrt s)\\cdot\\frac{\\pi\\cos\\pi x}{2\\sqrt s}\\).",{"y":"sin(cos(sqrt(sin(pi x))))^2","pts":[0.2,0.3,0.4]}]]},{"nom":"Problem 2. Ikkinchi tartibli hosila y″","masalalar":[["2.1","y=x\\sqrt{1+x^2}","D","(2x^3+3x)/(1+x^2)^(3/2)","\\(y'=\\frac{1+2x^2}{\\sqrt{1+x^2}}\\).",{"y":"x sqrt(1+x^2)","k":2}],["2.2","y=\\dfrac{\\arcsin x}{\\sqrt{1-x^2}}","D","3x/(1-x^2)^2+arcsin(x)(1+2x^2)/(1-x^2)^(5/2)","Ikki marta bo'linma hosilasi.",{"y":"arcsin(x)/sqrt(1-x^2)","k":2,"pts":[0.2,0.4,-0.3]}],["2.3","y=x\\ln x","D","1/x","\\(y'=\\ln x+1\\).",{"y":"x ln(x)","k":2}],["2.4","y=e^{-x^2}","D","(4x^2-2)e^(-x^2)","\\(y'=-2xe^{-x^2}\\).",{"y":"e^(-x^2)","k":2}],["2.5","y=\\tan^3x","D","6tan(x)sec(x)^4+6tan(x)^3sec(x)^2","\\(y'=3\\tan^2x\\sec^2x\\).",{"y":"tan(x)^3","k":2}],["2.6","y=\\sin(\\ln x)+\\cos(\\ln x)","D","-2cos(ln(x))/x^2","\\(y'=\\frac{\\cos\\ln x-\\sin\\ln x}{x}\\).",{"y":"sin(ln(x))+cos(ln(x))","k":2}],["2.7","y=(1+x^2)\\arctan x","D","2arctan(x)+2x/(1+x^2)","\\(y'=2x\\arctan x+1\\).",{"y":"(1+x^2)arctan(x)","k":2}],["2.8","y=e^{\\sqrt x}","D","e^(sqrt(x))(sqrt(x)-1)/(4x^(3/2))","\\(y'=\\frac{e^{\\sqrt x}}{2\\sqrt x}\\).",{"y":"e^(sqrt(x))","k":2}],["2.9","y=e^{\\sin x}\\cos(\\sin x)","D","e^(sin(x))(-sin(x)(cos(sin(x))-sin(sin(x)))-2cos(x)^2 sin(sin(x)))","\\(u=\\sin x\\): \\(\\frac{d^2y}{du^2}=-2e^u\\sin u\\).",{"y":"e^(sin(x))cos(sin(x))","k":2}],["2.10","y=\\cos^2x","D","-2cos(2x)","\\(y=\\frac{1+\\cos2x}2\\).",{"y":"cos(x)^2","k":2}],["2.11","y=\\sinh^2x+\\cosh^2x","D","4cosh(2x)","\\(y=\\cosh2x\\).",{"y":"sinh(x)^2+cosh(x)^2","k":2}],["2.12","y=x^x","D","x^x((ln(x)+1)^2+1/x)","\\(y'=x^x(\\ln x+1)\\).",{"y":"x^x","k":2,"pts":[0.5,1.5,2]}],["2.13","y=x\\left(\\cos(\\ln x)+\\sin(\\ln x)\\right)","D","-2sin(ln(x))/x","\\(y'=2\\cos(\\ln x)\\).",{"y":"x(cos(ln(x))+sin(ln(x)))","k":2}]]},{"nom":"Problem 3. h′ ni f′ va g′ orqali ifodalang","masalalar":[["3.1","h=\\dfrac{f g}{f+g}","O","h′ = (f′g² + g′f²)/(f + g)²","\\(\\frac{(f'g+fg')(f+g)-fg(f'+g')}{(f+g)^2}\\)."],["3.2","h=\\sqrt{\\dfrac{f}{g}}","O","h′ = (f′g − fg′)/(2g²·√(f/g))","\\(\\frac{1}{2\\sqrt{f/g}}\\cdot\\frac{f'g-fg'}{g^2}\\)."],["3.3","h=f\\big(g(\\sin4x)\\big)","O","h′ = f′(g(sin 4x)) · g′(sin 4x) · 4cos 4x","Zanjir qoidasi uch marta."]]}]},{"id":"hw5","nom":"Homework 5","mavzu":5,"sarlavha":"Hosilaning tatbiqlari: monotonlik, botiqlik, egilish nuqtalari","vaqt":150,"izoh":"Oraliqlarni (-inf,1)U(4,inf) ko'rinishida yozing (ochiq/yopiq qavs farqi tekshirilmaydi). Egilish nuqtalarining x qiymatlarini nuqtali vergul bilan: -sqrt(3); 0; sqrt(3). Yo'q bo'lsa — ∅.","bolimlar":[{"nom":"Problem 1. O'sish va kamayish oraliqlari","masalalar":[["1.1↑","f=2x^3-15x^2+24x-5:\\ \\text{o'sish}","I","(-inf,1)U(4,inf)","\\(f'=6(x-1)(x-4)\\)."],["1.1↓","\\text{kamayish}","I","(1,4)","\\(f'<0\\) oraliq."],["1.2↑","f=x^3-6x^2-135x:\\ \\text{o'sish}","I","(-inf,-5)U(9,inf)","\\(f'=3(x-9)(x+5)\\)."],["1.2↓","\\text{kamayish}","I","(-5,9)","\\(f'<0\\)."],["1.3↑","f=6x^4-16x^3+1:\\ \\text{o'sish}","I","(2,inf)","\\(f'=24x^2(x-2)\\)."],["1.3↓","\\text{kamayish}","I","(-inf,2)","\\(x=0\\) da ishora o'zgarmaydi."],["1.4↑","f=x^{2/3}(x-3):\\ \\text{o'sish}","I","(-inf,0)U(6/5,inf)","\\(f'=\\frac{5x-6}{3\\sqrt[3]x}\\)."],["1.4↓","\\text{kamayish}","I","(0,6/5)","\\(f'<0\\)."],["1.5↑","f=\\dfrac{x^2-24}{x-5}:\\ \\text{o'sish}","I","(-inf,4)U(6,inf)","\\(f'=\\frac{(x-4)(x-6)}{(x-5)^2}\\)."],["1.5↓","\\text{kamayish}","I","(4,5)U(5,6)","\\(x=5\\) aniqlanmagan."],["1.6↑","f=x+\\dfrac4{x^2}:\\ \\text{o'sish}","I","(-inf,0)U(2,inf)","\\(f'=\\frac{x^3-8}{x^3}\\)."],["1.6↓","\\text{kamayish}","I","(0,2)","\\(f'<0\\)."],["1.7↑","f=\\sin x+\\cos x,\\ [0,2\\pi]:\\ \\text{o'sish}","I","[0,pi/4)U(5pi/4,2pi]","\\(f'=\\cos x-\\sin x\\)."],["1.7↓","\\text{kamayish}","I","(pi/4,5pi/4)","\\(\\cos x<\\sin x\\)."],["1.8↑","f=x^4e^{-x}:\\ \\text{o'sish}","I","(0,4)","\\(f'=x^3(4-x)e^{-x}\\)."],["1.8↓","\\text{kamayish}","I","(-inf,0)U(4,inf)","\\(f'<0\\)."]]},{"nom":"Problem 2. Botiqlik (∪), qavariqlik (∩), egilish nuqtalari","masalalar":[["2.1∪","f=x^3-3x^2-9x+4:\\ f''>0","I","(1,inf)","\\(f''=6x-6\\)."],["2.1∩","f''<0","I","(-inf,1)","\\(f''<0\\)."],["2.1•","\\text{egilish nuqtalari } (x)","N","1","\\(f''\\) ishorasini almashtiradi."],["2.2∪","f=2x^3-9x^2+12x-3:\\ f''>0","I","(3/2,inf)","\\(f''=12x-18\\)."],["2.2∩","f''<0","I","(-inf,3/2)","\\(f''<0\\)."],["2.2•","\\text{egilish nuqtalari}","N","3/2","\\(x=\\frac32\\)."],["2.3∪","f=\\sin^2x-\\cos2x,\\ [0,\\pi]:\\ f''>0","I","[0,pi/4)U(3pi/4,pi]","\\(f=\\frac12-\\frac32\\cos2x,\\ f''=6\\cos2x\\)."],["2.3∩","f''<0","I","(pi/4,3pi/4)","\\(\\cos2x<0\\)."],["2.3•","\\text{egilish nuqtalari}","N","pi/4;3pi/4","\\(\\cos2x=0\\)."],["2.4∪","f=\\ln(2+\\sin x),\\ [0,2\\pi]:\\ f''>0","I","(7pi/6,11pi/6)","\\(f''=-\\frac{2\\sin x+1}{(2+\\sin x)^2}\\)."],["2.4∩","f''<0","I","[0,7pi/6)U(11pi/6,2pi]","\\(\\sin x>-\\frac12\\)."],["2.4•","\\text{egilish nuqtalari}","N","7pi/6;11pi/6","\\(\\sin x=-\\frac12\\)."],["2.5∪","f=\\ln(x^2+5):\\ f''>0","I","(-sqrt(5),sqrt(5))","\\(f''=\\frac{10-2x^2}{(x^2+5)^2}\\)."],["2.5∩","f''<0","I","(-inf,-sqrt(5))U(sqrt(5),inf)","\\(x^2>5\\)."],["2.5•","\\text{egilish nuqtalari}","N","-sqrt(5);sqrt(5)","\\(x=\\pm\\sqrt5\\)."],["2.6∪","f=\\dfrac{e^x}{e^x+2}:\\ f''>0","I","(-inf,ln(2))","\\(f''=\\frac{2e^x(2-e^x)}{(e^x+2)^3}\\)."],["2.6∩","f''<0","I","(ln(2),inf)","\\(e^x>2\\)."],["2.6•","\\text{egilish nuqtalari}","N","ln(2)","\\(x=\\ln2\\)."]]},{"nom":"Problem 3. To'liq tahlil: monotonlik va botiqlik","masalalar":[["3.1↑","f=x^4-2x^2+3:\\ \\text{o'sish}","I","(-1,0)U(1,inf)","\\(f'=4x(x-1)(x+1)\\)."],["3.1↓","\\text{kamayish}","I","(-inf,-1)U(0,1)","\\(f'<0\\)."],["3.1∪","f''>0","I","(-inf,-1/sqrt(3))U(1/sqrt(3),inf)","\\(f''=12x^2-4\\)."],["3.1∩","f''<0","I","(-1/sqrt(3),1/sqrt(3))","\\(x^2<\\frac13\\)."],["3.1•","\\text{egilish nuqtalari}","N","-1/sqrt(3);1/sqrt(3)","\\(x=\\pm\\frac1{\\sqrt3}\\)."],["3.2↑","f=\\dfrac{x}{x^2+1}:\\ \\text{o'sish}","I","(-1,1)","\\(f'=\\frac{1-x^2}{(x^2+1)^2}\\)."],["3.2↓","\\text{kamayish}","I","(-inf,-1)U(1,inf)","\\(f'<0\\)."],["3.2∪","f''>0","I","(-sqrt(3),0)U(sqrt(3),inf)","\\(f''=\\frac{2x(x^2-3)}{(x^2+1)^3}\\)."],["3.2∩","f''<0","I","(-inf,-sqrt(3))U(0,sqrt(3))","\\(f''<0\\)."],["3.2•","\\text{egilish nuqtalari}","N","-sqrt(3);0;sqrt(3)","\\(f''=0\\) va ishora almashadi."],["3.3↑","f=x^2-x-\\ln x:\\ \\text{o'sish}","I","(1,inf)","\\(f'=\\frac{(2x+1)(x-1)}{x},\\ x>0\\)."],["3.3↓","\\text{kamayish}","I","(0,1)","\\(f'<0\\)."],["3.3∪","f''>0","I","(0,inf)","\\(f''=2+\\frac1{x^2}>0\\)."],["3.3∩","f''<0","I","∅","Hech qayerda."],["3.3•","\\text{egilish nuqtalari}","N","∅","Yo'q."],["3.4↑","f=x^2\\ln x:\\ \\text{o'sish}","I","(e^(-1/2),inf)","\\(f'=x(2\\ln x+1)\\)."],["3.4↓","\\text{kamayish}","I","(0,e^(-1/2))","\\(\\ln x<-\\frac12\\)."],["3.4∪","f''>0","I","(e^(-3/2),inf)","\\(f''=2\\ln x+3\\)."],["3.4∩","f''<0","I","(0,e^(-3/2))","\\(\\ln x<-\\frac32\\)."],["3.4•","\\text{egilish nuqtalari}","N","e^(-3/2)","\\(x=e^{-3/2}\\)."],["3.5↑","f=xe^{2x}:\\ \\text{o'sish}","I","(-1/2,inf)","\\(f'=e^{2x}(1+2x)\\)."],["3.5↓","\\text{kamayish}","I","(-inf,-1/2)","\\(f'<0\\)."],["3.5∪","f''>0","I","(-1,inf)","\\(f''=4e^{2x}(1+x)\\)."],["3.5∩","f''<0","I","(-inf,-1)","\\(x<-1\\)."],["3.5•","\\text{egilish nuqtalari}","N","-1","\\(x=-1\\)."],["3.6↑","f=\\cos^2x-2\\sin x,\\ [0,2\\pi]:\\ \\text{o'sish}","I","(pi/2,3pi/2)","\\(f'=-2\\cos x(\\sin x+1)\\)."],["3.6↓","\\text{kamayish}","I","[0,pi/2)U(3pi/2,2pi]","\\(\\cos x>0\\)."],["3.6∪","f''>0","I","(pi/6,5pi/6)","\\(f''=2(2\\sin x-1)(\\sin x+1)\\)."],["3.6∩","f''<0","I","[0,pi/6)U(5pi/6,2pi]","\\(\\sin x<\\frac12\\) (\\(\\frac{3\\pi}2\\) da \\(f''=0\\), lekin ishora o'zgarmaydi)."],["3.6•","\\text{egilish nuqtalari}","N","pi/6;5pi/6","\\(\\sin x=\\frac12\\)."]]}]},{"id":"hw6","nom":"Homework 6","mavzu":6,"sarlavha":"Lopital qoidasi bilan limitlar","vaqt":120,"izoh":"Javobni son yoki ifoda ko'rinishida yozing: 1/3, -2, pi, e^-2, ln(a)/6. Cheksiz bo'lsa inf yozing.","bolimlar":[{"nom":"Problem 1. Lopital qoidalaridan foydalanib limitni toping","masalalar":[["1","\\lim_{x\\to0}\\dfrac{x\\cot x-1}{x^2}","L","-1/3","\\(x\\cot x\\approx 1-\\frac{x^2}{3}\\), shuning uchun surat \\(\\approx -\\frac{x^2}{3}\\).",{"lim":"(x*cot(x)-1)/x^2","at":0}],["2","\\lim_{x\\to0}\\dfrac{3\\tan4x-12\\tan x}{3\\sin4x-12\\sin x}","L","-2","Teylor: surat \\(\\approx 60x^3\\), maxraj \\(\\approx -30x^3\\).",{"lim":"(3tan(4x)-12tan(x))/(3sin(4x)-12sin(x))","at":0}],["3","\\lim_{x\\to\\pi/4}\\dfrac{\\sqrt[3]{\\tan x}-1}{2\\sin^2x-1}","L","1/3","Lopital: \\(\\frac{\\frac13\\tan^{-2/3}x\\sec^2x}{2\\sin2x}=\\frac{2/3}{2}\\).",{"lim":"(cbrt(tan(x))-1)/(2sin(x)^2-1)","at":0.7853981633974483}],["4","\\lim_{x\\to0}\\dfrac{x(e^x+1)-2(e^x-1)}{x^3}","L","1/6","\\(e^x\\) ni yoysak, surat \\(\\approx \\frac{x^3}{6}\\).",{"lim":"(x*(e^x+1)-2(e^x-1))/x^3","at":0,"h":0.01}],["5","\\lim_{x\\to0}\\dfrac{1-\\cos x^2}{x^2\\sin x^2}","L","1/2","\\(1-\\cos x^2\\approx \\frac{x^4}{2}\\), maxraj \\(\\approx x^4\\).",{"lim":"(1-cos(x^2))/(x^2 sin(x^2))","at":0,"h":0.03}],["6","\\lim_{x\\to0}\\dfrac{a^x-a^{\\sin x}}{x^3},\\ (a>0)","L","ln(a)/6","\\(a^{\\sin x}(a^{x-\\sin x}-1)\\approx \\ln a\\,(x-\\sin x)\\approx \\ln a\\cdot\\frac{x^3}{6}\\).",{"lim":"(a^x-a^(sin(x)))/x^3","at":0,"h":0.01,"vars":{"a":[2,5]}}],["7","\\lim_{x\\to0}\\dfrac{\\arcsin 2x-2\\arcsin x}{x^2}","L","0","Surat \\(\\approx x^3\\), shuning uchun \\(x^3/x^2\\to0\\).",{"lim":"(arcsin(2x)-2arcsin(x))/x^2","at":0}],["8","\\lim_{x\\to0^+}\\arctan 2x\\cdot\\ln x","L","0","\\(\\arctan2x\\sim2x\\) va \\(x\\ln x\\to0\\).",{"lim":"arctan(2x) ln(x)","at":0,"dir":1}],["9","\\lim_{x\\to0}\\dfrac{x^2\\sin x}{\\sin x-x}","L","-6","\\(\\sin x-x\\approx-\\frac{x^3}{6}\\), surat \\(\\approx x^3\\).",{"lim":"x^2 sin(x)/(sin(x)-x)","at":0}],["10","\\lim_{x\\to1}\\dfrac{x^a-1}{x^b-1},\\ b\\ne0","L","a/b","Lopital: \\(\\frac{a x^{a-1}}{b x^{b-1}}\\to\\frac ab\\).",{"lim":"(x^a-1)/(x^b-1)","at":1,"vars":{"a":[2,3],"b":[5,7]}}],["11","\\lim_{x\\to\\infty}\\dfrac{e^{-x}}{\\frac{\\pi}{2}-\\arctan x}","L","0","Lopital: \\(\\frac{-e^{-x}}{-1/(1+x^2)}=(1+x^2)e^{-x}\\to0\\).",{"lim":"e^(-x)/(pi/2-arctan(x))","at":null}],["12","\\lim_{x\\to0}\\dfrac{\\cos x-1+\\frac12x^2}{x^4}","L","1/24","\\(\\cos x=1-\\frac{x^2}{2}+\\frac{x^4}{24}-\\dots\\)",{"lim":"(cos(x)-1+x^2/2)/x^4","at":0,"h":0.05}],["13","\\lim_{x\\to0}\\dfrac{x-\\sin x}{x\\sin(x^2)}","L","1/6","\\(x-\\sin x\\approx\\frac{x^3}{6}\\), maxraj \\(\\approx x^3\\).",{"lim":"(x-sin(x))/(x sin(x^2))","at":0,"h":0.01}],["14","\\lim_{x\\to\\infty}x\\sin\\dfrac{\\pi}{x}","L","pi","\\(t=\\frac1x\\): \\(\\frac{\\sin\\pi t}{t}\\to\\pi\\).",{"lim":"x sin(pi/x)","at":null}],["15","\\lim_{x\\to\\infty}\\sqrt{x}\\,e^{-x/2}","L","0","Ko'rsatkichli funksiya darajali funksiyadan tez o'sadi.",{"lim":"sqrt(x) e^(-x/2)","at":null}],["16","\\lim_{x\\to0}\\sin5x\\,\\csc3x","L","5/3","\\(\\frac{\\sin5x}{\\sin3x}\\to\\frac{5}{3}\\).",{"lim":"sin(5x)/sin(3x)","at":0}],["17","\\lim_{x\\to-\\infty}x\\ln\\left(1-\\dfrac1x\\right)","L","-1","\\(\\ln(1-\\frac1x)\\approx-\\frac1x\\).",{"lim":"x ln(1-1/x)","at":null}],["18","\\lim_{x\\to\\infty}x^3e^{-x^2}","L","0","\\(e^{x^2}\\) har qanday darajadan tez o'sadi.",{"lim":"x^3 e^(-x^2)","at":null}],["19","\\lim_{x\\to\\infty}x^{3/2}\\sin\\dfrac1x","L","inf","\\(\\sin\\frac1x\\approx\\frac1x\\), demak ifoda \\(\\approx\\sqrt x\\to\\infty\\).",{"lim":"x^(3/2) sin(1/x)","at":null}],["20","\\lim_{x\\to1^+}\\ln x\\cdot\\tan\\dfrac{\\pi x}{2}","L","-2/pi","\\(\\frac{\\ln x}{\\cot(\\pi x/2)}\\), Lopital: \\(\\frac{1/x}{-\\frac{\\pi}{2}\\csc^2(\\pi x/2)}\\to-\\frac2\\pi\\).",{"lim":"ln(x) tan(pi x/2)","at":1,"dir":1}],["21","\\lim_{x\\to(\\pi/2)^-}\\cos x\\cdot\\sec5x","L","1/5","\\(\\frac{\\cos x}{\\cos5x}\\), Lopital: \\(\\frac{-\\sin x}{-5\\sin5x}\\to\\frac15\\).",{"lim":"cos(x)/cos(5x)","at":1.5707963267948966,"dir":-1}],["22","\\lim_{x\\to1}\\left(\\dfrac{x}{x-1}-\\dfrac{1}{\\ln x}\\right)","L","1/2","Umumiy maxrajga keltirib, ikki marta Lopital.",{"lim":"x/(x-1)-1/ln(x)","at":1,"h":0.001}],["23","\\lim_{x\\to0}(\\csc x-\\cot x)","L","0","\\(\\frac{1-\\cos x}{\\sin x}=\\tan\\frac x2\\to0\\).",{"lim":"csc(x)-cot(x)","at":0}],["24","\\lim_{x\\to0^+}\\left(\\dfrac1x-\\dfrac{1}{e^x-1}\\right)","L","1/2","\\(\\frac{e^x-1-x}{x(e^x-1)}\\approx\\frac{x^2/2}{x^2}\\).",{"lim":"1/x-1/(e^x-1)","at":0,"dir":1,"h":0.001}],["25","\\lim_{x\\to0^+}\\left(\\dfrac1x-\\dfrac{1}{\\arctan x}\\right)","L","0","\\(\\frac{1}{\\arctan x}\\approx\\frac1x+\\frac x3\\).",{"lim":"1/x-1/arctan(x)","at":0,"dir":1,"h":0.001}],["26","\\lim_{x\\to0^+}\\left(\\dfrac1x-\\dfrac{1}{\\tan x}\\right)","L","0","\\(\\frac{\\tan x-x}{x\\tan x}\\approx\\frac{x^3/3}{x^2}\\to0\\).",{"lim":"1/x-1/tan(x)","at":0,"dir":1,"h":0.001}],["27","\\lim_{x\\to\\infty}(x-\\ln x)","L","inf","\\(x\\left(1-\\frac{\\ln x}{x}\\right)\\to\\infty\\).",{"lim":"x-ln(x)","at":null}],["28","\\lim_{x\\to0^+}(\\tan 2x)^x","L","1","\\(\\ln y=x\\ln\\tan2x\\to0\\), demak \\(y\\to1\\).",{"lim":"tan(2x)^x","at":0,"dir":1,"h":0.00001}],["29","\\lim_{x\\to0}(1-2x)^{1/x}","L","e^-2","Ajoyib limit: \\((1+kx)^{1/x}\\to e^k\\).",{"lim":"(1-2x)^(1/x)","at":0,"h":0.00001}],["30","\\lim_{x\\to\\infty}\\left(1+\\dfrac ax\\right)^{bx}","L","e^(ab)","\\(\\left[(1+\\frac ax)^{x/a}\\right]^{ab}\\to e^{ab}\\).",{"lim":"(1+a/x)^(b x)","at":null,"vars":{"a":[1,2],"b":[0.5,1]}}],["31","\\lim_{x\\to1^+}x^{1/(1-x)}","L","e^-1","\\(\\ln y=\\frac{\\ln x}{1-x}\\to-1\\).",{"lim":"x^(1/(1-x))","at":1,"dir":1,"h":0.000001}],["32","\\lim_{x\\to\\infty}(e^x+10x)^{1/x}","L","e","\\(\\ln y=\\frac{\\ln(e^x+10x)}{x}\\to1\\).",{"lim":"(e^x+10x)^(1/x)","at":null,"big":200}],["33","\\lim_{x\\to\\infty}x^{1/x}","L","1","\\(\\ln y=\\frac{\\ln x}{x}\\to0\\).",{"lim":"x^(1/x)","at":null}],["34","\\lim_{x\\to\\infty}x^{e^{-x}}","L","1","\\(\\ln y=e^{-x}\\ln x\\to0\\). (PDF dagi yozuv \\(x^{e^{-x}}\\) deb o'qildi.)",{"lim":"x^(e^(-x))","at":null}],["35","\\lim_{x\\to0^+}(4x+1)^{\\cot x}","L","e^4","\\(\\ln y=\\frac{\\ln(1+4x)}{\\tan x}\\to4\\).",{"lim":"(4x+1)^(cot(x))","at":0,"dir":1,"h":0.000001}]]}]},{"id":"hw7","nom":"Homework 7","mavzu":7,"sarlavha":"Aniqmas integral va ratsional funksiyalar","vaqt":120,"izoh":"Boshlang'ich funksiyani yozing (+C shart emas). Masalan: x^3/3 + 2ln|x| - e^(3x). Tekshiruv hosila orqali bajariladi, shuning uchun har qanday to'g'ri ko'rinish qabul qilinadi.","bolimlar":[{"nom":"Problem 1. Aniqmas integralni hisoblang","masalalar":[["1","\\int(4x^3-6x^2+5x-2)\\,dx","F","x^4-2x^3+5/2x^2-2x","Har bir hadni alohida: \\(\\int x^n dx=\\frac{x^{n+1}}{n+1}\\).",{"f":"4x^3-6x^2+5x-2"}],["2","\\int\\left(3\\sqrt{x}-\\dfrac{2}{x^2}+5\\right)dx","F","2x^(3/2)+2/x+5x","\\(3\\cdot\\frac23x^{3/2}\\), \\(-2\\cdot\\frac{x^{-1}}{-1}=\\frac2x\\).",{"f":"3sqrt(x)-2/x^2+5"}],["3","\\int\\left(2x^5+\\dfrac{3}{x}-4e^x\\right)dx","F","x^6/3+3ln|x|-4e^x","\\(\\int\\frac{dx}{x}=\\ln|x|\\).",{"f":"2x^5+3/x-4e^x"}],["4","\\int\\left(\\dfrac{2}{\\sqrt x}+x^{3/2}\\right)dx","F","4sqrt(x)+2/5x^(5/2)","\\(\\int x^{-1/2}dx=2\\sqrt x\\), \\(\\int x^{3/2}dx=\\frac25x^{5/2}\\).",{"f":"2/sqrt(x)+x^(3/2)"}],["5","\\int(3\\sin x-4\\cos x)\\,dx","F","-3cos(x)-4sin(x)","Jadval integrallari.",{"f":"3sin(x)-4cos(x)"}],["6","\\int\\left(\\dfrac{2}{1+x^2}+\\dfrac3x\\right)dx","F","2arctan(x)+3ln|x|","\\(\\int\\frac{dx}{1+x^2}=\\arctan x\\).",{"f":"2/(1+x^2)+3/x"}],["7","\\int 2x(x^2+3)^4\\,dx","F","(x^2+3)^5/5","\\(u=x^2+3,\\ du=2x\\,dx\\).",{"f":"2x(x^2+3)^4"}],["8","\\int\\dfrac{3x^2}{x^3+2}\\,dx","F","ln|x^3+2|","Surat maxrajning hosilasi: \\(\\int\\frac{u'}{u}=\\ln|u|\\).",{"f":"3x^2/(x^3+2)"}],["9","\\int x\\sqrt{x^2+4}\\,dx","F","(x^2+4)^(3/2)/3","\\(u=x^2+4\\): \\(\\frac12\\int\\sqrt u\\,du\\).",{"f":"x sqrt(x^2+4)"}],["10","\\int\\dfrac{x}{(x^2+1)^2}\\,dx","F","-1/(2(x^2+1))","\\(u=x^2+1\\): \\(\\frac12\\int u^{-2}du\\).",{"f":"x/(x^2+1)^2"}],["11","\\int e^{3x}\\,dx","F","e^(3x)/3","\\(\\int e^{kx}dx=\\frac{e^{kx}}{k}\\).",{"f":"e^(3x)"}],["12","\\int x^2e^{x^3}\\,dx","F","e^(x^3)/3","\\(u=x^3\\).",{"f":"x^2 e^(x^3)"}],["13","\\int\\dfrac{x^2+3x+2}{x}\\,dx","F","x^2/2+3x+2ln|x|","Hadma-had bo'lamiz: \\(x+3+\\frac2x\\).",{"f":"(x^2+3x+2)/x"}],["14","\\int\\dfrac{x^3+2x^2-x+1}{x^2}\\,dx","F","x^2/2+2x-ln|x|-1/x","\\(x+2-\\frac1x+\\frac1{x^2}\\).",{"f":"(x^3+2x^2-x+1)/x^2"}],["15","\\int\\dfrac{x^2+1}{x+1}\\,dx","F","x^2/2-x+2ln|x+1|","Bo'lish: \\(x-1+\\frac{2}{x+1}\\).",{"f":"(x^2+1)/(x+1)"}],["16","\\int\\dfrac{x^3+1}{x^2+x}\\,dx","F","x^2/2-x+ln|x|","\\(\\frac{(x+1)(x^2-x+1)}{x(x+1)}=x-1+\\frac1x\\).",{"f":"(x^3+1)/(x^2+x)"}],["17","\\int\\dfrac{dx}{(x-1)(x+2)}","F","1/3ln|x-1|-1/3ln|x+2|","\\(\\frac13\\left(\\frac1{x-1}-\\frac1{x+2}\\right)\\).",{"f":"1/((x-1)(x+2))"}],["18","\\int\\dfrac{3x+1}{(x-1)(x+2)}\\,dx","F","4/3ln|x-1|+5/3ln|x+2|","\\(\\frac{A}{x-1}+\\frac{B}{x+2}\\): \\(A=\\frac43,\\ B=\\frac53\\).",{"f":"(3x+1)/((x-1)(x+2))"}],["19","\\int\\dfrac{2x+5}{(x+1)(x+3)}\\,dx","F","3/2ln|x+1|+1/2ln|x+3|","\\(A=\\frac32,\\ B=\\frac12\\).",{"f":"(2x+5)/((x+1)(x+3))"}],["20","\\int\\dfrac{x+4}{x^2+3x+2}\\,dx","F","3ln|x+1|-2ln|x+2|","\\(x^2+3x+2=(x+1)(x+2)\\): \\(A=3,\\ B=-2\\).",{"f":"(x+4)/(x^2+3x+2)"}],["21","\\int\\dfrac{dx}{x(x-1)^2}","F","ln|x|-ln|x-1|-1/(x-1)","\\(\\frac1x-\\frac1{x-1}+\\frac1{(x-1)^2}\\).",{"f":"1/(x(x-1)^2)"}],["22","\\int\\dfrac{2x+1}{x(x+1)^2}\\,dx","F","ln|x|-ln|x+1|-1/(x+1)","\\(\\frac1x-\\frac1{x+1}+\\frac1{(x+1)^2}\\).",{"f":"(2x+1)/(x(x+1)^2)"}],["23","\\int\\dfrac{x+2}{x^2+1}\\,dx","F","1/2ln(x^2+1)+2arctan(x)","\\(\\frac{x}{x^2+1}+\\frac{2}{x^2+1}\\).",{"f":"(x+2)/(x^2+1)"}],["24","\\int\\dfrac{dx}{x^3-1}","F","1/3ln|x-1|-1/6ln(x^2+x+1)-1/sqrt(3)arctan((2x+1)/sqrt(3))","\\(\\frac{1/3}{x-1}-\\frac13\\cdot\\frac{x+2}{x^2+x+1}\\), ikkinchisida to'la kvadrat ajratiladi.",{"f":"1/(x^3-1)"}]]},{"nom":"Problem 2. Berilgan almashtirish orqali hisoblang","masalalar":[["P2.1","\\int\\cos2x\\,dx,\\quad u=2x","F","sin(2x)/2","\\(\\frac12\\int\\cos u\\,du\\).",{"f":"cos(2x)"}],["P2.2","\\int xe^{-x^2}\\,dx,\\quad u=-x^2","F","-e^(-x^2)/2","\\(du=-2x\\,dx\\).",{"f":"x e^(-x^2)"}],["P2.3","\\int x^2\\sqrt{x^3+1}\\,dx,\\quad u=x^3+1","F","2/9(x^3+1)^(3/2)","\\(\\frac13\\int\\sqrt u\\,du\\).",{"f":"x^2 sqrt(x^3+1)"}],["P2.4","\\int\\sin^2x\\cos x\\,dx,\\quad u=\\sin x","F","sin(x)^3/3","\\(\\int u^2du\\). (Asl masalada o'zgaruvchi \\(\\theta\\), bu yerda \\(x\\) deb yozing.)",{"f":"sin(x)^2 cos(x)"}],["P2.5","\\int\\dfrac{x^3}{x^4-5}\\,dx,\\quad u=x^4-5","F","1/4ln|x^4-5|","\\(\\frac14\\int\\frac{du}{u}\\).",{"f":"x^3/(x^4-5)","pts":[2,2.5,3]}],["P2.6","\\int\\dfrac{1}{x^2}\\sqrt{1+\\dfrac1x}\\,dx,\\quad u=1+\\dfrac1x","F","-2/3(1+1/x)^(3/2)","\\(du=-\\frac{dx}{x^2}\\).",{"f":"1/x^2 sqrt(1+1/x)"}],["P2.7","\\int\\dfrac{\\cos\\sqrt t}{\\sqrt t}\\,dt,\\quad u=\\sqrt t","F","2sin(sqrt(t))","\\(du=\\frac{dt}{2\\sqrt t}\\). O'zgaruvchi: \\(t\\).",{"f":"cos(sqrt(t))/sqrt(t)","v":"t"}],["P2.8","\\int z\\sqrt{z-1}\\,dz,\\quad u=z-1","F","2/5(z-1)^(5/2)+2/3(z-1)^(3/2)","\\(\\int(u+1)\\sqrt u\\,du\\). O'zgaruvchi: \\(z\\).",{"f":"z sqrt(z-1)","v":"z","pts":[1.5,2,3]}]]}]},{"id":"hw8","nom":"Homework 8","mavzu":8,"sarlavha":"Irratsional va trigonometrik funksiyalarni integrallash","vaqt":150,"izoh":"Boshlang'ich funksiyani yozing (+C shart emas). sin^3x, cos(5x), tan(x), sec(x), ln|cos x| kabi yozuvlar qabul qilinadi.","bolimlar":[{"nom":"Problem 1. Aniqmas integrallarni hisoblang","masalalar":[["1","\\int\\sqrt{x+2}\\,dx","F","2/3(x+2)^(3/2)","\\(u=x+2\\).",{"f":"sqrt(x+2)"}],["2","\\int\\dfrac{dx}{\\sqrt{3x+1}}","F","2/3sqrt(3x+1)","\\(u=3x+1\\): \\(\\frac13\\int u^{-1/2}du\\).",{"f":"1/sqrt(3x+1)"}],["3","\\int x\\sqrt{x^2+4}\\,dx","F","1/3(x^2+4)^(3/2)","\\(u=x^2+4\\).",{"f":"x sqrt(x^2+4)"}],["4","\\int\\dfrac{x}{\\sqrt{x^2+1}}\\,dx","F","sqrt(x^2+1)","\\(u=x^2+1\\).",{"f":"x/sqrt(x^2+1)"}],["5","\\int x^2\\sqrt{x^3+2}\\,dx","F","2/9(x^3+2)^(3/2)","\\(u=x^3+2\\).",{"f":"x^2 sqrt(x^3+2)"}],["6","\\int\\dfrac{x}{(x^2+3)^{3/2}}\\,dx","F","-1/sqrt(x^2+3)","\\(u=x^2+3\\): \\(\\frac12\\int u^{-3/2}du\\).",{"f":"x/(x^2+3)^(3/2)"}],["7","\\int\\dfrac{dx}{1+\\sqrt x}","F","2sqrt(x)-2ln(1+sqrt(x))","\\(x=t^2\\): \\(\\int\\frac{2t\\,dt}{1+t}\\).",{"f":"1/(1+sqrt(x))"}],["8","\\int\\dfrac{dx}{(1+\\sqrt x)^2}","F","2ln(1+sqrt(x))+2/(1+sqrt(x))","\\(x=t^2\\): \\(2\\int\\left(\\frac1{1+t}-\\frac1{(1+t)^2}\\right)dt\\).",{"f":"1/(1+sqrt(x))^2"}],["9","\\int\\dfrac{dx}{x+\\sqrt x}","F","2ln(1+sqrt(x))","\\(x=t^2\\): \\(\\int\\frac{2\\,dt}{1+t}\\).",{"f":"1/(x+sqrt(x))"}],["10","\\int\\dfrac{dx}{x^2+x\\sqrt x}","F","-2/sqrt(x)-ln(x)+2ln(1+sqrt(x))","\\(x=t^2\\): \\(\\int\\frac{2\\,dt}{t^2(t+1)}=2\\int\\left(\\frac1{t^2}-\\frac1t+\\frac1{t+1}\\right)dt\\).",{"f":"1/(x^2+x sqrt(x))"}],["11","\\int\\dfrac{dx}{x-x^{1/3}}","F","3/2ln|x^(2/3)-1|","\\(x=t^3\\): \\(\\int\\frac{3t\\,dt}{t^2-1}\\).",{"f":"1/(x-x^(1/3))","pts":[2,3,5]}],["12","\\int\\dfrac{dx}{x-x^{1/4}}","F","4/3ln|x^(3/4)-1|","\\(x=t^4\\): \\(\\int\\frac{4t^2dt}{t^3-1}\\).",{"f":"1/(x-x^(1/4))","pts":[2,3,5]}],["13","\\int\\dfrac{x^{1/3}}{1+x^{1/3}}\\,dx","F","x-3/2x^(2/3)+3x^(1/3)-3ln(1+x^(1/3))","\\(x=t^3\\): \\(\\int\\frac{3t^3}{1+t}dt\\), ko'phadni bo'lamiz.",{"f":"x^(1/3)/(1+x^(1/3))"}],["14","\\int\\dfrac{dx}{1+x^{1/3}}","F","3/2x^(2/3)-3x^(1/3)+3ln(1+x^(1/3))","\\(x=t^3\\): \\(\\int\\frac{3t^2}{1+t}dt=3\\int\\left(t-1+\\frac1{1+t}\\right)dt\\).",{"f":"1/(1+x^(1/3))"}],["15","\\int\\sin3x\\,dx","F","-cos(3x)/3","\\(\\int\\sin kx\\,dx=-\\frac{\\cos kx}{k}\\).",{"f":"sin(3x)"}],["16","\\int\\cos5x\\,dx","F","sin(5x)/5","\\(\\int\\cos kx\\,dx=\\frac{\\sin kx}{k}\\).",{"f":"cos(5x)"}],["17","\\int\\tan x\\,dx","F","-ln|cos(x)|","\\(\\frac{\\sin x}{\\cos x}\\), \\(u=\\cos x\\).",{"f":"tan(x)"}],["18","\\int\\tan^2x\\,dx","F","tan(x)-x","\\(\\tan^2x=\\sec^2x-1\\).",{"f":"tan(x)^2"}],["19","\\int\\cot x\\,dx","F","ln|sin(x)|","\\(u=\\sin x\\).",{"f":"cot(x)"}],["20","\\int\\dfrac{dx}{\\cos x}","F","ln|sec(x)+tan(x)|","\\(\\int\\sec x\\,dx=\\ln|\\sec x+\\tan x|\\) (yoki \\(\\ln|\\tan(\\frac x2+\\frac\\pi4)|\\)).",{"f":"1/cos(x)"}],["21","\\int\\sin^3x\\,dx","F","-cos(x)+cos(x)^3/3","\\(\\sin x(1-\\cos^2x)\\), \\(u=\\cos x\\).",{"f":"sin(x)^3"}],["22","\\int\\cos^3x\\,dx","F","sin(x)-sin(x)^3/3","\\(\\cos x(1-\\sin^2x)\\), \\(u=\\sin x\\).",{"f":"cos(x)^3"}],["23","\\int\\sin^5x\\,dx","F","-cos(x)+2/3cos(x)^3-1/5cos(x)^5","\\(\\sin x(1-\\cos^2x)^2\\), \\(u=\\cos x\\).",{"f":"sin(x)^5"}],["24","\\int\\cos^5x\\,dx","F","sin(x)-2/3sin(x)^3+1/5sin(x)^5","\\(\\cos x(1-\\sin^2x)^2\\), \\(u=\\sin x\\).",{"f":"cos(x)^5"}],["25","\\int\\sin^2x\\,dx","F","x/2-sin(2x)/4","\\(\\sin^2x=\\frac{1-\\cos2x}{2}\\).",{"f":"sin(x)^2"}],["26","\\int\\cos^2x\\,dx","F","x/2+sin(2x)/4","\\(\\cos^2x=\\frac{1+\\cos2x}{2}\\).",{"f":"cos(x)^2"}],["27","\\int\\sin^3x\\cos^2x\\,dx","F","-cos(x)^3/3+cos(x)^5/5","\\(u=\\cos x\\): \\(-\\int(u^2-u^4)du\\).",{"f":"sin(x)^3 cos(x)^2"}],["28","\\int\\sin^2x\\cos^3x\\,dx","F","sin(x)^3/3-sin(x)^5/5","\\(u=\\sin x\\): \\(\\int(u^2-u^4)du\\).",{"f":"sin(x)^2 cos(x)^3"}],["29","\\int\\sin^2x\\cos^2x\\,dx","F","x/8-sin(4x)/32","\\(\\sin^2x\\cos^2x=\\frac{\\sin^22x}{4}=\\frac{1-\\cos4x}{8}\\).",{"f":"sin(x)^2 cos(x)^2"}],["30","\\int\\sin^4x\\,dx","F","3x/8-sin(2x)/4+sin(4x)/32","\\(\\sin^4x=\\frac38-\\frac{\\cos2x}{2}+\\frac{\\cos4x}{8}\\).",{"f":"sin(x)^4"}],["31","\\int\\tan x\\sec^2x\\,dx","F","tan(x)^2/2","\\(u=\\tan x,\\ du=\\sec^2x\\,dx\\).",{"f":"tan(x) sec(x)^2"}],["32","\\int\\tan^2x\\sec^2x\\,dx","F","tan(x)^3/3","\\(u=\\tan x\\).",{"f":"tan(x)^2 sec(x)^2"}],["33","\\int\\tan^3x\\sec^2x\\,dx","F","tan(x)^4/4","\\(u=\\tan x\\).",{"f":"tan(x)^3 sec(x)^2"}],["34","\\int\\tan x\\sec^3x\\,dx","F","sec(x)^3/3","\\(u=\\sec x,\\ du=\\sec x\\tan x\\,dx\\).",{"f":"tan(x) sec(x)^3"}],["35","\\int\\cot x\\cos^2x\\,dx","F","ln|sin(x)|-sin(x)^2/2","\\(\\frac{\\cos x(1-\\sin^2x)}{\\sin x}\\), \\(u=\\sin x\\).",{"f":"cot(x) cos(x)^2"}],["36","\\int\\dfrac{\\tan x}{\\cos^2x}\\,dx","F","tan(x)^2/2","\\(\\tan x\\sec^2x\\), \\(u=\\tan x\\).",{"f":"tan(x)/cos(x)^2"}],["37","\\int\\sin3x\\cos2x\\,dx","F","-cos(x)/2-cos(5x)/10","\\(\\sin A\\cos B=\\frac12[\\sin(A-B)+\\sin(A+B)]\\).",{"f":"sin(3x) cos(2x)"}],["38","\\int\\sin4x\\cos x\\,dx","F","-cos(3x)/6-cos(5x)/10","\\(\\frac12(\\sin3x+\\sin5x)\\).",{"f":"sin(4x) cos(x)"}],["39","\\int\\cos3x\\cos x\\,dx","F","sin(2x)/4+sin(4x)/8","\\(\\frac12(\\cos2x+\\cos4x)\\).",{"f":"cos(3x) cos(x)"}],["40","\\int\\sin2x\\sin5x\\,dx","F","sin(3x)/6-sin(7x)/14","\\(\\frac12(\\cos3x-\\cos7x)\\).",{"f":"sin(2x) sin(5x)"}],["41","\\int x^3\\cos(x^4+2)\\,dx","F","sin(x^4+2)/4","\\(u=x^4+2\\).",{"f":"x^3 cos(x^4+2)"}],["42","\\int x^2\\sin(x^3+1)\\,dx","F","-cos(x^3+1)/3","\\(u=x^3+1\\).",{"f":"x^2 sin(x^3+1)"}],["43","\\int\\dfrac{\\cos\\sqrt x}{\\sqrt x}\\,dx","F","2sin(sqrt(x))","\\(u=\\sqrt x\\).",{"f":"cos(sqrt(x))/sqrt(x)"}],["44","\\int\\dfrac{\\sin\\sqrt x}{\\sqrt x}\\,dx","F","-2cos(sqrt(x))","\\(u=\\sqrt x\\).",{"f":"sin(sqrt(x))/sqrt(x)"}],["45","\\int\\dfrac{x}{1+x^4}\\,dx","F","arctan(x^2)/2","\\(u=x^2\\): \\(\\frac12\\int\\frac{du}{1+u^2}\\).",{"f":"x/(1+x^4)"}],["46","\\int\\dfrac{x^3}{1+x^4}\\,dx","F","ln(1+x^4)/4","\\(u=1+x^4\\).",{"f":"x^3/(1+x^4)"}]]}]},{"id":"hw9","nom":"Homework 9","mavzu":9,"sarlavha":"Aniq integral, yuzalar va o'rtacha qiymat","vaqt":150,"izoh":"Javobni aniq son ko'rinishida yozing: 26/3, e-1, (5sqrt(5)-1)/3, 2+2pi, ln(2)/2.","bolimlar":[{"nom":"Problem 1. Aniq integrallarni hisoblang","masalalar":[["1","\\int_0^2(3x+1)\\,dx","L","8","\\(\\left[\\frac32x^2+x\\right]_0^2=6+2\\).",{"int":["3x+1",0,2]}],["2","\\int_1^3x^2\\,dx","L","26/3","\\(\\frac{27-1}{3}\\).",{"int":["x^2",1,3]}],["3","\\int_0^2(x^2+2x+1)\\,dx","L","26/3","\\(\\int_0^2(x+1)^2dx=\\frac{27-1}{3}\\).",{"int":["x^2+2x+1",0,2]}],["4","\\int_{-1}^2(2x^2-x+3)\\,dx","L","27/2","\\(\\left[\\frac23x^3-\\frac{x^2}2+3x\\right]_{-1}^2=6-\\frac32+9\\).",{"int":["2x^2-x+3",-1,2]}],["5","\\int_1^4\\dfrac{dx}{\\sqrt x}","L","2","\\([2\\sqrt x]_1^4=4-2\\).",{"int":["1/sqrt(x)",1,4]}],["6","\\int_1^e\\dfrac{dx}{x}","L","1","\\([\\ln x]_1^e\\).",{"int":["1/x",1,2.718281828459045]}],["7","\\int_0^1e^x\\,dx","L","e-1","\\([e^x]_0^1\\).",{"int":["e^x",0,1]}],["8","\\int_0^{\\pi/2}\\sin x\\,dx","L","1","\\([-\\cos x]_0^{\\pi/2}\\).",{"int":["sin(x)",0,1.5707963267948966]}],["9","\\int_0^{\\pi/2}\\cos x\\,dx","L","1","\\([\\sin x]_0^{\\pi/2}\\).",{"int":["cos(x)",0,1.5707963267948966]}],["10","\\int_0^{\\pi}\\sin x\\,dx","L","2","\\([-\\cos x]_0^{\\pi}=1+1\\).",{"int":["sin(x)",0,3.141592653589793]}],["11","\\int_0^{\\pi/4}\\dfrac{dx}{\\cos^2x}","L","1","\\([\\tan x]_0^{\\pi/4}\\).",{"int":["1/cos(x)^2",0,0.7853981633974483]}],["12","\\int_0^1(2x^3+3x^2-1)\\,dx","L","1/2","\\(\\frac12+1-1\\).",{"int":["2x^3+3x^2-1",0,1]}],["13","\\int_{-1}^1(x^2+2)\\,dx","L","14/3","\\(\\frac23+4\\).",{"int":["x^2+2",-1,1]}],["14","\\int_0^4\\sqrt x\\,dx","L","16/3","\\(\\left[\\frac23x^{3/2}\\right]_0^4\\).",{"int":["sqrt(x)",0,4]}],["15","\\int_1^4\\dfrac{dx}{x^2}","L","3/4","\\(\\left[-\\frac1x\\right]_1^4\\).",{"int":["1/x^2",1,4]}],["16","\\int_0^12x(x^2+1)^2\\,dx","L","7/3","\\(u=x^2+1\\): \\(\\int_1^2u^2du\\).",{"int":["2x(x^2+1)^2",0,1]}],["17","\\int_0^1\\dfrac{2x}{(x^2+1)^2}\\,dx","L","1/2","\\(\\left[-\\frac1{x^2+1}\\right]_0^1\\).",{"int":["2x/(x^2+1)^2",0,1]}],["18","\\int_0^1xe^{x^2}\\,dx","L","(e-1)/2","\\(u=x^2\\).",{"int":["x e^(x^2)",0,1]}],["19","\\int_0^2x\\sqrt{x^2+1}\\,dx","L","(5sqrt(5)-1)/3","\\(\\left[\\frac13(x^2+1)^{3/2}\\right]_0^2\\).",{"int":["x sqrt(x^2+1)",0,2]}],["20","\\int_0^1\\dfrac{x}{x^2+1}\\,dx","L","ln(2)/2","\\(\\left[\\frac12\\ln(x^2+1)\\right]_0^1\\).",{"int":["x/(x^2+1)",0,1]}],["21","\\int_1^4f(x)dx=7.\\ \\int_4^1f(x)dx=?","L","-7","Chegaralar almashsa, ishora o'zgaradi."],["22","\\int_0^3f(x)dx=5.\\ \\int_0^34f(x)dx=?","L","20","O'zgarmas ko'paytuvchi integral belgisidan chiqadi."],["23","\\int_0^2f=3,\\ \\int_0^2g=5.\\ \\int_0^2[f+g]dx=?","L","8","Chiziqlilik xossasi."],["24","\\int_0^2f=7,\\ \\int_0^2g=2.\\ \\int_0^2[f-g]dx=?","L","5","Chiziqlilik xossasi."],["25","\\int_0^2f=4,\\ \\int_2^5f=6.\\ \\int_0^5f\\,dx=?","L","10","Additivlik: oraliqlar qo'shiladi."],["26","\\int_{-2}^1f=5,\\ \\int_1^4f=-2.\\ \\int_{-2}^4f\\,dx=?","L","3","Additivlik."],["27","\\int_1^3f=4.\\ \\int_1^3[2f(x)+3]dx=?","L","14","\\(2\\cdot4+3\\cdot(3-1)\\)."],["28","\\int_0^4f=6,\\ \\int_0^4g=2.\\ \\int_0^4[3f-2g]dx=?","L","14","\\(18-4\\)."]]},{"nom":"Problem 2. Yuzalar va o'rtacha qiymat","masalalar":[["A1","\\text{Yuza: } y=2x+1,\\ 0\\le x\\le2","L","6","\\(\\int_0^2(2x+1)dx\\).",{"int":["2x+1",0,2]}],["A2","\\text{Yuza: } y=x^2+1,\\ 0\\le x\\le2","L","14/3","\\(\\frac83+2\\).",{"int":["x^2+1",0,2]}],["A3","\\text{Yuza: } y=4-x^2,\\ 0\\le x\\le2","L","16/3","\\(8-\\frac83\\).",{"int":["4-x^2",0,2]}],["A4","\\text{Yuza: } y=\\sqrt x+1,\\ 0\\le x\\le4","L","28/3","\\(\\frac{16}3+4\\). (Yozuv \\(\\sqrt x+1\\) deb o'qildi.)",{"int":["sqrt(x)+1",0,4]}],["A5","\\text{Yuza: } y=\\sin x+2,\\ 0\\le x\\le\\pi","L","2+2pi","\\(2+2\\pi\\).",{"int":["sin(x)+2",0,3.141592653589793]}],["A6","\\text{Yuza: } y=\\cos x+2,\\ 0\\le x\\le\\frac\\pi2","L","1+pi","\\(1+\\pi\\).",{"int":["cos(x)+2",0,1.5707963267948966]}],["A7","\\text{Yuza: } y=e^x,\\ 0\\le x\\le1","L","e-1","\\([e^x]_0^1\\).",{"int":["e^x",0,1]}],["B8","\\text{Egri chiziqlar orasidagi yuza: } y=x,\\ y=x^2,\\ [0,1]","L","1/6","\\(\\int_0^1(x-x^2)dx\\).",{"int":["x-x^2",0,1]}],["B9","y=\\sqrt x,\\ y=x^2,\\ [0,1]","L","1/3","\\(\\frac23-\\frac13\\).",{"int":["sqrt(x)-x^2",0,1]}],["B10","y=\\sin x-3,\\ y=\\cos x,\\ \\left[0,\\frac\\pi2\\right]","L","3pi/2","\\(\\int(\\cos x-\\sin x+3)dx=[\\sin x+\\cos x+3x]\\).",{"int":["cos(x)-sin(x)+3",0,1.5707963267948966]}],["B11","y=\\cos x+2,\\ y=\\sin x,\\ \\left[0,\\frac\\pi2\\right]","L","pi","\\(\\int(\\cos x+2-\\sin x)dx=1+\\pi-1\\).",{"int":["cos(x)+2-sin(x)",0,1.5707963267948966]}],["B12","y=x^2+2,\\ y=x+2,\\ [0,1]","L","1/6","\\(\\int_0^1(x-x^2)dx\\).",{"int":["x-x^2",0,1]}],["B13","y=4-x^2,\\ y=x^2,\\ [-\\sqrt2,\\sqrt2]","L","16sqrt(2)/3","\\(\\int(4-2x^2)dx\\).",{"int":["4-2x^2",-1.4142135623730951,1.4142135623730951]}],["B14","y=2-x^2,\\ y=x^2,\\ [-1,1]","L","8/3","\\(\\int_{-1}^1(2-2x^2)dx\\).",{"int":["2-2x^2",-1,1]}],["B15","y=\\sin x+2,\\ y=\\cos x+1,\\ \\left[0,\\frac\\pi2\\right]","L","pi/2","\\(\\int(\\sin x-\\cos x+1)dx\\).",{"int":["sin(x)-cos(x)+1",0,1.5707963267948966]}],["C16","\\text{O'rtacha qiymat: } f(x)=x,\\ [0,4]","L","2","\\(\\frac14\\int_0^4x\\,dx\\).",{"int":["x/4",0,4]}],["C17","f(x)=x^2,\\ [0,3]","L","3","\\(\\frac13\\cdot9\\).",{"int":["x^2/3",0,3]}],["C18","f(x)=2x+1,\\ [0,2]","L","3","\\(\\frac12\\cdot6\\).",{"int":["(2x+1)/2",0,2]}],["C19","f(x)=x^2+1,\\ [0,2]","L","7/3","\\(\\frac12\\cdot\\frac{14}3\\).",{"int":["(x^2+1)/2",0,2]}],["C20","f(x)=\\sqrt x,\\ [0,4]","L","4/3","\\(\\frac14\\cdot\\frac{16}3\\).",{"int":["sqrt(x)/4",0,4]}],["C21","f(x)=\\sin x,\\ [0,\\pi]","L","2/pi","\\(\\frac1\\pi\\cdot2\\).",{"int":["sin(x)/pi",0,3.141592653589793]}],["C22","f(x)=\\cos x+2,\\ \\left[0,\\frac\\pi2\\right]","L","2(1+pi)/pi","\\(\\frac2\\pi(1+\\pi)\\).",{"int":["(cos(x)+2)*2/pi",0,1.5707963267948966]}],["C23","f(x)=e^x,\\ [0,1]","L","e-1","\\(\\int_0^1e^xdx\\).",{"int":["e^x",0,1]}],["C24","f(x)=3x^2+1,\\ [0,2]","L","5","\\(\\frac12(8+2)\\).",{"int":["(3x^2+1)/2",0,2]}]]}]},{"id":"hw10","nom":"Homework 10","mavzu":10,"sarlavha":"Sonli qatorlar","vaqt":120,"izoh":"Son yoki ifoda yozing: 137/60, 3(1-3^(-n)). Uzoqlashuvchi qator yig'indisi uchun inf yozing.","bolimlar":[{"nom":"Problem 1. Qismiy yig'indilar","masalalar":[["1","1+\\frac12+\\frac13+\\frac14+\\dots,\\quad S_5=?","L","137/60","\\(1+\\frac12+\\frac13+\\frac14+\\frac15\\)."],["2","3+6+9+12+\\dots,\\quad S_6=?","L","63","\\(3(1+2+\\dots+6)=3\\cdot21\\)."],["3","2+4+6+8+\\dots,\\quad S_7=?","L","56","\\(2\\cdot28\\)."],["4","1+\\frac13+\\frac19+\\frac1{27}+\\dots,\\quad S_4+S_2=?","L","76/27","\\(S_4=\\frac{40}{27},\\ S_2=\\frac43\\)."],["5","4+2+1+\\frac12+\\dots,\\quad 2S_3-S_2=?","L","8","\\(S_3=7,\\ S_2=6\\)."],["6","1+3+9+27+\\dots,\\quad S_4-S_2=?","L","36","\\(40-4\\)."],["7","\\frac13+\\frac14+\\frac15+\\frac16+\\dots,\\quad 2S_5-S_3=?","L","589/420","\\(S_3=\\frac{47}{60},\\ S_5=\\frac{153}{140}\\)."],["8","1+4+7+10+\\dots,\\quad \\dfrac{S_4}{S_2}=?","L","22/5","\\(\\frac{22}{5}\\)."],["9","2+\\frac23+\\frac29+\\frac2{27}+\\dots,\\quad S_n=?","S","3(1-3^(-n))","Geometrik: \\(S_n=\\frac{2(1-(1/3)^n)}{1-1/3}\\).",{"sn":"2(1/3)^(k-1)"}],["10","2+4+6+\\dots+2n+\\dots,\\quad S_n-S_{n-1}=?","S","2n","\\(S_n-S_{n-1}=a_n\\)."],["11","\\frac13+\\frac23+\\frac33+\\frac43+\\dots,\\quad \\dfrac{S_4+S_2}{S_3}=?","L","13/6","\\(S_4=\\frac{10}3,\\ S_2=1,\\ S_3=2\\)."],["12","1-\\frac13+\\frac19-\\frac1{27}+\\dots,\\quad S_4+S_3=?","L","41/27","\\(S_3=\\frac79,\\ S_4=\\frac{20}{27}\\)."],["13","\\frac13+\\frac18+\\frac1{15}+\\frac1{24}+\\dots,\\quad S_3^2=?","L","441/1600","\\(S_3=\\frac13+\\frac18+\\frac1{15}=\\frac{21}{40}\\). (Yozuv \\(S_3^2\\) deb o'qildi.)"]]},{"nom":"Problem 2. Qator yaqinlashadimi yoki uzoqlashadimi?","masalalar":[["C1","\\sum_{n=1}^\\infty\\dfrac{1}{3^n}","C","Y","Geometrik qator, \\(|r|=\\frac13<1\\)."],["C2","\\sum_{n=1}^\\infty\\dfrac{1}{n(n+2)}","C","Y","Teleskopik: yig'indi \\(\\frac34\\)."],["C3","\\sum_{n=1}^\\infty\\dfrac{2n^2}{3n^2+1}","C","U","\\(a_n\\to\\frac23\\ne0\\): zaruriy shart bajarilmaydi."],["C4","\\sum_{n=1}^\\infty\\dfrac{1}{n^2+2n}","C","Y","\\(\\frac1{n(n+2)}\\), teleskopik."],["C5","\\sum_{n=1}^\\infty\\dfrac{3n}{4n+7}","C","U","\\(a_n\\to\\frac34\\ne0\\)."]]},{"nom":"Problem 3. Geometrik qator yig'indisi (uzoqlashsa — inf)","masalalar":[["G1","4-\\frac83+\\frac{16}9-\\frac{32}{27}+\\dots","L","12/5","\\(r=-\\frac23\\): \\(\\frac{4}{1+2/3}\\)."],["G2","3+\\frac32+\\frac34+\\frac38+\\dots","L","6","\\(\\frac{3}{1-1/2}\\)."],["G3","1+\\frac13+\\frac19+\\frac1{27}+\\dots","L","3/2","\\(\\frac{1}{1-1/3}\\)."],["G4","5+1+\\frac15+\\frac1{25}+\\dots","L","25/4","\\(\\frac{5}{1-1/5}\\)."],["G5","2+4+8+16+\\dots","L","inf","\\(r=2>1\\): uzoqlashadi."],["G6","6+2+\\frac23+\\frac29+\\dots","L","9","\\(\\frac{6}{1-1/3}\\)."],["G7","4-2+1-\\frac12+\\dots","L","8/3","\\(\\frac{4}{1+1/2}\\)."],["G8","2-\\frac23+\\frac29-\\frac2{27}+\\dots","L","3/2","\\(\\frac{2}{1+1/3}\\)."],["G9","3-\\frac34+\\frac3{16}-\\frac3{64}+\\dots","L","12/5","\\(\\frac{3}{1+1/4}\\)."],["G10","\\frac13+\\frac19+\\frac1{27}+\\frac1{81}+\\dots","L","1/2","\\(\\frac{1/3}{1-1/3}\\)."],["G11","\\frac23+\\frac29+\\frac2{27}+\\frac2{81}+\\dots","L","1","\\(\\frac{2/3}{1-1/3}\\)."],["G12","\\sum_{n=1}^\\infty3^{2n}4^{1-n}","L","inf","\\(4\\left(\\frac94\\right)^n\\), \\(r=\\frac94>1\\)."]]},{"nom":"Problem 4. Qator yig'indisini toping","masalalar":[["D1","\\sum_{n=1}^\\infty\\left(\\dfrac{1}{n(n+1)}+\\dfrac1{3^n}\\right)","L","3/2","\\(1+\\frac12\\).",{"sum":"1/(n(n+1))+1/3^n"}],["D2","\\sum_{n=1}^\\infty\\left(\\dfrac{2}{n(n+1)}+\\dfrac1{4^n}\\right)","L","7/3","\\(2+\\frac13\\).",{"sum":"2/(n(n+1))+1/4^n"}],["D3","\\sum_{n=1}^\\infty\\left(\\dfrac{1}{2^n}+\\dfrac1{4^n}\\right)","L","4/3","\\(1+\\frac13\\).",{"sum":"1/2^n+1/4^n"}],["D4","\\sum_{n=1}^\\infty\\left(\\dfrac{3}{n(n+1)}+\\dfrac1{3^n}\\right)","L","7/2","\\(3+\\frac12\\).",{"sum":"3/(n(n+1))+1/3^n"}],["D5","\\sum_{n=1}^\\infty\\left(\\dfrac{1}{n(n+1)}+\\dfrac2{5^n}\\right)","L","3/2","\\(1+\\frac12\\).",{"sum":"1/(n(n+1))+2/5^n"}]]}]}],"rejaIzoh":"Har kuni 1,5–2 soat. Har kim o'z masalalarini uyda yechadi, keyin guruh 30 daqiqa yig'ilib javoblarni saytdagi tekshiruv bilan solishtiradi.","reja":[[7,"Lopital qoidasi (6-mavzu)","HW6 ni O'rganish rejimida yopish"],[8,"Boshlang'ich funksiya, almashtirish usuli (7-mavzu)","HW7: Problem 1 (1–12) va Problem 2"],[9,"Ratsional funksiyalar, sodda kasrlarga ajratish","HW7: 13–24, keyin HW7 Mock"],[10,"Irratsional funksiyalarni integrallash (8-mavzu)","HW8: 1–14, 41–46"],[11,"Trigonometrik integrallar","HW8: 15–40"],[12,"Bo'laklab integrallash, trigonometrik almashtirish","Stewart 7.1, 7.3 dan 10 ta masala; HW8 Mock"],[13,"Mini-test: aniqmas integrallar (CLO4)","HW7 va HW8 Mock natijalarini tahlil qilish"],[14,"Aniq integral va xossalari (9-mavzu)","HW9: Problem 1"],[15,"Yuzalar, o'rtacha qiymat","HW9: Problem 2, keyin HW9 Mock"],[16,"Sonli qatorlar (10-mavzu)","HW10 O'rganish rejimida, keyin Mock"],[17,"Yaqinlashish alomatlari, darajali qatorlar, Teylor (11–12-mavzu)","Videolar va Stewart 11.3–11.10 dan 15 ta masala"],[18,"Ko'p o'zgaruvchili funksiya, xususiy hosilalar, ekstremumlar (13–14-mavzu)","Stewart 14.1–14.7 dan 12 ta masala"],[19,"Karrali integrallar (15-mavzu)","Stewart 15.1–15.3 dan 10 ta masala"],[20,"Sinov imtihoni: hamma yakuniy mavzular","HW7–HW10 Mocklarini qayta topshirish, zaif mavzularni takrorlash"]]}];
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EMBED = /github\.io$|localhost|127\.0\.0\.1/.test(location.hostname);
+
+// ---- xotira (faqat shu brauzerda) ----
+const KALIT = 'yakuniy.v1';
+let X = {};
+try { X = JSON.parse(localStorage.getItem(KALIT) || '{}'); } catch (e) { X = {}; }
+const saqla = () => { try { localStorage.setItem(KALIT, JSON.stringify(X)); } catch (e) {} };
+X.fan = X.fan || FANLAR[0].id; X.q = X.q || {}; X.j = X.j || {}; X.mock = X.mock || {}; X.xp = X.xp || 0;
+const xpQosh = n => { X.xp += n; saqla(); $('#xp').textContent = X.xp + ' XP'; };
+$('#xp').textContent = X.xp + ' XP';
+
+const fan = () => FANLAR.find(f => f.id === X.fan) || FANLAR[0];
+const hwTop = (f, id) => (f.uy || []).find(h => h.id === id || h.id === 'hw' + id);
+const qadam = (f, n) => X.q[f.id + ':' + n] || 0; // 0 — video, 1 — tutorial, 2 — uy vazifa, 3 — tugadi
+const qadamQoy = (f, n, v) => { const k = f.id + ':' + n; if ((X.q[k] || 0) < v) { X.q[k] = v; xpQosh(30); } saqla(); };
+const tex = el => { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '\\(', right: '\\)', display: false }, { left: '$$', right: '$$', display: true }], throwOnError: false }); };
+const texS = s => { try { return katex.renderToString(s, { throwOnError: false, displayMode: false }); } catch (e) { return esc(s); } };
+const drive = id => 'https://drive.google.com/file/d/' + id + '/view';
+
+// ---- marshrut ----
+function yonal() {
+  const h = location.hash.slice(1);
+  const f = fan();
+  $('#sar').textContent = f.nom; $('#sar2').textContent = f.kod + ' · yakuniyga tayyorgarlik';
+  let m;
+  if ((m = h.match(/^mavzu-(\d+)$/))) return mavzuView(f, +m[1]);
+  if ((m = h.match(/^(organish|mock)-([a-z0-9]+)$/))) return m[1] === 'mock' ? mockView(f, m[2]) : organishView(f, m[2]);
+  if (h === 'reja') return yolView(f, 'reja');
+  return yolView(f, 'yol');
+}
+addEventListener('hashchange', () => { clearInterval(window._taym); yonal(); scrollTo(0, 0); });
+
+// ---- yo'l xaritasi ----
+function yolView(f, tab) {
+  const tug = f.mavzular.filter(m => qadam(f, m.n) >= 3).length;
+  const joriy = (f.mavzular.find(m => qadam(f, m.n) < 3) || {}).n;
+  $('#app').innerHTML = `
+  <div class="fanlar">${FANLAR.map(x => `<button data-fan="${x.id}" class="${x.id === f.id ? 'on' : ''}">${esc(x.qisqa)}</button>`).join('')}</div>
+  <div class="tabs"><button data-tab="yol" class="${tab === 'yol' ? 'on' : ''}">Yo'l xaritasi</button><button data-tab="reja" class="${tab === 'reja' ? 'on' : ''}">7–20-dekabr rejasi</button></div>
+  ${tab === 'yol' ? `
+  <div class="bosq"><div class="ic">${esc(f.belgi)}</div><div><h2>${esc(f.nom)}</h2><p>${f.mavzular.length} mavzu · yakuniy: ${esc(f.yakuniy)}</p></div><span class="pr">${tug}/${f.mavzular.length}</span></div>
+  ${f.izoh ? `<p class="izoh">${f.izoh}</p>` : ''}
+  <div class="yol">${f.mavzular.map(m => {
+    const q = qadam(f, m.n);
+    return `<div class="bekat ${q >= 3 ? 'tugadi' : m.n === joriy ? 'joriy' : ''}" data-m="${m.n}" role="button" tabindex="0">
+      <div class="doira">${q >= 3 ? '✓' : m.n}</div>
+      <div class="mt"><span>${m.n}-MAVZU${m.hafta ? ' · ' + esc(m.hafta) + '-hafta' : ''}</span><b>${esc(m.uz)}</b>
+      ${m.yak ? '<span class="tag yak">Yakuniyda bor</span>' : ''}${m.hw && hwTop(f, m.hw) ? `<span class="tag hw">${esc(hwTop(f, m.hw).nom)}</span>` : ''}${m.yangi ? '<span class="tag yangi">Hali o\'tilmagan</span>' : ''}</div></div>`;
+  }).join('')}</div>` : rejaHtml(f)}`;
+  document.querySelectorAll('[data-fan]').forEach(b => b.onclick = () => { X.fan = b.dataset.fan; saqla(); location.hash = ''; yonal(); });
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { location.hash = b.dataset.tab === 'reja' ? 'reja' : ''; if (b.dataset.tab !== 'reja') yonal(); });
+  document.querySelectorAll('.bekat').forEach(b => { const go = () => location.hash = 'mavzu-' + b.dataset.m; b.onclick = go; b.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+}
+
+function rejaHtml(f) {
+  const d = new Date(); const bugun = d.getMonth() === 11 ? d.getDate() : 0;
+  return `<div class="kart"><h3>${esc(f.qisqa)}: kunlik reja</h3><p style="margin:0;color:var(--mut);font-size:14px">${esc(f.rejaIzoh || '')}</p></div>
+  <table class="stack"><thead><tr><th>Sana</th><th>Mavzu</th><th>Vazifa</th></tr></thead><tbody>
+  ${f.reja.map(r => `<tr class="${+r[0] === bugun ? 'bugun' : ''}"><td class="s">${r[0]}-dek</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}
+  </tbody></table>`;
+}
+
+// ---- mavzu: 3 qadam ----
+function mavzuView(f, n) {
+  const m = f.mavzular.find(x => x.n === n); if (!m) { location.hash = ''; return; }
+  const q = qadam(f, n);
+  const hw = m.hw ? hwTop(f, m.hw) : null;
+  const vk = (v, til) => {
+    const [id, nom, kanal] = v;
+    const url = 'https://www.youtube.com/watch?v=' + id;
+    const ek = EMBED ? `<div class="ek"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(nom)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+                     : `<a class="ek" href="${url}" target="_blank" rel="noopener"><span class="pl"></span></a>`;
+    return `<div class="vk">${ek}<div class="tl"><span class="til">${til}</span><b>${esc(nom)}</b><small>${esc(kanal)} · <a href="${url}" target="_blank" rel="noopener">YouTube'da ochish</a></small></div></div>`;
+  };
+  const tut = m.T ? `<a class="havola" href="${drive(f.fayl[m.T])}" target="_blank" rel="noopener"><span class="pd">PDF</span><span><b>Tutorial ${m.n}</b><small>Classroom · amaliy mashg'ulot materiali</small></span></a>
+                    <a class="havola" href="${drive(f.fayl[m.L])}" target="_blank" rel="noopener"><span class="pd">PDF</span><span><b>Lecture ${m.n}</b><small>Classroom · ma'ruza</small></span></a>`
+                  : `<p class="izoh">${esc(f.yangiIzoh || 'Bu mavzu materiali Classroomga hali joylanmagan.')} Darslik: ${esc(m.st || '')}.</p>
+                     ${f.fayl.Textbook ? `<a class="havola" href="${drive(f.fayl.Textbook)}" target="_blank" rel="noopener"><span class="pd">PDF</span><span><b>Darslik</b><small>${esc(f.darslik || '')}</small></span></a>` : ''}`;
+  let uy;
+  if (hw) uy = `<p style="margin:0 0 10px">${esc(hw.nom)}: ${esc(hw.sarlavha)} · ${hw.bolimlar.reduce((s, b) => s + b.masalalar.length, 0)} ta masala</p>
+    <div class="rejim"><button data-go="organish-${hw.id}"><b>O'rganish rejimi</b><span>Har masaladan keyin «Tekshirish», yechim darhol ochiladi.</span></button>
+    <button data-go="mock-${hw.id}"><b>Mock rejimi</b><span>${hw.vaqt} daqiqa taymer, javoblar faqat oxirida.</span></button></div>
+    ${X.mock[hw.id] ? `<p class="izoh" style="margin-top:10px">Oxirgi mock natijangiz: <b>${X.mock[hw.id].ball}/${X.mock[hw.id].jami}</b></p>` : ''}`;
+  else uy = `<p class="izoh">${m.hw ? `Homework ${m.hw} uchun Classroom'da topshiriq fayli berilmagan (faqat topshirilgan rasmlar bor). Shu mavzuning Tutorial masalalarini yeching.` : esc(f.hwYoqIzoh || "Bu mavzu bo'yicha uy vazifasi hali berilmagan. Darslikdagi mashqlarni yeching.")}</p>
+    <button class="asosiy yashil" id="tug">Mavzuni yakunladim ✓</button>`;
+  $('#app').innerHTML = `<div class="mav">
+    <button class="orqa" onclick="location.hash=''">← Yo'l xaritasi</button>
+    <div style="color:var(--mut);font-size:13px;font-weight:700">${m.n}-MAVZU · ${esc(m.clo || '')}${m.st ? ' · ' + esc(f.darslikQisqa || 'Darslik') + ' ' + esc(m.st) : ''}</div>
+    <h2>${esc(m.uz)}</h2><div style="color:var(--mut)">${esc(m.en || '')}</div>
+    <div class="qadamlar"><div class="${q > 0 ? 'ok' : 'on'}">1. Videolar</div><div class="${q > 1 ? 'ok' : q === 1 ? 'on' : ''}">2. Tutorial</div><div class="${q > 2 ? 'ok' : q === 2 ? 'on' : ''}">3. Uy vazifa</div></div>
+    <section class="kart"><h3>1-qadam. Mavzuni videodan tushuning</h3>
+      <div class="vid">${vk(m.vEN, 'INGLIZ TILIDA')}${vk(m.vUZ, "O'ZBEK TILIDA")}</div>
+      ${q < 1 ? '<button class="asosiy" id="q1">Ikkala videoni ko\'rdim</button>' : '<p class="tag hw">Ko\'rildi ✓</p>'}</section>
+    <section class="kart ${q < 1 ? 'qulf' : ''}"><h3>2-qadam. Classroom'dagi materialni o'qing</h3>${tut}
+      ${q < 2 ? '<button class="asosiy" id="q2">O\'qib bo\'ldim</button>' : '<p class="tag hw">O\'qildi ✓</p>'}</section>
+    <section class="kart ${q < 2 ? 'qulf' : ''}"><h3>3-qadam. Uy vazifasini ishlang</h3>${uy}</section></div>`;
+  const b1 = $('#q1'); if (b1) b1.onclick = () => { qadamQoy(f, n, 1); mavzuView(f, n); };
+  const b2 = $('#q2'); if (b2) b2.onclick = () => { qadamQoy(f, n, 2); mavzuView(f, n); };
+  const bt = $('#tug'); if (bt) bt.onclick = () => { qadamQoy(f, n, 3); location.hash = ''; };
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => location.hash = b.dataset.go);
+}
+
+// ---- javobni tekshirish ----
+function tekshir(m, javob) { return TEKSHIRUV.tekshir(m, javob); }
+function eskiTekshir(m, javob) {
+  const [id, , t, ans, , chk] = m;
+  javob = (javob || '').trim();
+  if (!javob) return null;
+  if (t === 'C') return javob === ans;
+  if (t === 'T') return normal(javob) === normal(ans) || (m[6] || []).some(a => normal(a) === normal(javob));
+  const U = IFODA.tahlil(javob), A = IFODA.tahlil(ans);
+  const teng = (a, b, tol = 1e-6) => (a === Infinity && b === Infinity) || (a === -Infinity && b === -Infinity) || (isFinite(a) && isFinite(b) && Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)));
+  if (t === 'F') {
+    const v = (chk && chk.v) || 'x', pts = (chk && chk.pts) || [0.3, 0.7, 1.2, 1.7], f = IFODA.tahlil(chk.f);
+    return pts.every(p => { const h = 1e-5; const d = (U({ [v]: p + h }) - U({ [v]: p - h })) / (2 * h); return teng(d, f({ [v]: p }), 1e-4); });
+  }
+  if (t === 'S') return [1, 2, 3, 4, 5].every(n => teng(U({ n }), A({ n }), 1e-9));
+  const vs = chk && chk.vars ? chk.vars[Object.keys(chk.vars)[0]].map((_, i) => Object.fromEntries(Object.keys(chk.vars).map(k => [k, chk.vars[k][i]]))) : [{}];
+  return vs.every(o => teng(U(o), A(o), 1e-6));
+}
+const normal = s => String(s).toLowerCase().replace(/[^a-z0-9а-яёўқғҳ']/gi, '');
+const ansKor = m => m[2] === 'C' ? (m[3] === 'Y' ? 'Yaqinlashadi' : 'Uzoqlashadi') : m[2] === 'F' ? esc(m[3]) + ' + C' : m[2] === 'D' ? esc(m[3]) : esc(m[3]);
+const ishora = { L: 'javob', F: 'masalan: x^3/3 + ln|x|', D: 'masalan: 2x*cos(x^2)', E: 'ifoda, masalan: 3x+2', I: 'masalan: (-inf,1)U(4,inf)', N: 'masalan: -1; 0; 2', Q: 'masalan: 3; 0; -1', S: 'n ga bog\'liq ifoda' };
+const hammasi = hw => hw.bolimlar.flatMap(b => b.masalalar.map(m => ({ b: b.nom, m })));
+
+function kirish(m, kalit, qiymat) {
+  const opt = m[2] === 'C' ? [['Y', 'Yaqinlashadi'], ['U', 'Uzoqlashadi']] : m[2] === 'M' ? m[5].opt.map(o => [o, o]) : null;
+  if (opt) return `<div class="qator">${opt.map(([v, n]) => `<button class="ikkinchi ${qiymat === v ? 'tanl' : ''}" data-c="${kalit}" data-v="${esc(v)}">${esc(n)}</button>`).join('')}</div>`;
+  if (m[2] === 'O') return `<textarea id="in-${kalit}" rows="3" placeholder="Yechimingizni daftarga yozing; bu yerga qisqa javob yozishingiz mumkin">${esc(qiymat || '')}</textarea>`;
+  return `<input id="in-${kalit}" value="${esc(qiymat || '')}" placeholder="${ishora[m[2]] || 'javob'}" autocomplete="off" spellcheck="false">`;
+}
+
+// ---- O'rganish rejimi ----
+function organishView(f, hid) {
+  const hw = hwTop(f, hid); if (!hw) { location.hash = ''; return; }
+  const J = X.j[hid] = X.j[hid] || {};
+  const all = hammasi(hw);
+  let html = `<button class="orqa" onclick="location.hash='mavzu-${hw.mavzu}'">← ${hw.mavzu}-mavzu</button>
+   <h2 style="margin:6px 0">${esc(hw.nom)} · O'rganish rejimi</h2>
+   <div class="panel"><div class="bar"><i id="bar"></i></div><b id="hisob"></b></div><p class="izoh">${esc(hw.izoh)} Kasrni qavs bilan yozing: 1/(2x), ln|x| yoki ln(x), sqrt(x), x^(1/3).</p>`;
+  let oxBolim = '';
+  all.forEach(({ b, m }, i) => {
+    if (b !== oxBolim) { html += `<div class="bolim">${esc(b)}</div>`; oxBolim = b; }
+    const s = J[m[0]] || {};
+    html += `<div class="msl ${s.ok === true ? 'tog' : s.ok === false ? 'xat' : ''}" id="m-${i}"><div class="bosh"><span>${esc(m[0])}</span><span>${s.ok === true ? '✓ to\'g\'ri' : s.ok === false ? '✗ qayta urinib ko\'ring' : ''}</span></div>
+      <div class="shart">${texS(m[1])}</div>${kirish(m, i, s.v)}
+      <div class="qator" style="margin-top:8px">${!['C', 'M', 'O'].includes(m[2]) ? `<button class="asosiy" style="width:auto;margin:0" data-t="${i}">Tekshirish</button>` : ''}<button class="ikkinchi" data-y="${i}">${m[2] === 'O' ? 'Javobni ko\'rish va o\'zim tekshiraman' : 'Yechimni ko\'rish'}</button></div>
+      <div id="n-${i}">${s.ochiq ? natija(m, s.ok) : ''}</div></div>`;
+  });
+  $('#app').innerHTML = html; tex($('#app'));
+  const hisobla = () => { const t = all.filter(({ m }) => (J[m[0]] || {}).ok === true).length; $('#hisob').textContent = t + '/' + all.length; $('#bar').style.width = (100 * t / all.length) + '%';
+    if (t === all.length) qadamQoy(f, hw.mavzu, 3); };
+  hisobla();
+  const yangila = (i, v) => {
+    const m = all[i].m, el = $('#m-' + i); let ok;
+    try { ok = tekshir(m, v); } catch (e) { $('#n-' + i).innerHTML = `<div class="nat xat"><span class="j">Ifodani tushunmadim:</span> ${esc(e.message)}</div>`; return; }
+    if (ok === null) return;
+    const old = J[m[0]] || {}; if (ok && old.ok !== true) xpQosh(5);
+    J[m[0]] = { v, ok, ochiq: true }; saqla();
+    el.className = 'msl ' + (ok ? 'tog' : 'xat'); el.querySelector('.bosh span:last-child').textContent = ok ? '✓ to\'g\'ri' : '✗ qayta urinib ko\'ring';
+    $('#n-' + i).innerHTML = natija(m, ok); tex($('#n-' + i)); hisobla();
+  };
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => yangila(+b.dataset.t, $('#in-' + b.dataset.t).value));
+  document.querySelectorAll('input[id^="in-"]').forEach(inp => inp.onkeydown = e => { if (e.key === 'Enter') yangila(+inp.id.slice(3), inp.value); });
+  document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => yangila(+b.dataset.c, b.dataset.v));
+  document.querySelectorAll('[data-y]').forEach(b => b.onclick = () => { const i = +b.dataset.y, m = all[i].m; J[m[0]] = { ...(J[m[0]] || {}), ochiq: true }; saqla(); $('#n-' + i).innerHTML = natija(m, (J[m[0]] || {}).ok) + (m[2] === 'O' ? `<div class="qator" style="margin-top:8px"><button class="yashil" data-oz="${i}" data-ok="1">To'g'ri yechdim</button><button class="ikkinchi" data-oz="${i}" data-ok="0">Xato qildim</button></div>` : ''); tex($('#n-' + i));
+    document.querySelectorAll(`[data-oz="${i}"]`).forEach(z => z.onclick = () => { const ok = z.dataset.ok === '1'; if (ok && (J[m[0]] || {}).ok !== true) xpQosh(5); J[m[0]] = { ...(J[m[0]] || {}), ok, ochiq: true }; saqla(); const el = $('#m-' + i); el.className = 'msl ' + (ok ? 'tog' : 'xat'); el.querySelector('.bosh span:last-child').textContent = ok ? '✓ to\'g\'ri' : '✗ qayta ishlang'; hisobla(); }); });
+  document.querySelectorAll('textarea[id^="in-"]').forEach(t => t.oninput = () => { const m = all[+t.id.slice(3)].m; J[m[0]] = { ...(J[m[0]] || {}), v: t.value }; saqla(); });
+}
+function natija(m, ok) {
+  return `<div class="nat ${ok === true ? 'tog' : ok === false ? 'xat' : ''}">${ok === true ? '<span class="j">To\'g\'ri!</span> ' : ok === false ? '<span class="j">Noto\'g\'ri.</span> ' : ''}Javob: <b>${ansKor(m)}</b></div><div class="yech">${m[4]}</div>`;
+}
+
+// ---- Mock rejimi ----
+function mockView(f, hid) {
+  const hw = hwTop(f, hid); if (!hw) { location.hash = ''; return; }
+  const all = hammasi(hw);
+  const S = X['mk_' + hid];
+  if (!S) {
+    $('#app').innerHTML = `<button class="orqa" onclick="location.hash='mavzu-${hw.mavzu}'">← ${hw.mavzu}-mavzu</button>
+    <h2 style="margin:6px 0">${esc(hw.nom)} · Mock</h2>
+    <div class="kart"><h3>Imtihon qoidalari</h3><ol class="qoida">
+      <li>${all.length} ta masala, vaqt: <b>${hw.vaqt} daqiqa</b>. Taymer to'xtamaydi, sahifani yopsangiz ham vaqt ketaveradi.</li>
+      <li>To'g'ri javoblar va yechimlar faqat yakunlangandan keyin ko'rinadi.</li>
+      <li>Konspekt va kalkulyatordan foydalanmang, faqat qog'oz va ruchka.</li>
+      <li>Sahifadan chiqishlar sanaladi va natijada ko'rsatiladi.</li>
+      <li>Vaqt tugasa, mock o'zi yakunlanadi.</li></ol>
+      <p class="izoh">${esc(hw.izoh)}</p>
+      <label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="rozi" style="width:22px;height:22px"> Qoidalar bilan tanishdim</label>
+      <button class="asosiy" id="bosh" disabled>Mockni boshlash</button></div>`;
+    $('#rozi').onchange = e => $('#bosh').disabled = !e.target.checked;
+    $('#bosh').onclick = () => { X['mk_' + hid] = { start: Date.now(), j: {}, i: 0, chiq: 0 }; saqla(); mockView(f, hid); };
+    return;
+  }
+  if (S.tugadi) return mockNatija(f, hw, all, S);
+  const baholanadi = all.filter(({ m }) => m[2] !== 'O').length;
+  const tugat = () => { S.tugadi = Date.now(); const ball = all.filter(({ m }) => { try { return tekshir(m, S.j[m[0]]) === true; } catch (e) { return false; } }).length;
+    X.mock[hid] = { ball, jami: baholanadi, sana: new Date().toLocaleDateString('uz') }; xpQosh(ball * 3); saqla(); clearInterval(window._taym); mockView(f, hid); };
+  const qolgan = () => hw.vaqt * 60 - Math.floor((Date.now() - S.start) / 1000);
+  const ch = () => { if (document.hidden && !S.tugadi) { S.chiq++; saqla(); } };
+  document.removeEventListener('visibilitychange', window._vis); window._vis = ch; document.addEventListener('visibilitychange', ch);
+  const chiz = () => {
+    const i = S.i, { b, m } = all[i];
+    $('#app').innerHTML = `<div class="panel"><span class="vaqt" id="tm"></span><div class="bar"><i style="width:${100 * Object.values(S.j).filter(Boolean).length / all.length}%"></i></div><button class="ikkinchi" id="yak">Yakunlash</button></div>
+      <div class="nav">${all.map(({ m: q }, k) => `<button data-k="${k}" class="${S.j[q[0]] ? 'bor' : ''} ${k === i ? 'joriy' : ''}">${esc(q[0])}</button>`).join('')}</div>
+      <div class="bolim">${esc(b)}</div>
+      <div class="msl"><div class="bosh"><span>${i + 1}/${all.length} · ${esc(m[0])}</span></div><div class="shart">${texS(m[1])}</div>${kirish(m, 'mk', S.j[m[0]])}</div>
+      <div class="qator" style="display:flex;gap:8px"><button class="ikkinchi" id="old" ${i === 0 ? 'disabled' : ''}>← Oldingi</button><button class="asosiy" style="margin:0;flex:1" id="key">${i === all.length - 1 ? 'Saqlash' : 'Saqlash va keyingi →'}</button></div>`;
+    tex($('#app'));
+    const yoz = v => { S.j[m[0]] = v; saqla(); };
+    const inp = $('#in-mk'); if (inp && inp.tagName === 'TEXTAREA') { inp.oninput = () => yoz(inp.value); } else if (inp) { inp.oninput = () => yoz(inp.value); inp.onkeydown = e => { if (e.key === 'Enter') $('#key').click(); }; inp.focus({ preventScroll: true }); }
+    document.querySelectorAll('[data-c]').forEach(bt => bt.onclick = () => { yoz(bt.dataset.v); if (S.i < all.length - 1) S.i++; chiz(); });
+    document.querySelectorAll('[data-k]').forEach(bt => bt.onclick = () => { S.i = +bt.dataset.k; saqla(); chiz(); });
+    $('#old').onclick = () => { S.i--; saqla(); chiz(); };
+    $('#key').onclick = () => { if (S.i < all.length - 1) { S.i++; saqla(); chiz(); } };
+    $('#yak').onclick = () => tasdiq(`${all.length - Object.values(S.j).filter(Boolean).length} ta masala javobsiz. Mockni yakunlaysizmi?`, tugat);
+    vaqtYoz();
+  };
+  const vaqtYoz = () => { const q = qolgan(), el = $('#tm'); if (q <= 0) return tugat(); if (el) { el.textContent = Math.floor(q / 60) + ':' + String(q % 60).padStart(2, '0'); el.className = 'vaqt' + (q < 300 ? ' kam' : ''); } };
+  clearInterval(window._taym); window._taym = setInterval(vaqtYoz, 1000);
+  chiz();
+}
+function mockNatija(f, hw, all, S) {
+  const n = all.map(({ m }) => { let ok = false; try { ok = tekshir(m, S.j[m[0]]) === true; } catch (e) {} return ok; });
+  const ball = n.filter(Boolean).length, jami = all.filter(({ m }) => m[2] !== 'O').length, daq = Math.round((S.tugadi - S.start) / 60000);
+  $('#app').innerHTML = `<button class="orqa" onclick="location.hash='mavzu-${hw.mavzu}'">← ${hw.mavzu}-mavzu</button>
+   <div class="kart" style="text-align:center"><div class="ball">${ball}/${jami}</div><p style="margin:6px 0 0">${Math.round(100 * ball / Math.max(1, jami))}% · ${daq} daqiqa · sahifadan chiqishlar: ${S.chiq}</p>
+   <div class="qator" style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button class="ikkinchi" id="qayta">Mockni qayta topshirish</button><button class="asosiy" style="width:auto;margin:0" onclick="location.hash='organish-${hw.id}'">Xatolarni o'rganish</button></div></div>
+   ${jami < all.length ? `<p class="izoh">${all.length - jami} ta ochiq savol avtomatik baholanmadi — pastdagi javob bilan o'zingiz solishtiring.</p>` : ''}
+   <div class="nav">${all.map(({ m }, k) => `<button class="${m[2] === 'O' ? '' : n[k] ? 't' : 'x'}" onclick="document.getElementById('r-${k}').scrollIntoView({behavior:'smooth'})">${esc(m[0])}</button>`).join('')}</div>
+   ${all.map(({ m }, k) => `<div class="msl ${m[2] === 'O' ? '' : n[k] ? 'tog' : 'xat'}" id="r-${k}"><div class="bosh"><span>${esc(m[0])}</span><span>${m[2] === 'O' ? 'o\'zingiz tekshiring' : n[k] ? '✓' : '✗'}</span></div><div class="shart">${texS(m[1])}</div>
+     <div>Sizning javobingiz: <b>${esc(S.j[m[0]] || '—')}</b></div>${natija(m, n[k])}</div>`).join('')}`;
+  tex($('#app'));
+  $('#qayta').onclick = () => tasdiq('Oldingi urinish o\'chadi. Qayta boshlaysizmi?', () => { delete X['mk_' + hw.id]; saqla(); mockView(f, hw.id); });
+}
+function tasdiq(matn, ha) {
+  const d = document.createElement('div'); d.className = 'oyna';
+  d.innerHTML = `<div class="kart"><p style="margin-top:0">${esc(matn)}</p><div style="display:flex;gap:8px"><button class="ikkinchi" style="flex:1">Bekor qilish</button><button class="asosiy" style="flex:1;margin:0">Ha</button></div></div>`;
+  document.body.append(d);
+  d.querySelector('.ikkinchi').onclick = () => d.remove();
+  d.querySelector('.asosiy').onclick = () => { d.remove(); ha(); };
+}
+
+yonal();
+}
+</script>
+</body>
+</html>
