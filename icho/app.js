@@ -1,5 +1,5 @@
 // IChO o'rganish va mock sahifasi (Spektr). Build talab qilmaydi: ma'lumot data/<kod>.json dan, holat brauzer xotirasida.
-// Yo'llar: #/ — bosh sahifa · #o/26n/3 — o'rganish (3-masala) · #m/26n — mock · #t — takrorlash.
+// Yo'llar: #/ — bosh sahifa · #y/26n — yil masalalari · #o/26n/3 — o'rganish (3-masala) · #m/26n — mock · #x/<mavzu> — mavzu bo'yicha · #t — takrorlash.
 'use strict';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -28,8 +28,12 @@ let INDEKS = null;
 async function indeks() { if (!INDEKS) INDEKS = await fetch('data/index.json', { cache: 'no-cache' }).then((r) => r.json()); return INDEKS; }
 function punktlar(d) { return d.masalalar.flatMap((m) => m.punktlar.map((p) => ({ ...p, masala: m }))); }
 function topPunkt(d, kod) { for (const m of d.masalalar) for (const p of m.punktlar) if (p.kod === kod) return { p, m }; return null; }
-const jamiUlush = (d) => d.masalalar.reduce((s, m) => s + (m.ulush || 0), 0) || 60;
-function kutilganDaq(d, m, p) { return MOCK_DAQ * ((m.ulush || 0) / jamiUlush(d)) * (p.ball / (m.jami_ball || 1)); }
+const rasmiyUlush = (d) => d.masalalar.every((m) => m.ulush);
+const jamiUlush = (d) => (rasmiyUlush(d) ? d.masalalar.reduce((s, m) => s + m.ulush, 0) : 100);
+/** Masalaning nazariy turdagi ulushi (0–1): rasmiy foiz bo'lsa shundan, bo'lmasa balldan. */
+const vazn = (d, m) => (rasmiyUlush(d) ? m.ulush / jamiUlush(d) : m.jami_ball / (d.masalalar.reduce((s, x) => s + x.jami_ball, 0) || 1));
+const foizi = (d, m) => (rasmiyUlush(d) ? m.ulush : vazn(d, m) * 100);
+function kutilganDaq(d, m, p) { return MOCK_DAQ * vazn(d, m) * (p.ball / (m.jami_ball || 1)); }
 
 // ── Yordamchilar ──
 const birlikHtml = (b) => esc(b).replace(/\^\(?([−-]?\d+)\)?/g, (_, d) => `<sup>${d.replace('-', '−')}</sup>`);
@@ -110,12 +114,16 @@ function claudeHavola(p, s) {
 }
 
 // ── Panel ──
+const SHRIFT = ['', 'katta', 'juda'];
+function shriftQoy() { document.documentElement.dataset.shrift = SHRIFT[X.shrift || 0] || ''; }
 function panel(faol, qoshimcha = '') {
+  const t = takrorSoni();
   return `<header class="panel"><div class="panel__ichki">
-    <a class="panel__nom" href="#/">IChO <span>· UZ</span></a><span class="panel__bosh"></span>
-    <a class="havola ${faol === 'bosh' ? 'faol' : ''}" href="#/">Bosh sahifa</a>
-    <a class="havola ${faol === 't' ? 'faol' : ''}" href="#t">Takrorlash${takrorSoni() ? ` (${takrorSoni()})` : ''}</a>
-    <a class="havola" href="../">Spektr</a>${qoshimcha}</div></header>`;
+    <a class="panel__nom" href="#/">IChO<span> UZ</span></a><span class="panel__bosh"></span>
+    <a class="havola ${faol === 'x' ? 'faol' : ''}" href="#x">Mavzular</a>
+    <a class="havola ${faol === 't' ? 'faol' : ''}" href="#t">Takror${t ? ` <b class="son">${t}</b>` : ''}</a>
+    <a class="havola havola--spektr" href="../">Spektr</a>
+    <button class="havola aa" type="button" data-amal="shrift" aria-label="Matn kattaligi" title="Matn kattaligi">A<span>A</span></button>${qoshimcha}</div></header>`;
 }
 function takrorNavbat() {
   const now = Date.now();
@@ -124,54 +132,108 @@ function takrorNavbat() {
 const takrorSoni = () => Math.min(KUNLIK_TAKROR, takrorNavbat().length);
 
 // ── Bosh sahifa ──
+const mustaqilMi = (k) => ['m', 'm1', 'ozl'].includes(X.p[k]?.s);
+function yilHolati(y) {
+  const h = (y.punktlar || []).map((p) => p[0]);
+  return { jami: h.length, yechilgan: h.filter((k) => X.p[k]?.s).length, mustaqil: h.filter(mustaqilMi).length };
+}
+function chiziq(h) { return `<span class="chiziq" aria-hidden="true"><i class="ch-m" style="width:${h.jami ? h.mustaqil / h.jami * 100 : 0}%"></i><i class="ch-y" style="width:${h.jami ? (h.yechilgan - h.mustaqil) / h.jami * 100 : 0}%"></i></span>`; }
+function mockHolati(kod) { const mk = X.m[kod]; return mk ? (mk.tugadi ? (mk.natija != null ? `Mock: ${sonUz(mk.natija)}%` : 'Mock baholanmoqda') : 'Mock davom etmoqda') : ''; }
 async function bosh() {
   const ind = await indeks();
-  const kartalar = ind.map((y) => {
-    const hamma = (y.punktlar || []).map((p) => p[0]);
-    const yechilgan = hamma.filter((k) => X.p[k]?.s).length;
-    const mustaqil = hamma.filter((k) => ['m', 'm1', 'ozl'].includes(X.p[k]?.s)).length;
-    const mk = X.m[y.kod];
-    const mockHolat = mk ? (mk.tugadi ? `Mock topshirilgan: ${mk.natija != null ? sonUz(mk.natija) + '%' : 'baholanmoqda'}` : 'Mock davom etmoqda') : '';
-    return `<div class="karta yil"><div><h2>IChO ${y.yil} · ${TUR_NOMI[y.tur]}</h2>
-      <div class="statlar"><span>${y.masala} masala · ${y.punkt} punkt</span><span>Yechilgan: ${yechilgan}/${y.punkt}</span><span>Mustaqil: ${mustaqil}</span>${mockHolat ? `<span>${mockHolat}</span>` : ''}</div></div>
-      <div class="qator"><a class="btn" href="#o/${y.kod}/1">O'rganish</a><a class="btn btn--ikk" href="#m/${y.kod}">Mock · 5 soat</a></div></div>`;
+  const jamiP = ind.reduce((s, y) => s + y.punkt, 0), jamiM = ind.reduce((s, y) => s + y.masala, 0);
+  const davr = {};
+  ind.forEach((y) => { const k = Math.floor(y.yil / 10) * 10; (davr[k] = davr[k] || []).push(y); });
+  const ochiq = new Set(X.davr || [Math.max(...Object.keys(davr).map(Number))]);
+  const royxat = Object.keys(davr).map(Number).sort((a, b) => b - a).map((k) => {
+    const yy = davr[k];
+    return `<details class="davr" data-davr="${k}" ${ochiq.has(k) ? 'open' : ''}><summary><span>${yy[yy.length - 1].yil}–${yy[0].yil}</span><small>${yy.length} yil · ${yy.reduce((s, y) => s + y.punkt, 0)} punkt</small></summary>
+      <div class="yillar">${yy.map((y) => { const h = yilHolati(y), mk = mockHolati(y.kod);
+        return `<a class="yil" href="#y/${y.kod}"><b>${y.yil}</b><span class="yil__m">${y.masala} masala · ${y.punkt} punkt${h.yechilgan ? ` · yechilgan ${h.yechilgan}` : ''}${mk ? ` · ${mk}` : ''}${chiziq(h)}</span></a>`; }).join('')}</div></details>`;
   }).join('');
-  // Mavzu xaritasi
-  const teglar = {};
-  ind.forEach((y) => (y.punktlar || []).forEach(([kod, tt]) => (tt || []).forEach((t) => { (teglar[t] = teglar[t] || []).push(kod); })));
-  const xarita = Object.entries(teglar).sort().map(([t, kodlar]) => {
-    const urinilgan = kodlar.map((k) => X.p[k]).filter((s) => s && s.s).sort((a, b) => b.t - a.t).slice(0, 10);
-    if (urinilgan.length < 5) return `<div class="teg teg--k"><b>${esc(t)}</b>${urinilgan.length}/${kodlar.length} punkt</div>`;
-    const ul = urinilgan.filter((s) => ['m', 'm1', 'ozl'].includes(s.s)).length / urinilgan.length;
-    const c = ul >= 0.7 ? 'y' : ul >= 0.4 ? 's' : 'q';
-    return `<div class="teg teg--${c}"><b>${esc(t)}</b>${Math.round(ul * 100)}% mustaqil</div>`;
-  }).join('');
+  const ox = X.oxirgi, oy = ox && ind.find((y) => y.kod === ox.kod), on = oy && (oy.nomlar || []).find((m) => m[0] === ox.n);
   ILOVA.innerHTML = panel('bosh') + `<main>
     <h1>IChO masalalari o'zbek tilida</h1>
-    <p class="osti">O'rganish rejimida har punktdan keyin javob tekshiriladi va kerak bo'lsa ishora beriladi. Mock rejimi haqiqiy imtihon kabi: 5 soat, tekshiruv faqat oxirida.</p>
-    ${takrorSoni() ? `<div class="karta xabar--i"><b>Bugun takrorlash uchun ${takrorSoni()} ta punkt bor.</b> <a href="#t">Takrorlashni boshlash →</a></div>` : ''}
-    <div class="yillar">${kartalar}</div>
-    <h2 style="margin-top:24px">Mavzu xaritasi</h2>
-    <p class="osti">Har mavzudagi oxirgi 10 ta punktdan mustaqil yechilganlari ulushi. 5 tadan kam punkt yechilgan mavzu kulrang.</p>
-    <div class="xarita">${xarita || '<p class="osti">Hali punkt yechilmagan.</p>'}</div>
+    <p class="osti">${ind[ind.length - 1].yil}–${ind[0].yil} · ${ind.length} yil · ${jamiM} masala · ${jamiP} punkt</p>
+    ${on ? `<a class="karta davom" href="#o/${ox.kod}/${ox.n}${ox.p ? '/' + ox.p : ''}"><small>Davom ettirish</small><b>${oy.yil} · ${ox.n}-masala. ${esc(on[1])}</b></a>` : ''}
+    ${takrorSoni() ? `<a class="karta davom davom--t" href="#t"><small>Takrorlash</small><b>Bugun ${takrorSoni()} ta punkt qaytdi</b></a>` : ''}
+    ${royxat}
+    <p class="osti" style="margin-top:22px">O'rganishda har punktdan keyin javob tekshiriladi, kerak bo'lsa ishora beriladi. Mock haqiqiy imtihondek: 5 soat, tekshiruv faqat oxirida.</p>
+    <p class="manba">Masala va rasmiy yechimlar: Xalqaro kimyo olimpiadasi (IChO) materiallari hamda A. Sirota tahriridagi IUVENTA to'plamlari (icho.sk). O'zbekcha tarjima norasmiy; asl manbadagi xatolar «Tarjimon izohi» bilan ko'rsatilgan.</p>
   </main>`;
+  scrollTo(0, 0);
+}
+
+// ── Yil sahifasi ──
+async function yilSahifa(kod) {
+  const ind = await indeks(), y = ind.find((x) => x.kod === kod); if (!y) return bosh();
+  const mk = mockHolati(kod);
+  ILOVA.innerHTML = panel('y') + `<main>
+    <div class="yol"><a href="#/">Bosh sahifa</a></div>
+    <h1>IChO ${y.yil}</h1><p class="osti">${TUR_NOMI[y.tur]} · ${y.masala} masala · ${y.punkt} punkt</p>
+    <div class="royxat">${(y.nomlar || []).map(([n, nom]) => {
+      const kk = y.punktlar.filter((p) => p[2] === n).map((p) => p[0]), h = { jami: kk.length, yechilgan: kk.filter((k) => X.p[k]?.s).length, mustaqil: kk.filter(mustaqilMi).length };
+      const tt = {}; y.punktlar.filter((p) => p[2] === n).forEach((p) => p[1].forEach((t) => { tt[t] = (tt[t] || 0) + 1; }));
+      const mav = Object.entries(tt).sort((a, b) => b[1] - a[1]).slice(0, 3).map((t) => t[0]).join(', ');
+      return `<a class="masala" href="#o/${kod}/${n}"><b class="masala__n">${n}</b><span><b>${esc(nom)}</b><small>${esc(mav)} · ${h.yechilgan}/${h.jami}</small>${chiziq(h)}</span></a>`; }).join('')}</div>
+    <div class="karta"><h2>Mock</h2><p class="osti">${y.masala} masala, 5 soat, ishorasiz. ${mk ? `<b>${mk}</b>` : ''}</p><a class="btn btn--ikk" href="#m/${kod}">Mockni ochish</a></div></main>`;
+  scrollTo(0, 0);
+}
+
+// ── Mavzular ──
+function mavzuYig(ind) {
+  const t = {};
+  ind.forEach((y) => (y.punktlar || []).forEach(([kod, tt, n]) => (tt || []).forEach((x) => { (t[x] = t[x] || []).push({ kod, n, y }); })));
+  return t;
+}
+async function mavzular(nom) {
+  const ind = await indeks(), T = mavzuYig(ind);
+  if (nom && T[nom]) return mavzuSahifa(nom, T[nom]);
+  ILOVA.innerHTML = panel('x') + `<main><h1>Mavzular</h1>
+    <p class="osti">Mavzuni tanlang: hamma yillardagi shu mavzu punktlari chiqadi. Foiz — oxirgi 10 ta yechilgan punktdan nechtasi mustaqil yechilgani (kamida 5 ta yechilganda ko'rinadi).</p>
+    <div class="xarita">${Object.entries(T).sort((a, b) => a[0].localeCompare(b[0])).map(([t, kk]) => {
+      const ur = kk.map((k) => X.p[k.kod]).filter((s) => s && s.s).sort((a, b) => b.t - a.t).slice(0, 10);
+      const ul = ur.length >= 5 ? ur.filter((s) => ['m', 'm1', 'ozl'].includes(s.s)).length / ur.length : null;
+      const c = ul == null ? 'k' : ul >= 0.7 ? 'y' : ul >= 0.4 ? 's' : 'q';
+      return `<a class="teg teg--${c}" href="#x/${encodeURIComponent(t)}"><b>${esc(t)}</b>${ul == null ? `${kk.filter((k) => X.p[k.kod]?.s).length}/${kk.length} punkt` : `${Math.round(ul * 100)}% mustaqil · ${kk.length} punkt`}</a>`; }).join('')}</div></main>`;
+  scrollTo(0, 0);
+}
+function mavzuSahifa(nom, kk) {
+  const guruh = {};
+  kk.forEach((k) => { const g = `${k.y.kod}/${k.n}`; (guruh[g] = guruh[g] || { y: k.y, n: k.n, p: [] }).p.push(k.kod); });
+  const yangi = kk.filter((k) => !X.p[k.kod]?.s);
+  ILOVA.innerHTML = panel('x') + `<main><div class="yol"><a href="#x">Mavzular</a></div>
+    <h1 class="bosh-harf">${esc(nom)}</h1><p class="osti">${kk.length} punkt · yechilgan ${kk.length - yangi.length}</p>
+    ${yangi.length ? `<div class="qator" style="margin-bottom:16px"><button class="btn" data-amal="tasodif" data-teg="${esc(nom)}">Tasodifiy yangi punkt</button></div>` : ''}
+    <div class="royxat">${Object.values(guruh).map((g) => { const m = (g.y.nomlar || []).find((x) => x[0] === g.n);
+      return `<div class="masala"><b class="masala__n masala__n--y">${g.y.yil}</b><span><b>${g.n}-masala. ${esc(m ? m[1] : '')}</b><span class="punktlar">${g.p.map((k) => { const s = X.p[k]; const c = mustaqilMi(k) ? 'y' : s?.s ? 's' : s?.u ? 'q' : ''; return `<a class="${c}" href="#o/${g.y.kod}/${g.n}/${k}">${k.replace(g.y.kod, '')}</a>`; }).join('')}</span></span></div>`; }).join('')}</div></main>`;
+  scrollTo(0, 0);
+}
+async function tasodifiy(teg) {
+  const kk = (mavzuYig(await indeks())[teg] || []).filter((k) => !X.p[k.kod]?.s); if (!kk.length) return;
+  const k = kk[Math.floor(Math.random() * kk.length)]; location.hash = `#o/${k.y.kod}/${k.n}/${k.kod}`;
 }
 
 // ── Maydon kiritish (o'rganish va mock uchun umumiy) ──
+// rejim: '' — ochiq, 'mock' — imtihon, 'qulf' — mock o'qish vaqti, 'tugadi' — punkt yakunlangan (javoblar belgilanadi)
 function maydonHtml(p, f, qiymat, rejim, natija) {
   const nom = f.nomi_html || esc(f.nomi || '');
-  const id = `${p.kod}__${f.id}`;
+  const id = `${p.kod}__${f.id}`, tugadi = rejim === 'tugadi', yopiq = tugadi || rejim === 'qulf' ? 'disabled' : '';
   let ichi = '';
   if (f.tur === 'son') {
+    if (tugadi && !String(qiymat ?? '').trim()) return '';
     const cls = natija === true ? 'togri' : natija === false ? 'xato' : '';
-    ichi = `<div class="kirit"><input type="text" inputmode="decimal" autocomplete="off" data-maydon="${esc(id)}" value="${esc(qiymat ?? '')}" class="${cls}" placeholder="masalan 1.2e-3" ${rejim === 'qulf' ? 'disabled' : ''}>${f.birlik ? `<span class="birlik">${birlikHtml(f.birlik)}</span>` : ''}</div>`;
+    ichi = `<div class="kirit"><input type="text" inputmode="decimal" autocomplete="off" data-maydon="${esc(id)}" value="${esc(qiymat ?? '')}" class="${cls}" placeholder="son: 0.52 yoki 1.2e-3" ${yopiq}>${f.birlik ? `<span class="birlik">${birlikHtml(f.birlik)}</span>` : ''}</div>`;
   } else if (f.tur === 'tanlov') {
-    const tanlangan = new Set(qiymat || []);
-    ichi = `<div class="variantlar">${(f.variantlar || []).map((v, i) => `<button type="button" class="variant ${tanlangan.has(String(v)) ? 'tanlangan' : ''} ${natija != null && rejim !== 'mock' && (f.togri || []).map(String).includes(String(v)) && natija === true ? 'togri-belgi' : ''}" data-variant="${esc(id)}" data-qiymat="${esc(v)}" data-kop="${f.kop ? 1 : 0}" ${rejim === 'qulf' ? 'disabled' : ''}>${(f.variantlar_html || [])[i] || esc(v)}</button>`).join('')}</div>${f.kop ? '<span class="izoh-mayda">Bir nechta variant tanlash mumkin.</span>' : ''}`;
+    const tanlangan = new Set((qiymat || []).map(String)), togri = new Set((f.togri || []).map(String));
+    ichi = `<div class="variantlar ${f.uzun ? 'variantlar--ustun' : ''}">${(f.variantlar || []).map((v, i) => {
+      const t = tanlangan.has(String(v)), c = tugadi ? (togri.has(String(v)) ? 'togri-belgi' : t ? 'xato-belgi' : '') : t ? 'tanlangan' : '';
+      return `<button type="button" class="variant ${c}" data-variant="${esc(id)}" data-qiymat="${esc(v)}" data-kop="${f.kop ? 1 : 0}" ${yopiq}>${(f.variantlar_html || [])[i] || esc(v)}</button>`; }).join('')}</div>${!tugadi && (f.kop || f.oz) ? `<span class="izoh-mayda">${[f.kop ? 'Bir nechta variant tanlash mumkin.' : '', f.oz ? 'Asl savol ochiq, variantlarni sayt tuzgan.' : ''].filter(Boolean).join(' ')}</span>` : ''}`;
   } else {
-    ichi = `<textarea data-maydon="${esc(id)}" placeholder="Javobingizni shu yerga yozing yoki daftarda yeching" ${rejim === 'qulf' ? 'disabled' : ''}>${esc(qiymat ?? '')}</textarea>`;
+    if (tugadi && !String(qiymat ?? '').trim()) return '';
+    ichi = `<textarea data-maydon="${esc(id)}" rows="1" placeholder="Daftarda yeching yoki shu yerga yozing" ${yopiq}>${esc(qiymat ?? '')}</textarea>`;
   }
-  return `<div class="maydon"><div class="maydon__nom">${nom}${f.tur === 'matn' ? ' <span class="izoh-mayda">· rasmiy javob bilan o\'zingiz solishtirasiz</span>' : ''} <span class="izoh-mayda">· ${sonUz(f.ball)} ball</span></div>${ichi}</div>`;
+  return `<div class="maydon"><div class="maydon__nom">${nom} <span class="izoh-mayda">· ${sonUz(f.ball)} ball</span></div>${ichi}</div>`;
 }
 
 // ── O'rganish rejimi ──
@@ -180,24 +242,25 @@ async function organish(kod, n, fokus) {
   const d = await yukla(kod);
   const m = d.masalalar.find((x) => x.n === Number(n)) || d.masalalar[0];
   JORIY = { d, kod, m };
+  X.oxirgi = { kod, n: m.n, p: fokus || null }; saqla();
   const nav = d.masalalar.map((x) => {
     const tayyor = x.punktlar.every((p) => X.p[p.kod]?.s);
     return `<a href="#o/${kod}/${x.n}" class="${x.n === m.n ? 'faol' : ''}">${x.n}<span class="nuqta ${tayyor ? 'tayyor' : ''}"></span></a>`;
   }).join('');
   ILOVA.innerHTML = panel('o') + `<main>
-    <div class="osti" style="margin:0"><a href="#/">← Bosh sahifa</a> · IChO ${d.yil} · ${TUR_NOMI[d.tur]} · O'rganish</div>
+    <div class="yol"><a href="#/">Bosh sahifa</a><a href="#y/${kod}">IChO ${d.yil}</a></div>
     <h1>${m.n}-masala. ${esc(m.nom)}</h1>
-    <p class="osti">${sonUz(m.jami_ball)} ball · imtihonning ${sonUz(m.ulush)}% i · imtihonda taxminan ${Math.round(MOCK_DAQ * m.ulush / jamiUlush(d))} daqiqa · kod <b>${m.kod}</b></p>
+    <p class="osti">${sonUz(m.jami_ball)} ball${d.ball_norasmiy ? ' (asl manbada ball berilmagan)' : ''}${m.ulush && rasmiyUlush(d) ? ` · imtihonning ${sonUz(m.ulush)}% i` : ''} · taxminan ${Math.max(1, Math.round(MOCK_DAQ * vazn(d, m)))} daqiqa</p>
     <nav class="masalalar" aria-label="Masalalar">${nav}</nav>
     ${d.malumot ? `<details class="karta batafsil"><summary>Doimiylar, tenglamalar va davriy jadval</summary><div class="matn">${d.malumot}</div></details>` : ''}
     <div id="banner"></div>
-    ${d.manba ? `<div class="xabar xabar--i matn">${d.manba}</div>` : ''}
-    <section class="karta matn">${m.kirish}</section>
+    ${m.kirish ? `<section class="karta matn">${m.kirish}</section>` : ''}
     ${m.punktlar.map((p) => `<article class="karta punkt" id="p-${p.kod}" data-punkt="${p.kod}"></article>`).join('')}
     <div class="qator" style="justify-content:space-between">
       ${m.n > 1 ? `<a class="btn btn--ikk" href="#o/${kod}/${m.n - 1}">← ${m.n - 1}-masala</a>` : '<span></span>'}
       ${m.n < d.masalalar.length ? `<a class="btn" href="#o/${kod}/${m.n + 1}">${m.n + 1}-masala →</a>` : '<a class="btn" href="#/">Bosh sahifa</a>'}
-    </div></main>`;
+    </div>
+    ${d.manba ? `<div class="manba" style="margin-top:20px">${d.manba}</div>` : ''}</main>`;
   m.punktlar.forEach((p) => punktChiz(p));
   banner();
   NUDGE.boshlandi = Date.now(); NUDGE.korsatildi = new Set();
@@ -211,7 +274,7 @@ function banner() {
 
 // Punktdan oldingi shart matni (yangi ma'lumotlar) kartochka ichida, savol tepasida ko'rsatiladi.
 function kontekstHtml(p) {
-  return p.kontekst ? `<div class="kontekst matn"><span class="kontekst__sar">Shart</span>${p.kontekst}</div>` : '';
+  return p.kontekst ? `<div class="kontekst matn">${p.kontekst}</div>` : '';
 }
 
 function punktChiz(p) {
@@ -227,9 +290,9 @@ function punktChiz(p) {
   const xabarlar = (s.xabar || []).filter(Boolean);
   const ozbahoKerak = s.oz === 'kutish';
   el.innerHTML = `
-    <div class="punkt__bosh"><span class="kod">${p.kod}</span><span class="belgi">${sonUz(p.ball)} ball · ~${Math.max(1, Math.round(kutilganDaq(d, m, p)))} daq${p.asl_bet?.masala ? ` · asl manba ${p.asl_bet.masala}-bet` : ''}</span>${holatBelgi(s)}</div>
-    ${kontekstHtml(p)}<div class="matn">${p.shart}</div>
-    <div class="maydonlar">${p.maydonlar.map((f) => maydonHtml(p, f, s.j[f.id], tugadi ? 'qulf' : '', s.n[f.id])).join('')}</div>
+    <div class="punkt__bosh"><span class="kod">${p.kod}</span><span class="belgi">${sonUz(p.ball)} ball · ~${Math.max(1, Math.round(kutilganDaq(d, m, p)))} daq</span>${holatBelgi(s)}</div>
+    ${kontekstHtml(p)}<div class="matn savol">${p.shart}</div>
+    <div class="maydonlar">${p.maydonlar.map((f) => maydonHtml(p, f, s.j[f.id], tugadi ? 'tugadi' : '', s.n[f.id])).join('')}</div>
     <div data-format class="format-xato"></div>
     ${xabarlar.map((x) => `<div class="xabar xabar--q matn">${x}</div>`).join('')}
     ${ishoralar.map((h, k) => `<div class="xabar xabar--i matn"><b class="sar">${k + 1}-ishora</b>${h}</div>`).join('')}
@@ -238,13 +301,14 @@ function punktChiz(p) {
     ${!tugadi && s.u >= 3 && !s.y ? `<div class="xabar xabar--o">Uchta urinish bo'ldi. Yechimni ko'rib, keyin punktni takrorlashda qayta yechishingiz mumkin.</div>` : ''}
     ${ozbahoKerak ? ozbahoHtml(p) : ''}
     <div class="qator" style="margin-top:10px">
-      ${!tugadi && !ozbahoKerak ? `<button class="btn" data-amal="tekshir" data-kod="${p.kod}">${avto.length ? 'Tekshirish' : 'Rasmiy javob bilan solishtirish'}</button>
+      ${!tugadi && !ozbahoKerak ? `<button class="btn" data-amal="tekshir" data-kod="${p.kod}">${avto.length ? 'Tekshirish' : 'Solishtirish'}</button>
         <button class="btn btn--ikk" data-amal="bilmayman" data-kod="${p.kod}">Bilmayman</button>
         ${s.i < p.ishora.length && s.u ? `<button class="btn btn--yumshoq" data-amal="ishora" data-kod="${p.kod}">Yana ishora</button>` : ''}
         ${s.u >= 1 && !s.y ? `<button class="btn ${s.u >= 3 ? '' : 'btn--ikk'}" data-amal="yechim" data-kod="${p.kod}">Yechimni ko'rsat</button>` : ''}` : ''}
     </div>
     ${yechimOchiq && !ozbahoKerak ? yechimHtml(p, s, matnli) : ''}`;
   void fokusSet;
+  moslash(el);
 }
 
 function ozbahoHtml(p) {
@@ -272,11 +336,10 @@ function yechimHtml(p, s, matnli) {
     <h3>Rasmiy javob</h3><div class="matn">${p.javob}</div>
     ${matnli ? p.maydonlar.filter((f) => f.tur === 'matn' && f.kutilgan).map((f) => `<div class="matn"><b>${f.nomi_html || ''}:</b> ${f.kutilgan}</div>`).join('') : ''}
     ${zanjirHtml(p)}
-    <details class="batafsil" ${s.s === 'y' ? 'open' : ''}><summary>Shu punktning to'liq yechimi</summary><div class="matn">${p.yechim || '<p>Yechim matni yo\'q.</p>'}</div>${p.asl_bet?.yechim ? `<p class="izoh-mayda">Asl yechim: ${p.asl_bet.yechim}-bet</p>` : ''}</details>
+    <details class="batafsil" ${s.s === 'y' ? 'open' : ''}><summary>Shu punktning to'liq yechimi</summary><div class="matn">${p.yechim || '<p>Yechim matni yo\'q.</p>'}</div>${p.asl_bet?.masala || p.asl_bet?.yechim ? `<p class="izoh-mayda">Asl manbada: ${[p.asl_bet.masala ? `savol ${p.asl_bet.masala}-bet` : '', p.asl_bet.yechim ? `yechim ${p.asl_bet.yechim}-bet` : ''].filter(Boolean).join(', ')}</p>` : ''}</details>
     ${rubrikaHtml(p)}
-    <div class="kirit" style="margin-top:8px"><input type="text" style="flex:1;min-width:200px" data-xulosa="${p.kod}" value="${esc(s.x || '')}" placeholder="Bir qator xulosa (ixtiyoriy): asosiy g'oya nima edi?"></div>
-    <div class="qator" style="margin-top:10px"><a class="btn btn--claude" target="_blank" rel="noopener" href="${esc(claudeHavola(p, s))}">Hali tushunmadim — Claude'dan so'rash</a></div>
-    <p class="izoh-mayda">Claude'da yangi chat ochiladi, savol yozib qo'yilgan bo'ladi: yuborish tugmasini bosing.</p>
+    <details class="batafsil" ${s.x ? 'open' : ''}><summary>O'zim uchun xulosa</summary><div class="kirit"><input type="text" data-xulosa="${p.kod}" value="${esc(s.x || '')}" placeholder="Asosiy g'oya nima edi?"></div></details>
+    <div class="qator" style="margin-top:12px"><a class="btn btn--kichik btn--ikk btn--claude" target="_blank" rel="noopener" href="${esc(claudeHavola(p, s))}">Tushunmadim, Claude'dan so'rash</a></div>
   </div>`;
 }
 
@@ -332,6 +395,8 @@ function hodisalar() {
       return;
     }
     const amal = b.dataset.amal, kod = b.dataset.kod;
+    if (amal === 'shrift') { X.shrift = ((X.shrift || 0) + 1) % SHRIFT.length; saqla(); shriftQoy(); moslash(document); return; }
+    if (amal === 'tasodif') return tasodifiy(b.dataset.teg);
     if (amal === 'banner-yop') { X.sessiya.bannerYopildi = true; banner(); return; }
     if (amal?.startsWith('mock-')) return mockAmal(amal, b);
     if (amal === 'takror') return takrorJavob(b);
@@ -349,7 +414,12 @@ function hodisalar() {
     if (t.dataset.xulosa) { P(t.dataset.xulosa).x = t.value.slice(0, 300); saqla(); }
     if (MOCK_HOLAT && t.dataset.maydon) mockSaqla();
   });
-  document.addEventListener('input', (e) => { if (MOCK_HOLAT && e.target.dataset.maydon) mockSaqla(); });
+  document.addEventListener('toggle', (e) => {
+    const t = e.target;
+    if (t.dataset?.davr) { X.davr = [...document.querySelectorAll('[data-davr]')].filter((x) => x.open).map((x) => Number(x.dataset.davr)); saqla(); }
+    if (t.open) moslash(t);
+  }, true);
+  document.addEventListener('input', (e) => { const t = e.target; if (t.tagName === 'TEXTAREA') { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; } if (MOCK_HOLAT && e.target.dataset.maydon) mockSaqla(); });
 }
 
 // Uzoq vaqt javobsiz turgan punktga bitta yumshoq taklif (2 × kutilgan vaqt)
@@ -419,7 +489,7 @@ async function mock(kod, n) {
   return mockNatija(d, mk);
 }
 function mockBoshlash(d) {
-  ILOVA.innerHTML = panel('m') + `<main><div class="osti" style="margin:0"><a href="#/">← Bosh sahifa</a></div>
+  ILOVA.innerHTML = panel('m') + `<main><div class="yol"><a href="#/">Bosh sahifa</a><a href="#y/${d.kod}">IChO ${d.yil}</a></div>
     <h1>Mock: IChO ${d.yil} · ${TUR_NOMI[d.tur]}</h1>
     <div class="karta"><h2>Qoidalar</h2><ul class="mock-qoidalar">
       <li>${d.masalalar.length} ta masala, vaqt <b>5 soat</b>. Masalalar orasida erkin o'tish mumkin.</li>
@@ -451,13 +521,13 @@ function mockImtihon(d, mk, n) {
   const nav = d.masalalar.map((x) => `<a href="#m/${d.kod}/${x.n}" class="${x.n === m.n ? 'faol' : ''}">${x.n}${x.punktlar.some((p) => mk.bayroq[p.kod]) ? ' ⚑' : ''}</a>`).join('');
   ILOVA.innerHTML = panel('m', '<span class="taymer" id="taymer">…</span>') + `<main>
     <div id="mock-xabar"></div>
-    <h1>${m.n}-masala. ${esc(m.nom)}</h1><p class="osti">${sonUz(m.jami_ball)} ball · ${sonUz(m.ulush)}%</p>
+    <h1>${m.n}-masala. ${esc(m.nom)}</h1><p class="osti">${sonUz(m.jami_ball)} ball · ${sonUz(foizi(d, m))}%</p>
     <nav class="masalalar">${nav}</nav>
     ${d.malumot ? `<details class="karta batafsil"><summary>Doimiylar, tenglamalar va davriy jadval</summary><div class="matn">${d.malumot}</div></details>` : ''}
-    <section class="karta matn">${m.kirish}</section>
+    ${m.kirish ? `<section class="karta matn">${m.kirish}</section>` : ''}
     ${m.punktlar.map((p) => `<article class="karta punkt" data-mp="${p.kod}">
       <div class="punkt__bosh"><span class="kod">${p.kod}</span><span class="belgi">${sonUz(p.ball)} ball</span><button class="btn btn--kichik btn--ikk bayroq ${mk.bayroq[p.kod] ? 'faol' : ''}" style="margin-left:auto" data-amal="mock-bayroq" data-kod="${p.kod}">⚑ Keyin qaytaman</button></div>
-      ${kontekstHtml(p)}<div class="matn">${p.shart}</div>
+      ${kontekstHtml(p)}<div class="matn savol">${p.shart}</div>
       <div class="maydonlar">${p.maydonlar.map((f) => maydonHtml(p, f, mk.j[p.kod]?.[f.id], oqish ? 'qulf' : 'mock')).join('')}</div></article>`).join('')}
     <div class="qator" style="justify-content:space-between">
       ${m.n > 1 ? `<a class="btn btn--ikk" href="#m/${d.kod}/${m.n - 1}">← ${m.n - 1}-masala</a>` : '<span></span>'}
@@ -503,9 +573,9 @@ function mockHisobla(d, mk) {
       }
       ol += pb;
       const yoq = p.ball - pb;
-      if (yoq > 0.001) yoqotish.push({ kod: p.kod, n: m.n, yoq, vazn: yoq / m.jami_ball * (m.ulush || 0), bosh: !p.maydonlar.some((f) => { const v = mk.j[p.kod]?.[f.id]; return Array.isArray(v) ? v.length : String(v ?? '').trim(); }) });
+      if (yoq > 0.001) yoqotish.push({ kod: p.kod, n: m.n, yoq, vazn: yoq / m.jami_ball * foizi(d, m), bosh: !p.maydonlar.some((f) => { const v = mk.j[p.kod]?.[f.id]; return Array.isArray(v) ? v.length : String(v ?? '').trim(); }) });
     }
-    masala[m.n] = { ol, foiz: ol / m.jami_ball * (m.ulush || 0) };
+    masala[m.n] = { ol, foiz: ol / m.jami_ball * foizi(d, m) };
   }
   mk.masala = masala;
   mk.natija = Object.values(masala).reduce((s, x) => s + x.foiz, 0) / jamiUlush(d) * 100;
@@ -517,11 +587,11 @@ function mockHisobla(d, mk) {
 }
 function mockNatija(d, mk) {
   const sarf = Math.min(mk.tugadi, mk.tugash) - mk.oqishTugash;
-  ILOVA.innerHTML = panel('m') + `<main><div class="osti" style="margin:0"><a href="#/">← Bosh sahifa</a></div>
+  ILOVA.innerHTML = panel('m') + `<main><div class="yol"><a href="#/">Bosh sahifa</a><a href="#y/${d.kod}">IChO ${d.yil}</a></div>
     <h1>Mock natijasi · IChO ${d.yil}</h1>
-    <div class="karta"><div class="natija-katta">${sonUz(mk.natija)}%</div><p class="osti" style="margin:6px 0 0">IChO shkalasida (nazariy tur ${sonUz(jamiUlush(d))}% ning ichida: ${sonUz(mk.natija * jamiUlush(d) / 100)}%). Sarflangan vaqt: ${daqiqa(sarf)}.</p></div>
+    <div class="karta"><div class="natija-katta">${sonUz(mk.natija)}%</div><p class="osti" style="margin:6px 0 0">${rasmiyUlush(d) ? `IChO shkalasida (nazariy tur ${sonUz(jamiUlush(d))}% ning ichida: ${sonUz(mk.natija * jamiUlush(d) / 100)}%). ` : ''}Sarflangan vaqt: ${daqiqa(sarf)}.</p></div>
     <div class="karta"><h2>Masalalar bo'yicha</h2><div class="jadval"><table class="natija-jadval"><thead><tr><th>Masala</th><th>Ball</th><th>Ulush</th><th></th></tr></thead><tbody>
-      ${d.masalalar.map((m) => { const r = mk.masala[m.n]; return `<tr><td>${m.n}. ${esc(m.nom)}</td><td>${sonUz(r.ol)} / ${sonUz(m.jami_ball)}</td><td>${sonUz(r.foiz)} / ${sonUz(m.ulush)}%</td><td><div class="chiziq"><i style="width:${Math.round(r.ol / m.jami_ball * 100)}%"></i></div></td></tr>`; }).join('')}
+      ${d.masalalar.map((m) => { const r = mk.masala[m.n]; return `<tr><td>${m.n}. ${esc(m.nom)}</td><td>${sonUz(r.ol)} / ${sonUz(m.jami_ball)}</td><td>${sonUz(r.foiz)} / ${sonUz(foizi(d, m))}%</td><td><div class="chiziq"><i style="width:${Math.round(r.ol / m.jami_ball * 100)}%"></i></div></td></tr>`; }).join('')}
     </tbody></table></div></div>
     <div class="karta"><h2>Birinchi navbatda ko'rib chiqing</h2><p class="osti">Eng ko'p ball yo'qotilgan 5 ta punkt. Qolgan ${Math.max(0, mk.yoqotish - mk.top.length)} tasi takrorlash navbatiga qo'shildi (kuniga ko'pi bilan ${KUNLIK_TAKROR} tadan chiqadi).</p>
       <div style="display:grid;gap:8px">${mk.top.map((t) => `<div class="qator"><span class="kod">${t.kod}</span><span>−${sonUz(t.yoq)} ball${t.bosh ? ' · yechilmagan' : ''}</span><a class="btn btn--kichik btn--yumshoq" href="#o/${d.kod}/${t.n}/${t.kod}">O'rganish rejimida ochish</a></div>`).join('') || '<p>Hamma punkt to\'g\'ri.</p>'}</div></div>
@@ -535,6 +605,8 @@ async function yonaltir() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
   try {
     if (h[0] === 'o' && h[1]) return await organish(h[1], h[2] || 1, h[3]);
+    if (h[0] === 'y' && h[1]) return await yilSahifa(h[1]);
+    if (h[0] === 'x') return await mavzular(h[1] ? decodeURIComponent(h[1]) : '');
     if (h[0] === 'm' && h[1]) return await mock(h[1], h[2]);
     if (h[0] === 't') return await takrorlash();
     return await bosh();
@@ -542,6 +614,61 @@ async function yonaltir() {
     ILOVA.innerHTML = panel('') + `<main><div class="karta xabar--q">Ma'lumot yuklanmadi (${esc(e.message)}). Internetni tekshirib, sahifani yangilang.</div></main>`;
   }
 }
+// ── Moslash: keng formulalar surilsin, kichraygan rasmlarda «kattalashtirish» belgisi chiqsin ──
+function moslash(ildiz) {
+  requestAnimationFrame(() => {
+    ildiz.querySelectorAll('.matn math:not([display="block"]), .variant math').forEach((f) => {
+      const ota = f.closest('p,li,td,th,summary,figcaption,button,.matn'); if (!ota || ota.matches('td,th') || !ota.clientWidth || f.parentElement.matches('.tenglama')) return;
+      if (f.getBoundingClientRect().width > ota.clientWidth + 1) { const q = document.createElement('span'); q.className = 'tenglama'; f.replaceWith(q); q.append(f); }
+    });
+    ildiz.querySelectorAll('.rasm > img').forEach((r) => {
+      const w = Number(r.getAttribute('width')) || r.naturalWidth; if (r.clientWidth) r.parentElement.classList.toggle('kichik', w > r.clientWidth * 1.12);
+    });
+  });
+}
+new MutationObserver((q) => { if (q.some((x) => x.target === ILOVA)) moslash(ILOVA); }).observe(ILOVA, { childList: true });
+let OLCHAM = 0; addEventListener('resize', () => { clearTimeout(OLCHAM); OLCHAM = setTimeout(() => moslash(ILOVA), 200); });
+
+// ── Rasmni kattalashtirish ──
+const LUPA = { k: 1, bur: 0, img: null };
+function lupaChiz() {
+  const { img, k, bur } = LUPA, maydon = $('.lupa__maydon'); if (!img || !maydon) return;
+  const w0 = img.naturalWidth || Number(img.dataset.w), h0 = img.naturalHeight || Number(img.dataset.h); if (!w0) return;
+  const W = maydon.clientWidth, H = maydon.clientHeight, yon = bur % 2 === 1;
+  const sig = yon ? Math.min(W / h0, H / w0) : Math.min(W / w0, H / h0), w = w0 * sig * k, h = h0 * sig * k;
+  img.style.width = w + 'px'; img.style.height = h + 'px';
+  img.style.transform = `translate(-50%,-50%) rotate(${bur * 90}deg)`;
+  const q = $('.lupa__quti'), qw = yon ? h : w, qh = yon ? w : h; q.style.width = Math.max(W, qw) + 'px'; q.style.height = Math.max(H, qh) + 'px';
+}
+function lupaKat(k2) {
+  const m = $('.lupa__maydon'), kx = (m.scrollLeft + m.clientWidth / 2) / m.scrollWidth, ky = (m.scrollTop + m.clientHeight / 2) / m.scrollHeight;
+  LUPA.k = Math.min(6, Math.max(1, k2)); lupaChiz(); m.scrollLeft = kx * m.scrollWidth - m.clientWidth / 2; m.scrollTop = ky * m.scrollHeight - m.clientHeight / 2;
+}
+function lupa(src, alt) {
+  const el = document.createElement('div'); el.className = 'lupa'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Rasm');
+  el.innerHTML = `<div class="lupa__maydon"><div class="lupa__quti"><img alt="${esc(alt || '')}"></div></div><div class="lupa__tugma"><button type="button" data-l="-">−</button><button type="button" data-l="+">+</button><button type="button" data-l="b" aria-label="Burish">⟳</button><button type="button" data-l="x">Yopish</button></div>`;
+  document.body.append(el); document.body.style.overflow = 'hidden';
+  LUPA.img = $('img', el); LUPA.k = 1; LUPA.bur = 0;
+  LUPA.img.onload = () => { const p = innerHeight > innerWidth, y = LUPA.img.naturalWidth / LUPA.img.naturalHeight; if (p && y > 1.9) LUPA.bur = 1; lupaChiz(); };
+  LUPA.img.src = src;
+  const yop = () => { el.remove(); document.body.style.overflow = ''; LUPA.img = null; removeEventListener('popstate', yop); removeEventListener('keydown', esk); };
+  const esk = (e) => { if (e.key === 'Escape') history.back(); };
+  history.pushState({ lupa: 1 }, ''); addEventListener('popstate', yop); addEventListener('keydown', esk);
+  el.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-l]')?.dataset.l;
+    if (t === 'x') history.back(); else if (t === '+') lupaKat(LUPA.k * 1.5); else if (t === '-') lupaKat(LUPA.k / 1.5); else if (t === 'b') { LUPA.bur = (LUPA.bur + 1) % 4; lupaChiz(); }
+  });
+  let t0 = 0; $('.lupa__maydon', el).addEventListener('click', () => { const n = Date.now(); if (n - t0 < 320) lupaKat(LUPA.k > 1.05 ? 1 : 2.5); t0 = n; });
+  // ikki barmoq bilan kattalashtirish
+  let d0 = 0, k0 = 1; const mas = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  const md = $('.lupa__maydon', el);
+  md.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { d0 = mas(e); k0 = LUPA.k; } }, { passive: true });
+  md.addEventListener('touchmove', (e) => { if (e.touches.length === 2 && d0) { e.preventDefault(); lupaKat(k0 * mas(e) / d0); } }, { passive: false });
+  md.addEventListener('touchend', () => { d0 = 0; });
+}
+document.addEventListener('click', (e) => { const r = e.target.closest('.rasm > img'); if (r && !e.target.closest('button,a,.lupa')) lupa(r.currentSrc || r.src, r.alt); });
+
+shriftQoy();
 hodisalar();
 addEventListener('hashchange', yonaltir);
 yonaltir();
