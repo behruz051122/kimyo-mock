@@ -336,7 +336,7 @@ function yechimHtml(p, s, matnli) {
     <h3>Rasmiy javob</h3><div class="matn">${p.javob}</div>
     ${matnli ? p.maydonlar.filter((f) => f.tur === 'matn' && f.kutilgan).map((f) => `<div class="matn"><b>${f.nomi_html || ''}:</b> ${f.kutilgan}</div>`).join('') : ''}
     ${zanjirHtml(p)}
-    <details class="batafsil" ${s.s === 'y' ? 'open' : ''}><summary>Shu punktning to'liq yechimi</summary><div class="matn">${p.yechim || '<p>Yechim matni yo\'q.</p>'}</div>${p.asl_bet?.masala || p.asl_bet?.yechim ? `<p class="izoh-mayda">Asl manbada: ${[p.asl_bet.masala ? `savol ${p.asl_bet.masala}-bet` : '', p.asl_bet.yechim ? `yechim ${p.asl_bet.yechim}-bet` : ''].filter(Boolean).join(', ')}</p>` : ''}</details>
+    <details class="batafsil" ${s.s === 'y' && !p.yechim_takror ? 'open' : ''}><summary>To'liq yechim</summary><div class="matn">${p.yechim || '<p>Yechim matni yo\'q.</p>'}</div>${p.asl_bet?.masala || p.asl_bet?.yechim ? `<p class="izoh-mayda">Asl manbada: ${[p.asl_bet.masala ? `savol ${p.asl_bet.masala}-bet` : '', p.asl_bet.yechim ? `yechim ${p.asl_bet.yechim}-bet` : ''].filter(Boolean).join(', ')}</p>` : ''}</details>
     ${rubrikaHtml(p)}
     <details class="batafsil" ${s.x ? 'open' : ''}><summary>O'zim uchun xulosa</summary><div class="kirit"><input type="text" data-xulosa="${p.kod}" value="${esc(s.x || '')}" placeholder="Asosiy g'oya nima edi?"></div></details>
     <div class="qator" style="margin-top:12px"><a class="btn btn--kichik btn--ikk btn--claude" target="_blank" rel="noopener" href="${esc(claudeHavola(p, s))}">Tushunmadim, Claude'dan so'rash</a></div>
