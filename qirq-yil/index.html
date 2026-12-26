@@ -882,8 +882,10 @@ const Tv = (() => {
     sinash: (A) => { ac = A; mus = ac.createGain(); mus.gain.value = KUCH; eff = ac.createGain(); eff.gain.value = 0.9; const z = ac.createDynamicsCompressor(); mus.connect(z); eff.connect(z); z.connect(ac.destination); shovqin = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = shovqin.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return { taktChal, EF }; },
   };
 })();
-addEventListener('pointerdown', () => Tv.och(), true);
-addEventListener('keydown', () => Tv.och(), true);
+// Ustoz sahifasi jim: dars paytida u Zoomda gapiradi
+const tovushOch = () => { if (!ub.b) Tv.och(); };
+addEventListener('pointerdown', tovushOch, true);
+addEventListener('keydown', tovushOch, true);
 document.addEventListener('visibilitychange', () => Tv.toxta(document.hidden));
 
 const BEL = { mus: 'M7 16V5l10-2v11M7 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z', ovz: 'M3 8v4h3l4 4V4L6 8H3Zm10-1c1.6 1.4 1.6 4.6 0 6M15.5 4.5c3.4 3 3.4 8 0 11' };
