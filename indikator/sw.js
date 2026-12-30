@@ -1,5 +1,5 @@
 // Internet uzilganda sahifa qayta ochilishi uchun: avval tarmoq, bo'lmasa saqlangan nusxa
-const N = 'portret-2';
+const N = 'portret-3';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('portret-') && k !== N) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('fetch', (e) => {
